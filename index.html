@@ -13447,7 +13447,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         }
         if (!(amount > 0)) return showToast("Enter a valid amount.", "error");
         {
-          if (!csfIdInput) return showToast("Please enter your CSF ID.", "error");
+          // if (!csfIdInput) return showToast("Please enter your CSF ID.", "error");
           if (paymentMethod === "Cash") {
             if (!senderNumber)
               senderNumber = currentUserProfile?.phone || "Hand-to-Hand";
