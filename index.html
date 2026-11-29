@@ -3341,7 +3341,7 @@
                   id="pay-category"
                   class="hidden w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                 ></select>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 gap-3">
                   <input
                     id="pay-amount"
                     type="number"
@@ -3351,12 +3351,19 @@
                     placeholder="Free Donation Amount (BDT ৳) *"
                     class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                   />
-                  <input
-                    id="pay-month"
-                    type="text"
-                    placeholder="Month / Period (Optional)"
-                    class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
-                  />
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    id="pay-free-month-btn"
+                    onclick="toggleFreeMonthPanel()"
+                    class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm text-left outline-none focus:ring-2 focus:ring-emerald-500"
+                  >
+                    <span id="pay-free-month-text" class="text-slate-600 truncate">Select month(s) (optional)</span>
+                    <span class="text-slate-500 shrink-0">&#9662;</span>
+                  </button>
+                  <input id="pay-month" type="text" readonly tabindex="-1" class="hidden" value="" />
+                  <div id="pay-free-month-panel" class="hidden mt-2"></div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <select
@@ -4581,6 +4588,43 @@
                         ><span>Export CSV</span>
                       </button>
                     </div>
+                  </div>
+                  <!-- ===== MEMBER-WISE PAYMENT SEARCH (added) ===== -->
+                  <div
+                    id="fin-member-search-card"
+                    class="bg-white/70 border border-emerald-100 rounded-2xl p-4 space-y-3"
+                  >
+                    <h4 class="text-sm font-bold text-emerald-950">
+                      Member-wise Payment Search
+                    </h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                      <input
+                        id="fin-msearch-input"
+                        type="text"
+                        autocomplete="off"
+                        data-allow-viewonly="true"
+                        placeholder="Search by CSF ID or member name"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();searchMemberPayments();}"
+                        class="flex-1 px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                      />
+                      <button
+                        type="button"
+                        data-allow-viewonly="true"
+                        onclick="searchMemberPayments()"
+                        class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition"
+                      >
+                        Search
+                      </button>
+                      <button
+                        type="button"
+                        data-allow-viewonly="true"
+                        onclick="clearMemberPaymentSearch()"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm font-semibold transition"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                    <div id="fin-msearch-result"></div>
                   </div>
                   <div
                     id="fin-ledger-list"
@@ -8436,7 +8480,7 @@
         }
 
         const primaryDue = state.curDueObj || state.dueMonths[0];
-        const dueMonthLabel = `${FULL_MONTH_NAMES[primaryDue.idx]} ${state.targetYear}`;
+        const dueMonthLabel = `${state.dueMonths.map((d) => d.shortName).join(", ")} ${state.targetYear}`;
         const hasAdminNotice = Boolean(latestReminder || reminderInfo.date);
 
         banner.classList.remove("hidden");
@@ -8451,15 +8495,8 @@
               }</span>
             </span>
             <span class="text-red-900">
-              আপনার <strong>${escapeHtml(dueMonthLabel)}</strong> মাসের নির্ধারিত <strong>৳${state.monthlyFee}</strong> (Token Donation) এখনো পরিশোধ করা হয়নি${state.dueMonths.length > 1 ? ` (মোট ${state.dueMonths.length}টি মাস বকেয়া: ${BDT(state.totalDueAmt)})` : ""}।
+              বকেয়া মাস: <strong>${escapeHtml(dueMonthLabel)}</strong> — প্রতি মাস <strong>৳${state.monthlyFee}</strong> (Token Donation), মোট বকেয়া <strong>${BDT(state.totalDueAmt)}</strong>।
             </span>
-            <button
-              type="button"
-              onclick="goToTokenDuePayment(${primaryDue.idx}, ${state.targetYear}, ${primaryDue.remaining})"
-              class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg text-xs font-bold shadow-sm transition shrink-0"
-            >
-              Pay ৳${primaryDue.remaining} Now →
-            </button>
           </div>`;
         lucide.createIcons();
       }
@@ -12643,6 +12680,93 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         lucide.createIcons();
       };
 
+      // ===== Auto due-month label for the Monthly Fee payment box / receipt (added) =====
+      function fmtDueMonthsLabel(idxs, year) {
+        if (!idxs.length) return "";
+        let txt = idxs.map((i) => FULL_MONTH_NAMES[i]).join(", ");
+        if (txt.length > 56) txt = idxs.map((i) => ANNUAL_MONTH_NAMES[i]).join(", ");
+        return `${txt} ${year}`;
+      }
+
+      function computeTokenMonthLabel(val) {
+        try {
+          if (!currentUser) return "";
+          const st = getMemberMonthlyFeeState(
+            { ...currentUserProfile, id: currentUser.uid },
+            allPayments.filter((p) => p.uid === currentUser.uid),
+          );
+          const fee = st.monthlyFee;
+          let idxs = [];
+          let extra = 0;
+          if (val > 0) {
+            const base = st.months.map((m) =>
+              Math.min(fee, m.effectivePaid + (m.hasPending ? m.pendingAmt : 0)),
+            );
+            const r = allocateDonationToMonths(val, base, fee);
+            r.allocation.forEach((a, i) => {
+              if (a > 0) idxs.push(i);
+            });
+            extra = r.extra;
+          } else {
+            idxs = st.dueMonths.map((d) => d.idx);
+          }
+          if (!idxs.length) return `Extra Donation ${st.targetYear}`;
+          return (
+            fmtDueMonthsLabel(idxs, st.targetYear) + (extra > 0 ? " + Extra" : "")
+          );
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function setTokenMonthField(val) {
+        const el = document.getElementById("pay-token-month");
+        if (!el) return;
+        const label = computeTokenMonthLabel(val);
+        el.readOnly = true;
+        el.classList.add("bg-slate-50", "cursor-not-allowed");
+        if (label) el.value = label;
+      }
+
+      // ===== Free Donation: optional month list (member picks month(s); shown on receipt only) =====
+      let freeMonthSel = [];
+      let freeMonthLastLabel = "";
+      let freeMonthOpen = false;
+      function renderFreeMonthPicker() {
+        const hid = document.getElementById("pay-month");
+        const txt = document.getElementById("pay-free-month-text");
+        const panel = document.getElementById("pay-free-month-panel");
+        if (!hid || !txt || !panel) return;
+        // form was reset after a submit -> clear the selection
+        if (freeMonthLastLabel && !hid.value) {
+          freeMonthSel = [];
+          freeMonthOpen = false;
+        }
+        const yr = Number(publicAnnualFund?.activeYear) || new Date().getFullYear();
+        const sorted = freeMonthSel.slice().sort((x, y) => x - y);
+        const label = sorted.length ? fmtDueMonthsLabel(sorted, yr) : "";
+        hid.value = label;
+        freeMonthLastLabel = label;
+        txt.textContent = label || "Select month(s) (optional)";
+        panel.classList.toggle("hidden", !freeMonthOpen);
+        panel.innerHTML = `<p class="text-[11px] font-bold text-slate-600 mb-1.5">Choose month(s) (${yr}):</p><div class="grid grid-cols-4 sm:grid-cols-6 gap-1.5">${ANNUAL_MONTH_NAMES.map((n, i) => {
+          const on = freeMonthSel.includes(i);
+          return `<button type="button" onclick="toggleFreeMonth(${i})" class="rounded-xl py-2 border text-xs font-bold transition ${on ? "bg-emerald-600 border-emerald-700 text-white" : "bg-white hover:bg-emerald-50 border-slate-200 text-slate-700"}">${n}${on ? " ✓" : ""}</button>`;
+        }).join("")}</div>`;
+      }
+
+      window.toggleFreeMonthPanel = () => {
+        freeMonthOpen = !freeMonthOpen;
+        renderFreeMonthPicker();
+      };
+
+      window.toggleFreeMonth = (idx) => {
+        const i = freeMonthSel.indexOf(idx);
+        if (i >= 0) freeMonthSel.splice(i, 1);
+        else freeMonthSel.push(idx);
+        renderFreeMonthPicker();
+      };
+
       window.updateTokenExtraHint = () => {
         const amtEl = document.getElementById("pay-token-amount");
         const hintEl = document.getElementById("pay-token-extra-hint");
@@ -12661,6 +12785,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         if (!(val > 0)) {
           hintEl.className = "text-[11px] font-semibold text-red-600 mt-1";
           hintEl.textContent = `Mandatory monthly fee: ৳${fixed}`;
+          setTokenMonthField(0);
           return;
         }
         let base = Array(12).fill(0);
@@ -12697,6 +12822,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             ? "text-[11px] font-bold text-amber-700 mt-1"
             : "text-[11px] font-semibold text-emerald-700 mt-1";
         hintEl.textContent = msg;
+        setTokenMonthField(val);
       };
 
       function renderPaymentInfo() {
@@ -12704,12 +12830,6 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const defaultMonthLabel = new Date().toLocaleDateString("en-US", {
           month: "long",
           year: "numeric",
-        });
-        ["pay-month", "pay-token-month"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el && !el.value && document.activeElement !== el) {
-            el.value = defaultMonthLabel;
-          }
         });
         ["pay-sender-number", "pay-token-sender-number"].forEach((id) => {
           const el = document.getElementById(id);
@@ -12734,6 +12854,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           }
         });
         updateTokenExtraHint();
+        renderFreeMonthPicker();
         const list = document.getElementById("pay-info-list");
         if (!list) return;
         const rows = [
@@ -12883,6 +13004,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               }
               return;
             }
+            // Free Donation must never count toward Monthly Fee months
+            if (!isTokenDonationPayment(p)) return;
             const mIdx = parseAnnualMonthIndexForYear(
               p.month,
               p.createdAt,
@@ -12891,18 +13014,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             if (mIdx < 0 || mIdx > 11) return;
             labelConfirmed[mIdx] += amt;
           } else if (isPaymentPending(p)) {
-            if (isTokenDonationPayment(p)) {
-              if (resolveAllocationYear(p) === targetYear)
-                pendingTokens.push(p);
-              return;
-            }
-            const mIdx = parseAnnualMonthIndexForYear(
-              p.month,
-              p.createdAt,
-              targetYear,
-            );
-            if (mIdx < 0 || mIdx > 11) return;
-            pendingMonths[mIdx] += amt;
+            if (!isTokenDonationPayment(p)) return;
+            if (resolveAllocationYear(p) === targetYear) pendingTokens.push(p);
           }
         });
 
@@ -12921,11 +13034,15 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         pendingTokens
           .sort((a, b) => tsToDate(a.createdAt) - tsToDate(b.createdAt))
           .forEach((p) => {
-            const r = allocateDonationToMonths(
-              p.amount,
-              runningMonths,
-              monthlyFee,
-            );
+            const r =
+              Array.isArray(p.selectedMonths) && p.selectedMonths.length
+                ? allocateToSelectedMonths(
+                    p.amount,
+                    runningMonths,
+                    monthlyFee,
+                    p.selectedMonths,
+                  )
+                : allocateDonationToMonths(p.amount, runningMonths, monthlyFee);
             for (let i = 0; i < 12; i++) pendingMonths[i] += r.allocation[i];
             runningMonths = r.months;
             pendingExtra += r.extra;
@@ -13055,8 +13172,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           }
 
           if (m.isDueWindow) {
-            // Only Admin / Sub-Admin (finance) can click a month box; members just see status
-            if (!canEditSector("finance")) {
+            // Month boxes are status-only (no click) for everyone
+            {
               return `
               <div class="rounded-xl p-2 border bg-red-50 border-red-200 text-center select-none pointer-events-none" style="user-select:none;-webkit-user-select:none;cursor:default">
                 <p class="text-[11px] font-bold text-red-900">${m.shortName}</p>
@@ -13064,17 +13181,6 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                 <p class="text-[9px] font-bold text-red-700">Due ৳${m.remaining}</p>
               </div>`;
             }
-            return `
-              <button
-                type="button"
-                onclick="prefillMonthlyDonation(${m.idx}, ${targetYear}, ${m.remaining})"
-                class="rounded-xl p-2 border bg-red-50 hover:bg-red-100 border-red-200 text-center transition cursor-pointer"
-                title="Click to pay ${FULL_MONTH_NAMES[m.idx]} ${targetYear} (৳${m.remaining})"
-              >
-                <p class="text-[11px] font-bold text-red-900">${m.shortName}</p>
-                <p class="text-[11px] font-extrabold text-red-600 mt-0.5">${m.effectivePaid > 0 ? `৳${m.effectivePaid}/${monthlyFee}` : "Not Paid"}</p>
-                <p class="text-[9px] font-bold text-red-700">Due ৳${m.remaining}</p>
-              </button>`;
           }
 
           return `
@@ -13120,20 +13226,12 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               <div class="space-y-1 min-w-0">
                 <p class="text-sm font-extrabold text-red-800 flex items-center gap-1.5">
                   <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600 shrink-0"></i>
-                  <span>মাসিক ৳${monthlyFee} Token Donation দেওয়া হয়নি! (${curFullMonth} ${targetYear} Not Paid)</span>
+                  <span>মাসিক ৳${monthlyFee} Token Donation বকেয়া আছে! (Due: ${dueMonths.map((d) => d.shortName).join(", ")} ${targetYear})</span>
                 </p>
                 <p class="text-xs text-red-700 leading-relaxed">
-                  আপনার <strong>${curFullMonth} ${targetYear}</strong> মাসের নির্ধারিত <strong>৳${monthlyFee}</strong> চাঁদা এখনো জমা হয়নি${curDueObj.remaining < monthlyFee ? ` (বাকি ৳${curDueObj.remaining})` : ""}।
-                  ${dueMonths.length > 1 ? `এছাড়া ${targetYear} সালে মোট <strong>${dueMonths.length}টি</strong> মাস বকেয়া রয়েছে (মোট বকেয়া: <strong>৳${totalDueAmt}</strong>)।` : ""}
+                  বকেয়া মাস: <strong>${dueMonths.map((d) => d.shortName).join(", ")} ${targetYear}</strong> — প্রতি মাস <strong>৳${monthlyFee}</strong>, মোট বকেয়া <strong>৳${totalDueAmt}</strong>।
                 </p>
               </div>
-              <button
-                type="button"
-                onclick="prefillMonthlyDonation(${curMonthIdx}, ${targetYear}, ${curDueObj.remaining})"
-                class="shrink-0 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition"
-              >
-                Pay ${curFullMonth} (৳${curDueObj.remaining})
-              </button>
             </div>`;
         } else if (curMonthPending && dueMonths.length === 0) {
           const curFullMonth = FULL_MONTH_NAMES[curMonthIdx];
@@ -13157,13 +13255,6 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                   বকেয়া মাস: <strong>${dueMonths.map((d) => d.shortName).join(", ")} ${targetYear}</strong> (মোট বকেয়া: <strong>৳${totalDueAmt}</strong>)।
                 </p>
               </div>
-              <button
-                type="button"
-                onclick="prefillMonthlyDonation(${firstDue.idx}, ${targetYear}, ${firstDue.remaining})"
-                class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition"
-              >
-                Pay ${firstDue.shortName} (৳${firstDue.remaining})
-              </button>
             </div>`;
         } else {
           alertEl.innerHTML = `
@@ -13198,6 +13289,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         if (cntEl) cntEl.textContent = mine.length;
 
         renderMemberMonthlyStatus(mine);
+        updateTokenExtraHint();
+        renderFreeMonthPicker();
         if (!listEl) return;
 
         if (!mine.length) {
@@ -13475,12 +13568,14 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             phone: currentUserProfile.phone || "",
             senderNumber,
             amount,
-            month:
-              month ||
-              new Date().toLocaleDateString("en-US", {
-                month: "long",
-                year: "numeric",
-              }),
+            // Monthly Fee: due month(s) auto-filled. Free Donation: only month(s) the member picked (optional)
+            month: isToken
+              ? month ||
+                new Date().toLocaleDateString("en-US", {
+                  month: "long",
+                  year: "numeric",
+                })
+              : month,
             paymentMethod,
             note,
             trxId: trxInput,
@@ -14085,12 +14180,20 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             ? p.confirmedAt || p.reviewedAt || p.createdAt
             : p.createdAt,
         );
-        const monthStr =
-          (p.month || "").trim() ||
-          createdD.toLocaleDateString("en-US", {
-            month: "long",
-            year: "numeric",
+        const allocIdxs = [];
+        if (p.allocation?.applied && Array.isArray(p.allocation.months)) {
+          p.allocation.months.forEach((v, i) => {
+            if (Number(v) > 0) allocIdxs.push(i);
           });
+        }
+        const monthStr = allocIdxs.length
+          ? fmtDueMonthsLabel(allocIdxs, p.allocation.year) +
+            (Number(p.allocation.extra) > 0 ? " + Extra" : "")
+          : (p.month || "").trim() ||
+            createdD.toLocaleDateString("en-US", {
+              month: "long",
+              year: "numeric",
+            });
         const orgSubtitle =
           (paymentSettings.receiptOrgSub || "").trim() ||
           "Official Member Portal & Community Welfare";
@@ -14106,7 +14209,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           : "";
         // "Clear" status: all 12 months of the year are fully paid
         let yearClear = "";
-        if (confirmed) {
+        if (confirmed && isTokenDonationPayment(p)) {
           try {
             const st = getMemberMonthlyFeeState(
               {
@@ -14141,7 +14244,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           csfId: csfIdVal,
           phone: phoneVal,
           category: p.category || p.purpose || "Donation",
-          month: monthStr,
+          month: isTokenDonationPayment(p) ? monthStr : (p.month || "").trim(),
           method:
             (p.paymentMethod || (p.trxId ? "Verified Transfer" : "Pending")) +
             (p.senderNumber ? ` (From: ${p.senderNumber})` : ""),
@@ -14226,7 +14329,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                 ${rowHtml("CSF ID", r.csfId)}
                 ${rowHtml("Mobile", r.phone)}
                 ${rowHtml("Category", r.category)}
-                ${rowHtml("Month / Period", r.month)}
+                ${r.month ? rowHtml("Month / Period", r.month) : ""}
                 ${rowHtml("Payment Method", r.method)}
                 ${r.confirmed && r.trxId ? rowHtml("Transaction Ref", r.trxId) : ""}
                 ${r.yearClear ? rowHtml("Year Status", r.yearClear) : ""}
@@ -14398,7 +14501,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           ["CSF ID", r.csfId],
           ["Mobile", r.phone],
           ["Category", r.category],
-          ["Month / Period", r.month],
+          ...(r.month ? [["Month / Period", r.month]] : []),
           ["Payment Method", r.method],
         ];
         if (r.confirmed && r.trxId) {
@@ -14676,6 +14779,245 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         pdf.save(`finance-${scopeLabel().replace(/\s+/g, "-")}.pdf`);
       };
 
+      // ================= MEMBER-WISE PAYMENT SEARCH (added feature) =================
+      // Uses existing: allMembers, allPayments, allFinance, isPaymentConfirmed,
+      // escapeHtml, BDT, localDateStr, showToast. Nothing existing is modified.
+      function mpsNorm(v) {
+        return String(v || "")
+          .trim()
+          .toLowerCase();
+      }
+
+      function mpsSafeDate(ts) {
+        if (!ts) return null;
+        if (typeof ts.toDate === "function") return ts.toDate();
+        if (typeof ts.seconds === "number") return new Date(ts.seconds * 1000);
+        const d = new Date(ts);
+        return isNaN(d.getTime()) ? null : d;
+      }
+
+      function mpsPaymentBelongsTo(p, m) {
+        if (p.uid && m.id && p.uid === m.id) return true;
+        const c = mpsNorm(m.csfId);
+        return !!c && mpsNorm(p.csfId) === c;
+      }
+
+      function mpsFinanceBelongsTo(f, m) {
+        if (f.source !== "manual_annual_entry") return false;
+        if (f.memberUid && f.memberUid === m.id) return true;
+        const c = mpsNorm(m.csfId);
+        return !!c && mpsNorm(f.note).includes("(" + c + ")");
+      }
+
+      function mpsBuildRecords(m) {
+        const recs = [];
+        // 1) Confirmed member payments (collection "payments")
+        allPayments
+          .filter(isPaymentConfirmed)
+          .filter((p) => mpsPaymentBelongsTo(p, m))
+          .forEach((p) => {
+            const d =
+              mpsSafeDate(p.confirmedAt) ||
+              mpsSafeDate(p.memberPaidAt) ||
+              mpsSafeDate(p.createdAt);
+            recs.push({
+              date: d ? localDateStr(d) : "",
+              ts: d ? d.getTime() : 0,
+              fund: String(p.category || p.purpose || "Free Donation").trim(),
+              period: p.month || "",
+              method: p.paymentMethod || "",
+              ref: p.receiptNo || p.trxId || "",
+              amount: Number(p.amount) || 0,
+            });
+          });
+        // 2) Manual annual-sheet entries recorded in the Income Ledger
+        allFinance
+          .filter((f) => f.type === "income" && mpsFinanceBelongsTo(f, m))
+          .forEach((f) => {
+            const d = f.date
+              ? new Date(f.date + "T00:00:00")
+              : mpsSafeDate(f.createdAt);
+            recs.push({
+              date: f.date || (d ? localDateStr(d) : ""),
+              ts: d && !isNaN(d.getTime()) ? d.getTime() : 0,
+              fund: String(f.category || "Other").trim(),
+              period: "",
+              method: "Manual sheet entry",
+              ref: "",
+              amount: Number(f.amount) || 0,
+            });
+          });
+        recs.sort((a, b) => b.ts - a.ts);
+        return recs;
+      }
+
+      function mpsFundTotals(recs) {
+        const map = {};
+        recs.forEach((r) => {
+          map[r.fund] = (map[r.fund] || 0) + r.amount;
+        });
+        return Object.entries(map).sort((a, b) => b[1] - a[1]);
+      }
+
+      window.searchMemberPayments = () => {
+        const box = document.getElementById("fin-msearch-result");
+        if (!box) return;
+        const q = mpsNorm(document.getElementById("fin-msearch-input")?.value);
+        if (!q) {
+          box.innerHTML = `<p class="text-xs text-slate-500">Type a CSF ID or member name, then press Search.</p>`;
+          return;
+        }
+        const matches = allMembers.filter(
+          (m) => mpsNorm(m.csfId).includes(q) || mpsNorm(m.name).includes(q),
+        );
+        const exact = matches.filter((m) => mpsNorm(m.csfId) === q);
+        const list = exact.length ? exact : matches;
+        if (!list.length) {
+          box.innerHTML = `<p class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">No member found for "${escapeHtml(q)}".</p>`;
+          return;
+        }
+        if (list.length === 1) {
+          window.renderMemberPaymentReport(list[0].id);
+          return;
+        }
+        box.innerHTML = `
+          <p class="text-xs text-slate-500 mb-1.5">${list.length} members found - select one:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-56 overflow-y-auto">
+            ${list
+              .slice(0, 30)
+              .map(
+                (m) => `<button type="button" data-allow-viewonly="true" onclick="renderMemberPaymentReport('${escapeHtml(m.id)}')" class="text-left bg-white/80 hover:bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2 text-sm">
+                  <span class="font-bold text-slate-800">${escapeHtml(m.name || "Member")}</span>
+                  <span class="text-[11px] text-slate-500"> • ID: ${escapeHtml(m.csfId || "N/A")}</span>
+                </button>`,
+              )
+              .join("")}
+          </div>`;
+      };
+
+      window.clearMemberPaymentSearch = () => {
+        const input = document.getElementById("fin-msearch-input");
+        const box = document.getElementById("fin-msearch-result");
+        if (input) input.value = "";
+        if (box) box.innerHTML = "";
+      };
+
+      window.renderMemberPaymentReport = (memberId) => {
+        const box = document.getElementById("fin-msearch-result");
+        const m = allMembers.find((x) => x.id === memberId);
+        if (!box || !m) return;
+        const recs = mpsBuildRecords(m);
+        const funds = mpsFundTotals(recs);
+        const grand = recs.reduce((s, r) => s + r.amount, 0);
+        box.innerHTML = `
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p class="text-base font-extrabold text-emerald-950">${escapeHtml(m.name || "Member")}</p>
+                <p class="text-xs font-semibold text-emerald-700">CSF ID: ${escapeHtml(m.csfId || "N/A")}</p>
+              </div>
+              <button type="button" data-allow-viewonly="true" onclick="printMemberPaymentReport('${escapeHtml(m.id)}')" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs px-3.5 py-2 rounded-xl font-semibold transition">Print / Save as PDF</button>
+            </div>
+            ${
+              !recs.length
+                ? `<p class="text-sm text-slate-500 text-center py-4">No confirmed payment records found for this member.</p>`
+                : `
+            <div>
+              <p class="text-[11px] font-bold text-slate-500 uppercase mb-1">Total by fund</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${funds
+                  .map(
+                    ([fund, amt]) => `<div class="flex items-center justify-between bg-white/80 border border-emerald-100 rounded-xl px-3 py-2">
+                      <span class="text-sm font-semibold text-slate-700 truncate">${escapeHtml(fund)}</span>
+                      <span class="text-sm font-extrabold text-emerald-700 shrink-0 ml-2">${BDT(amt)}</span>
+                    </div>`,
+                  )
+                  .join("")}
+              </div>
+              <div class="flex items-center justify-between bg-emerald-700 text-white rounded-xl px-3 py-2 mt-1.5">
+                <span class="text-sm font-bold">Combined total</span>
+                <span class="text-sm font-extrabold">${BDT(grand)}</span>
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold text-slate-500 uppercase mb-1">Payment records (${recs.length})</p>
+              <div class="space-y-1.5 max-h-80 overflow-y-auto">
+                ${recs
+                  .map(
+                    (r) => `<div class="bg-white/80 border border-emerald-100 rounded-xl px-3 py-2 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(r.fund)}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${escapeHtml(r.date || "-")}${r.period ? " • " + escapeHtml(r.period) : ""}${r.method ? " • " + escapeHtml(r.method) : ""}${r.ref ? " • " + escapeHtml(r.ref) : ""}</p>
+                      </div>
+                      <span class="font-extrabold text-sm text-emerald-700 shrink-0">${BDT(r.amount)}</span>
+                    </div>`,
+                  )
+                  .join("")}
+              </div>
+            </div>`
+            }
+          </div>`;
+      };
+
+      window.printMemberPaymentReport = (memberId) => {
+        const m = allMembers.find((x) => x.id === memberId);
+        if (!m) return;
+        const recs = mpsBuildRecords(m);
+        if (!recs.length) return showToast("No payment records to print.", "warn");
+        const funds = mpsFundTotals(recs);
+        const grand = recs.reduce((s, r) => s + r.amount, 0);
+        const fmt = (n) =>
+          "BDT " +
+          Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+        const html = `<!doctype html><html><head><meta charset="utf-8">
+          <title>Payment Report - ${escapeHtml(m.name || "Member")}<\/title>
+          <style>
+            body{font-family:"Plus Jakarta Sans","Segoe UI","Noto Sans Bengali",Arial,sans-serif;color:#0f172a;margin:24px;font-size:12px}
+            .hd{background:#064e3b;color:#fff;padding:14px 16px;border-radius:8px}
+            .hd h1{margin:0;font-size:18px}.hd p{margin:3px 0 0;font-size:12px}
+            .meta{margin:14px 0;font-size:13px}.meta b{font-size:15px}
+            table{width:100%;border-collapse:collapse;margin-top:8px}
+            th{background:#065f46;color:#fff;text-align:left;padding:6px 8px;font-size:11px}
+            td{border-bottom:1px solid #e2e8f0;padding:6px 8px;vertical-align:top}
+            .r{text-align:right;white-space:nowrap}
+            h3{margin:18px 0 4px;font-size:13px;color:#064e3b}
+            .tot td{font-weight:800;background:#ecfdf5;border-top:2px solid #065f46}
+            .ft{margin-top:18px;font-size:10px;color:#64748b}
+            @media print{body{margin:10mm}}
+          <\/style><\/head><body>
+          <div class="hd"><h1>DARBER E CHANDPURISHAH<\/h1><p>Member Payment Report<\/p><\/div>
+          <div class="meta"><b>${escapeHtml(m.name || "Member")}<\/b><br>CSF ID: ${escapeHtml(m.csfId || "N/A")}<\/div>
+          <h3>Total by fund<\/h3>
+          <table><thead><tr><th>Fund<\/th><th class="r">Total<\/th><\/tr><\/thead><tbody>
+            ${funds.map(([f, a]) => `<tr><td>${escapeHtml(f)}<\/td><td class="r">${fmt(a)}<\/td><\/tr>`).join("")}
+            <tr class="tot"><td>Combined total<\/td><td class="r">${fmt(grand)}<\/td><\/tr>
+          <\/tbody><\/table>
+          <h3>Payment records (${recs.length})<\/h3>
+          <table><thead><tr><th>#<\/th><th>Date<\/th><th>Fund<\/th><th>Period<\/th><th>Method<\/th><th>Ref<\/th><th class="r">Amount<\/th><\/tr><\/thead><tbody>
+            ${recs
+              .map(
+                (r, i) => `<tr><td>${i + 1}<\/td><td>${escapeHtml(r.date || "-")}<\/td><td>${escapeHtml(r.fund)}<\/td><td>${escapeHtml(r.period || "")}<\/td><td>${escapeHtml(r.method || "")}<\/td><td>${escapeHtml(r.ref || "")}<\/td><td class="r">${fmt(r.amount)}<\/td><\/tr>`,
+              )
+              .join("")}
+          <\/tbody><\/table>
+          <p class="ft">Generated on ${new Date().toLocaleDateString("en-GB")} • Confirmed payments only.<\/p>
+          <\/body><\/html>`;
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText =
+          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+        document.body.appendChild(iframe);
+        const w = iframe.contentWindow;
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        w.onafterprint = () => iframe.remove();
+        setTimeout(() => iframe.remove(), 120000);
+        setTimeout(() => {
+          w.focus();
+          w.print();
+        }, 400);
+      };
+
       // ---------- SIGNATURE PAD & UPLOAD HELPERS ----------
       function updateSignaturePreviewUI(dataUrl) {
         pendingSignatureDataUrl = dataUrl || "";
@@ -14923,6 +15265,32 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         };
       }
 
+      // Allocates only into the months the member selected (Monthly Fee payments)
+      function allocateToSelectedMonths(amount, paidMonths, fee, selected) {
+        const f = Number(fee) > 0 ? Math.round(Number(fee)) : 11;
+        let left = Math.max(0, Math.round(Number(amount) || 0));
+        const base = normalizeAnnualMonths(paidMonths).map((v) =>
+          Math.min(Math.round(v), f),
+        );
+        const allocation = Array(12).fill(0);
+        const sel = Array.from(new Set(selected || []))
+          .filter((i) => Number.isInteger(i) && i >= 0 && i <= 11)
+          .sort((a, b) => a - b);
+        for (const i of sel) {
+          if (left <= 0) break;
+          const room = f - base[i];
+          if (room <= 0) continue;
+          const put = Math.min(room, left);
+          allocation[i] = put;
+          left -= put;
+        }
+        return {
+          allocation,
+          extra: left,
+          months: base.map((v, i) => v + allocation[i]),
+        };
+      }
+
       // Caps every month at the fixed fee. Any overflow is moved to unpaid months first, remainder -> Extra Donation.
       function normalizeMonthsAndExtra(months, extra, fee) {
         const f = Number(fee) > 0 ? Math.round(Number(fee)) : 11;
@@ -14948,6 +15316,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
       }
 
       function resolveAllocationYear(p) {
+        if (Number(p?.selectedYear) > 2000) return Number(p.selectedYear);
         const m = String(p?.month || "").match(/\b(20\d{2})\b/);
         if (m) return Number(m[1]);
         return Number(publicAnnualFund?.activeYear) || new Date().getFullYear();
@@ -14968,6 +15337,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const sums = Array(12).fill(0);
         allPayments.filter(isPaymentConfirmed).forEach((p) => {
           if (p.allocation?.applied) return;
+          if (!isTokenDonationPayment(p)) return; // Free Donation stays out of the monthly sheet
           if (!annualRowMatches(row, p.uid || "", p.csfId, p.name)) return;
           const mIdx = parseAnnualMonthIndexForYear(
             p.month,
@@ -15012,7 +15382,10 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           const prevExtra = row.extra || 0;
           foldLegacyConfirmedIntoRow(sheet, row);
           const n = normalizeMonthsAndExtra(row.months, row.extra, fee);
-          const r = allocateDonationToMonths(p.amount, n.months, fee);
+          const r =
+            Array.isArray(p.selectedMonths) && p.selectedMonths.length
+              ? allocateToSelectedMonths(p.amount, n.months, fee, p.selectedMonths)
+              : allocateDonationToMonths(p.amount, n.months, fee);
           row.months = r.months;
           row.extra = n.extra + r.extra;
           const ok = await saveAnnualSheetToCloud(sheet);
@@ -16052,6 +16425,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
         confirmed.forEach((p) => {
           if (p.allocation?.applied) return; // already allocated on confirmation
+          if (!isTokenDonationPayment(p)) return; // Free Donation stays out of the monthly sheet
           const mIdx = parseAnnualMonthIndexForYear(
             p.month,
             p.createdAt,
