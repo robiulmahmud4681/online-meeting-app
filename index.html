@@ -871,6 +871,10 @@
         border-color: rgba(56, 189, 248, 0.5) !important;
         color: #7dd3fc !important;
       }
+      #mypay-history-overlay { background: #ecfdf5; }
+      #mypay-history-bar { background: #ecfdf5; }
+      html.dark #mypay-history-overlay,
+      html.dark #mypay-history-bar { background: #0f172a; }
     </style>
     <script>
       try {
@@ -3421,29 +3425,22 @@
             </div>
           </div>
 
-          <div class="glass p-5 rounded-2xl space-y-3">
-            <h3
-              class="font-bold text-emerald-950 border-b border-emerald-100 pb-2 flex items-center gap-2"
-            >
-              <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
-              <span>Payment History</span>
-            </h3>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Monthly Fee</span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Free Donation</span>
+          <button
+            type="button"
+            onclick="openMyPayHistory()"
+            class="w-full text-left glass p-4 rounded-2xl border border-emerald-200 flex items-center justify-between gap-3 hover:bg-emerald-50/60 transition"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <i data-lucide="history" class="w-5 h-5"></i>
               </div>
-              <div class="inline-flex rounded-lg border border-emerald-200 overflow-hidden text-[11px] font-bold">
-                <button type="button" id="mypay-f-all" onclick="setMypayFilter('all')">All</button>
-                <button type="button" id="mypay-f-monthly" onclick="setMypayFilter('monthly')">Monthly</button>
-                <button type="button" id="mypay-f-free" onclick="setMypayFilter('free')">Donation</button>
+              <div class="min-w-0">
+                <p class="font-bold text-emerald-950">Payment History</p>
+                <p id="mypay-hist-sub" class="text-xs text-slate-500">Tap to view all payments</p>
               </div>
             </div>
-            <div
-              id="mypay-list"
-              class="space-y-2 max-h-[480px] overflow-y-auto overscroll-contain rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-2.5"
-            ></div>
-          </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+          </button>
         </section>
 
         <!-- EVENTS TAB -->
@@ -7025,6 +7022,40 @@
         </div>
       </div>
     </div>
+    <!-- ================= PAYMENT HISTORY VIEW ================= -->
+    <div id="mypay-history-overlay" class="hidden fixed inset-0 z-[70] overflow-y-auto overscroll-contain">
+      <div class="max-w-2xl mx-auto px-3 sm:px-5 pb-12">
+        <div id="mypay-history-bar" class="sticky top-0 z-10 -mx-3 sm:-mx-5 px-3 sm:px-5 py-3 flex items-center gap-3 border-b border-emerald-200">
+          <button
+            type="button"
+            onclick="closeMyPayHistory()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back</span>
+          </button>
+          <h3 class="font-extrabold text-emerald-950 flex items-center gap-2 text-base">
+            <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
+            <span>Payment History</span>
+          </h3>
+        </div>
+        <div class="space-y-3 pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Monthly Fee</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Free Donation</span>
+            </div>
+            <div class="inline-flex rounded-lg border border-emerald-200 overflow-hidden text-[11px] font-bold">
+              <button type="button" id="mypay-f-all" onclick="setMypayFilter('all')">All</button>
+              <button type="button" id="mypay-f-monthly" onclick="setMypayFilter('monthly')">Monthly</button>
+              <button type="button" id="mypay-f-free" onclick="setMypayFilter('free')">Donation</button>
+            </div>
+          </div>
+          <div id="mypay-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ================= MONEY RECEIPT MODAL ================= -->
     <div
       id="receipt-modal"
@@ -13361,6 +13392,27 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         renderMemberPayments();
       };
 
+      window.openMyPayHistory = () => {
+        const ov = document.getElementById("mypay-history-overlay");
+        if (!ov) return;
+        renderMemberPayments();
+        ov.classList.remove("hidden");
+        ov.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+        lucide.createIcons();
+      };
+      window.closeMyPayHistory = () => {
+        const ov = document.getElementById("mypay-history-overlay");
+        if (ov) ov.classList.add("hidden");
+        document.body.style.overflow = "";
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const rm = document.getElementById("receipt-modal");
+        if (rm && !rm.classList.contains("hidden")) return;
+        closeMyPayHistory();
+      });
+
       function renderMemberPayments() {
         const listEl = document.getElementById("mypay-list");
         const mine = allPayments.filter((p) => p.uid === currentUser?.uid);
@@ -13385,6 +13437,11 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         renderMemberMonthlyStatus(mine);
         updateTokenExtraHint();
         renderFreeMonthPicker();
+        const histSub = document.getElementById("mypay-hist-sub");
+        if (histSub)
+          histSub.textContent = mine.length
+            ? `${mine.length} payment${mine.length > 1 ? "s" : ""} • Tap to view`
+            : "No payments yet";
         if (!listEl) return;
 
         const isTokP = (p) =>
