@@ -10274,7 +10274,7 @@
         docPdf.setTextColor(255, 255, 255);
         docPdf.setFont("helvetica", "bold");
         docPdf.setFontSize(16);
-        docPdf.text("DARBER E CHANDPURISHAH", 14, 12);
+        docPdf.text("Chandpurisha Special Force (CSF)", 14, 12);
 
         docPdf.setFont("helvetica", "normal");
         docPdf.setFontSize(10);
@@ -10335,7 +10335,7 @@
             docPdf.setFontSize(8);
             docPdf.setTextColor(100, 116, 139);
             docPdf.text(
-              `Generated on ${new Date().toLocaleString()} • DARBER E CHANDPURISHAH`,
+              `Generated on ${new Date().toLocaleString()} • Chandpurisha Special Force (CSF)`,
               14,
               docPdf.internal.pageSize.height - 10,
             );
@@ -14221,6 +14221,145 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
       };
 
       // ---------- MONEY RECEIPT (MODAL PREVIEW + ENGLISH PDF) ----------
+      // ===== CSF unified paper design (logo + Collector Sign + Admin Sign) =====
+      const CSF_ORG_NAME = "Chandpurisha Special Force (CSF)";
+      const CSF_ORG_SUB_DEFAULT = "Official Member Portal & Community Welfare";
+      const CSF_LOGO_DATA = "data:image/jpeg;base64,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";
+      function csfOrgSub() {
+        return (
+          (paymentSettings.receiptOrgSub || "").trim() || CSF_ORG_SUB_DEFAULT
+        );
+      }
+
+      // jsPDF: page frame (green bars, logo, title, subtitle, pill) + footer
+      function csfPdfDrawFrame(pdf, ctx) {
+        const pw = pdf.internal.pageSize.getWidth();
+        const ph = pdf.internal.pageSize.getHeight();
+        const x0 = 12,
+          y0 = 12,
+          w = pw - 24,
+          h = ph - 24;
+        pdf.setDrawColor(6, 95, 70);
+        pdf.setLineWidth(0.7);
+        pdf.line(x0, y0, x0, y0 + h);
+        pdf.line(x0 + w, y0, x0 + w, y0 + h);
+        pdf.setFillColor(6, 95, 70);
+        pdf.rect(x0, y0, w, 3.5, "F");
+        pdf.rect(x0, y0 + h - 3, w, 3, "F");
+        if (ctx.logo) {
+          try {
+            pdf.addImage(ctx.logo, "PNG", x0 + 8, y0 + 8, 17, 17);
+          } catch (_) {}
+        }
+        const tx = ctx.logo ? x0 + 29 : x0 + 8;
+        pdf.setTextColor(6, 95, 70);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(17);
+        pdf.text(CSF_ORG_NAME, tx, y0 + 15.5);
+        pdf.setTextColor(71, 85, 105);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        pdf.text(csfOrgSub(), tx, y0 + 21.5, { maxWidth: w - 40 });
+        pdf.setDrawColor(6, 95, 70);
+        pdf.setLineWidth(0.6);
+        pdf.line(x0 + 6, y0 + 28, x0 + w - 6, y0 + 28);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(10.5);
+        const pillW = Math.max(68, pdf.getTextWidth(ctx.pill) + 16);
+        pdf.setFillColor(6, 95, 70);
+        pdf.roundedRect(x0 + (w - pillW) / 2, y0 + 32, pillW, 8.5, 4, 4, "F");
+        pdf.setTextColor(255, 255, 255);
+        pdf.text(ctx.pill, x0 + w / 2, y0 + 37.8, { align: "center" });
+        pdf.setTextColor(100, 116, 139);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(8.5);
+        pdf.text(
+          "Thank you for your generous cooperation.",
+          x0 + w / 2,
+          y0 + h - 7,
+          { align: "center" },
+        );
+      }
+
+      // jsPDF: Collector Sign + Admin Sign lines (call once, on the last page)
+      function csfPdfDrawSigs(pdf) {
+        const pw = pdf.internal.pageSize.getWidth();
+        const ph = pdf.internal.pageSize.getHeight();
+        const x0 = 12,
+          w = pw - 24;
+        const lineY = ph - 12 - 17;
+        const c1 = x0 + 40,
+          c2 = x0 + w - 40;
+        pdf.setDrawColor(51, 65, 85);
+        pdf.setLineWidth(0.4);
+        pdf.line(c1 - 25, lineY, c1 + 25, lineY);
+        pdf.line(c2 - 25, lineY, c2 + 25, lineY);
+        pdf.setTextColor(51, 65, 85);
+        pdf.setFont("helvetica", "normal");
+        pdf.setFontSize(9);
+        pdf.text("Collector Sign", c1, lineY + 5, { align: "center" });
+        pdf.text("Admin Sign", c2, lineY + 5, { align: "center" });
+      }
+
+      // HTML print pages (Member Payment Report / Extra Donation Report)
+      function csfPrintShell(pill, titleTag, extraCss, bodyHtml) {
+        return `<!doctype html><html><head><meta charset="utf-8">
+          <title>${titleTag}<\/title>
+          <style>
+            @page{size:A4;margin:8mm}
+            *{box-sizing:border-box}
+            body{font-family:"Plus Jakarta Sans","Segoe UI","Noto Sans Bengali",Arial,sans-serif;color:#0f172a;margin:0;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+            .paper{border-left:2px solid #065f46;border-right:2px solid #065f46;min-height:277mm;display:flex;flex-direction:column}
+            .bar{height:3.5mm;background:#065f46}
+            .inner{flex:1;display:flex;flex-direction:column;padding:6mm 7mm 4mm}
+            .org{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid #065f46}
+            .org img{width:62px;height:62px;object-fit:contain}
+            .org h1{margin:0;font-size:24px;color:#065f46;font-weight:800;line-height:1.15}
+            .org p{margin:3px 0 0;font-size:11px;color:#475569}
+            .pillwrap{text-align:center;margin:14px 0 12px}
+            .pill{display:inline-block;background:#065f46;color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:7px 28px;border-radius:999px}
+            .content{flex:1}
+            .meta{margin:10px 0;font-size:13px}.meta b{font-size:15px}
+            table{width:100%;border-collapse:collapse;margin-top:8px}
+            th{background:#065f46;color:#fff;text-align:left;padding:6px 8px;font-size:11px}
+            td{border-bottom:1px solid #e2e8f0;padding:6px 8px;vertical-align:top}
+            tbody tr:nth-child(even) td{background:#f8fafc}
+            .r{text-align:right;white-space:nowrap}
+            h3{margin:16px 0 4px;font-size:13px;color:#065f46}
+            .tot td{font-weight:800;background:#ecfdf5 !important;border-top:2px solid #065f46}
+            .ft{margin-top:14px;font-size:10px;color:#64748b}
+            .sigs{display:flex;justify-content:space-between;gap:20px;margin-top:48px;padding:0 6mm}
+            .sig{width:42%;text-align:center;border-top:1px solid #334155;padding-top:4px;font-size:11px;color:#334155}
+            .thanks{text-align:center;color:#64748b;font-size:11px;margin-top:16px}
+            ${extraCss || ""}
+          <\/style><\/head><body>
+          <div class="paper"><div class="bar"><\/div><div class="inner">
+            <div class="org"><img src="${CSF_LOGO_DATA}" alt="CSF Logo"><div><h1>${CSF_ORG_NAME}<\/h1><p>${escapeHtml(csfOrgSub())}<\/p><\/div><\/div>
+            <div class="pillwrap"><span class="pill">${escapeHtml(pill)}<\/span><\/div>
+            <div class="content">${bodyHtml}<\/div>
+            <div class="sigs"><div class="sig">Collector Sign<\/div><div class="sig">Admin Sign<\/div><\/div>
+            <div class="thanks">Thank you for your generous cooperation.<\/div>
+          <\/div><div class="bar"><\/div><\/div>
+          <\/body><\/html>`;
+      }
+
+      function csfPrintHtml(html) {
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText =
+          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+        document.body.appendChild(iframe);
+        const w = iframe.contentWindow;
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        w.onafterprint = () => iframe.remove();
+        setTimeout(() => iframe.remove(), 120000);
+        setTimeout(() => {
+          w.focus();
+          w.print();
+        }, 500);
+      }
+
       function getReceiptData(paymentId) {
         const p = allPayments.find((x) => x.id === paymentId);
         if (!p) return null;
@@ -14313,7 +14452,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           orgSubtitle,
           signerName,
           signatureImg,
-          logoSrc: homeImages?.logo || "./csf-logo.png",
+          logoSrc: CSF_LOGO_DATA,
         };
       }
 
@@ -14332,19 +14471,28 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
         const sealAndSigHtml = r.confirmed
           ? `
-            <div class="mt-6 pt-3 flex items-end justify-between gap-4 flex-wrap">
-              <div class="border-2 border-emerald-700 rounded-lg px-4 py-1.5 -rotate-6 inline-block select-none">
-                <span class="receipt-emerald-text text-sm sm:text-base font-extrabold tracking-widest uppercase">PAID</span>
-              </div>
-              <div class="text-center min-w-[170px] ml-auto">
+            <div class="mt-6 pt-3 grid grid-cols-3 items-end gap-2">
+              <div class="text-center">
                 ${
                   r.signatureImg
-                    ? `<img src="${r.signatureImg}" alt="Collector Signature" class="h-12 max-w-[160px] mx-auto object-contain mb-1" />`
-                    : `<div class="h-9"></div>`
+                    ? `<img src="${r.signatureImg}" alt="Collector Signature" class="h-12 max-w-[130px] mx-auto object-contain mb-1" />`
+                    : `<div class="h-10"></div>`
                 }
                 <div class="border-t border-slate-700 pt-1">
-                  <p class="receipt-dark-text text-xs sm:text-sm font-bold">${escapeHtml(r.signerName)}</p>
-                  <p class="receipt-muted-text text-[11px]">Collector's Signature</p>
+                  <p class="receipt-dark-text text-[11px] sm:text-xs font-bold break-words">${escapeHtml(r.signerName)}</p>
+                  <p class="receipt-muted-text text-[11px]">Collector Sign</p>
+                </div>
+              </div>
+              <div class="flex justify-center">
+                <div class="border-2 border-emerald-700 rounded-lg px-3 py-1.5 -rotate-6 inline-block select-none">
+                  <span class="receipt-emerald-text text-sm sm:text-base font-extrabold tracking-widest uppercase">PAID</span>
+                </div>
+              </div>
+              <div class="text-center">
+                <div class="h-10"></div>
+                <div class="border-t border-slate-700 pt-1">
+                  <p class="text-[11px] sm:text-xs">&nbsp;</p>
+                  <p class="receipt-muted-text text-[11px]">Admin Sign</p>
                 </div>
               </div>
             </div>`
@@ -14367,7 +14515,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                   class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-emerald-700 bg-white shrink-0"
                 />
                 <div class="min-w-0">
-                  <h4 class="receipt-emerald-text text-lg sm:text-2xl font-extrabold tracking-tight leading-tight">Chandpurisha Special Force</h4>
+                  <h4 class="receipt-emerald-text text-lg sm:text-2xl font-extrabold tracking-tight leading-tight">Chandpurisha Special Force (CSF)</h4>
                   <p class="receipt-muted-text text-[11px] sm:text-xs mt-0.5">${escapeHtml(r.orgSubtitle)}</p>
                 </div>
               </div>
@@ -14496,7 +14644,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const left = 14;
         const boxW = pageW - 28;
         const top = 14;
-        const boxH = 154;
+        const boxH = 176;
 
         // Crisp paper frame
         pdf.setFillColor(255, 255, 255);
@@ -14521,7 +14669,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         pdf.setTextColor(6, 95, 70);
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(17);
-        pdf.text("Chandpurisha Special Force", titleX, top + 14.5);
+        pdf.text(CSF_ORG_NAME, titleX, top + 14.5);
 
         pdf.setTextColor(71, 85, 105);
         pdf.setFont("helvetica", "normal");
@@ -14615,39 +14763,43 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
         // STRICT RULE: Green seal + Collector signature ONLY appear when Collector has confirmed with Trx ID / URL
         if (r.confirmed) {
-          const sealY = top + boxH - 25;
-          // Green PAID seal
+          const sigY = top + boxH - 18;
+          const c1 = left + 40;
+          const c2 = left + boxW - 40;
+
+          // Green PAID seal (centre)
           pdf.setDrawColor(6, 95, 70);
           pdf.setLineWidth(0.7);
-          pdf.roundedRect(left + 12, sealY, 28, 10, 2, 2, "D");
+          pdf.roundedRect(left + boxW / 2 - 14, sigY - 11, 28, 10, 2, 2, "D");
           pdf.setTextColor(6, 95, 70);
           pdf.setFont("helvetica", "bold");
           pdf.setFontSize(12);
-          pdf.text("PAID", left + 26, sealY + 6.7, { align: "center" });
+          pdf.text("PAID", left + boxW / 2, sigY - 4.3, { align: "center" });
 
-          // Collector Signature image + line + signer name
-          const sigCenterX = left + boxW - 34;
+          // Collector signature image (if saved)
           if (r.signatureImg) {
             const sigPng = await loadImageAsPngDataUrl(r.signatureImg);
             if (sigPng) {
               try {
-                pdf.addImage(sigPng, "PNG", sigCenterX - 18, sealY - 9, 36, 12);
+                pdf.addImage(sigPng, "PNG", c1 - 18, sigY - 14, 36, 12);
               } catch (_) {}
             }
           }
+
+          // Collector Sign + Admin Sign lines
           pdf.setDrawColor(51, 65, 85);
           pdf.setLineWidth(0.4);
-          pdf.line(sigCenterX - 24, sealY + 4, sigCenterX + 24, sealY + 4);
+          pdf.line(c1 - 25, sigY, c1 + 25, sigY);
+          pdf.line(c2 - 25, sigY, c2 + 25, sigY);
           pdf.setTextColor(15, 23, 42);
           pdf.setFont("helvetica", "bold");
           pdf.setFontSize(9.5);
-          pdf.text(r.signerName, sigCenterX, sealY + 9, { align: "center" });
+          pdf.text(r.signerName, c1, sigY + 4.5, { align: "center" });
           pdf.setTextColor(100, 116, 139);
           pdf.setFont("helvetica", "normal");
           pdf.setFontSize(8);
-          pdf.text("Collector's Signature", sigCenterX, sealY + 13, {
-            align: "center",
-          });
+          pdf.text("Collector Sign", c1, sigY + 8.5, { align: "center" });
+          pdf.text("Admin Sign", c2, sigY + 8.5, { align: "center" });
         } else {
           pdf.setTextColor(100, 116, 139);
           pdf.setFont("helvetica", "italic");
@@ -14832,43 +14984,18 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const fmt = (n) =>
           "BDT " +
           Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
-        const html = `<!doctype html><html><head><meta charset="utf-8">
-          <title>Extra Donation Report<\/title>
-          <style>
-            body{font-family:"Plus Jakarta Sans","Segoe UI","Noto Sans Bengali",Arial,sans-serif;color:#0f172a;margin:24px;font-size:12px}
-            .hd{background:#064e3b;color:#fff;padding:14px 16px;border-radius:8px}
-            .hd h1{margin:0;font-size:18px}.hd p{margin:3px 0 0;font-size:12px}
-            .meta{margin:14px 0;font-size:13px}
-            table{width:100%;border-collapse:collapse;margin-top:8px}
-            th{background:#065f46;color:#fff;text-align:left;padding:6px 8px;font-size:11px}
-            td{border-bottom:1px solid #e2e8f0;padding:6px 8px;vertical-align:top}
-            .r{text-align:right;white-space:nowrap}
-            .tot td{font-weight:800;background:#ecfdf5;border-top:2px solid #065f46}
-            .ft{margin-top:18px;font-size:10px;color:#64748b}
-            @media print{body{margin:10mm}}
-          <\/style><\/head><body>
-          <div class="hd"><h1>DARBER E CHANDPURISHAH<\/h1><p>Extra Donation Report<\/p><\/div>
-          <div class="meta">${q ? "CSF ID: <b>" + escapeHtml(q) + "<\/b>" : "All extra donations"}<\/div>
+        const html = csfPrintShell(
+          "Extra Donation Report",
+          "Extra Donation Report",
+          "",
+          `<div class="meta">${q ? "CSF ID: <b>" + escapeHtml(q) + "<\/b>" : "All extra donations"}<\/div>
           <table><thead><tr><th>#<\/th><th>Date<\/th><th>Name<\/th><th>CSF ID<\/th><th class="r">Amount<\/th><\/tr><\/thead><tbody>
             ${rows.map((x, i) => `<tr><td>${i + 1}<\/td><td>${escapeHtml(x.date || "-")}<\/td><td>${escapeHtml(x.donorName || "")}<\/td><td>${escapeHtml(x.csfId || "-")}<\/td><td class="r">${fmt(x.amount)}<\/td><\/tr>`).join("")}
             <tr class="tot"><td colspan="4">Total<\/td><td class="r">${fmt(total)}<\/td><\/tr>
           <\/tbody><\/table>
-          <p class="ft">Generated on ${new Date().toLocaleDateString("en-GB")}<\/p>
-          <\/body><\/html>`;
-        const iframe = document.createElement("iframe");
-        iframe.style.cssText =
-          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
-        document.body.appendChild(iframe);
-        const w = iframe.contentWindow;
-        w.document.open();
-        w.document.write(html);
-        w.document.close();
-        w.onafterprint = () => iframe.remove();
-        setTimeout(() => iframe.remove(), 120000);
-        setTimeout(() => {
-          w.focus();
-          w.print();
-        }, 400);
+          <p class="ft">Generated on ${new Date().toLocaleDateString("en-GB")}<\/p>`,
+        );
+        csfPrintHtml(html);
       };
 
       window.deleteFinanceEntry = async (id) => {
@@ -14949,7 +15076,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       };
 
-      window.exportFinancePDF = () => {
+      window.exportFinancePDF = async () => {
         if (!window.jspdf || !window.jspdf.jsPDF)
           return showToast(
             "PDF library not loaded. Check internet connection.",
@@ -14963,27 +15090,24 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           unit: "mm",
           format: "a4",
         });
+        const ctx = {
+          logo: await loadImageAsPngDataUrl(CSF_LOGO_DATA),
+          pill: "INCOME & EXPENSE STATEMENT",
+        };
         const inc = sumBy(rows, "income");
         const exp = sumBy(rows, "expense");
 
-        pdf.setFillColor(6, 78, 59);
-        pdf.rect(0, 0, 210, 28, "F");
-        pdf.setTextColor(255, 255, 255);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(16);
-        pdf.text("DARBER E CHANDPURISHAH", 14, 12);
+        pdf.setTextColor(30, 41, 59);
         pdf.setFont("helvetica", "normal");
         pdf.setFontSize(10);
-        pdf.text("Income & Expense Statement", 14, 19);
-
-        pdf.setTextColor(30, 41, 59);
-        pdf.text(`Period: ${scopeLabel()}`, 14, 36);
-        pdf.text(`Total Income: ${BDT_PLAIN(inc)}`, 14, 42);
-        pdf.text(`Total Expense: ${BDT_PLAIN(exp)}`, 80, 42);
-        pdf.text(`Net: ${BDT_PLAIN(inc - exp)}`, 150, 42);
+        pdf.text(`Period: ${scopeLabel()}`, 20, 56);
+        pdf.text(`Total Income: ${BDT_PLAIN(inc)}`, 20, 63);
+        pdf.text(`Total Expense: ${BDT_PLAIN(exp)}`, 80, 63);
+        pdf.text(`Net: ${BDT_PLAIN(inc - exp)}`, 140, 63);
 
         pdf.autoTable({
-          startY: 48,
+          startY: 69,
+          margin: { top: 58, bottom: 46, left: 20, right: 20 },
           head: [["#", "Date", "Type", "Category", "Note", "Amount (BDT)"]],
           body: rows.map((x, i) => [
             i + 1,
@@ -14997,7 +15121,9 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           headStyles: { fillColor: [6, 95, 70] },
           styles: { fontSize: 9 },
           columnStyles: { 5: { halign: "right" } },
+          didDrawPage: () => csfPdfDrawFrame(pdf, ctx),
         });
+        csfPdfDrawSigs(pdf);
         pdf.save(`finance-${scopeLabel().replace(/\s+/g, "-")}.pdf`);
       };
 
@@ -15245,24 +15371,11 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const fmt = (n) =>
           "BDT " +
           Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
-        const html = `<!doctype html><html><head><meta charset="utf-8">
-          <title>Payment Report - ${escapeHtml(m.name || "Member")}<\/title>
-          <style>
-            body{font-family:"Plus Jakarta Sans","Segoe UI","Noto Sans Bengali",Arial,sans-serif;color:#0f172a;margin:24px;font-size:12px}
-            .hd{background:#064e3b;color:#fff;padding:14px 16px;border-radius:8px}
-            .hd h1{margin:0;font-size:18px}.hd p{margin:3px 0 0;font-size:12px}
-            .meta{margin:14px 0;font-size:13px}.meta b{font-size:15px}
-            table{width:100%;border-collapse:collapse;margin-top:8px}
-            th{background:#065f46;color:#fff;text-align:left;padding:6px 8px;font-size:11px}
-            td{border-bottom:1px solid #e2e8f0;padding:6px 8px;vertical-align:top}
-            .r{text-align:right;white-space:nowrap}
-            h3{margin:18px 0 4px;font-size:13px;color:#064e3b}
-            .tot td{font-weight:800;background:#ecfdf5;border-top:2px solid #065f46}
-            .ft{margin-top:18px;font-size:10px;color:#64748b}
-            @media print{body{margin:10mm}}
-          <\/style><\/head><body>
-          <div class="hd"><h1>DARBER E CHANDPURISHAH<\/h1><p>Member Payment Report<\/p><\/div>
-          <div class="meta"><b>${escapeHtml(m.name || "Member")}<\/b><br>CSF ID: ${escapeHtml(m.csfId || "N/A")}<\/div>
+        const html = csfPrintShell(
+          "Member Payment Report",
+          `Payment Report - ${escapeHtml(m.name || "Member")}`,
+          "",
+          `<div class="meta"><b>${escapeHtml(m.name || "Member")}<\/b><br>CSF ID: ${escapeHtml(m.csfId || "N/A")}<\/div>
           <h3>Total by fund<\/h3>
           <table><thead><tr><th>Fund<\/th><th class="r">Total<\/th><\/tr><\/thead><tbody>
             ${funds.map(([f, a]) => `<tr><td>${escapeHtml(f)}<\/td><td class="r">${fmt(a)}<\/td><\/tr>`).join("")}
@@ -15276,22 +15389,9 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               )
               .join("")}
           <\/tbody><\/table>
-          <p class="ft">Generated on ${new Date().toLocaleDateString("en-GB")} • Confirmed payments only.<\/p>
-          <\/body><\/html>`;
-        const iframe = document.createElement("iframe");
-        iframe.style.cssText =
-          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
-        document.body.appendChild(iframe);
-        const w = iframe.contentWindow;
-        w.document.open();
-        w.document.write(html);
-        w.document.close();
-        w.onafterprint = () => iframe.remove();
-        setTimeout(() => iframe.remove(), 120000);
-        setTimeout(() => {
-          w.focus();
-          w.print();
-        }, 400);
+          <p class="ft">Generated on ${new Date().toLocaleDateString("en-GB")} • Confirmed payments only.<\/p>`,
+        );
+        csfPrintHtml(html);
       };
 
       // ---------- SIGNATURE PAD & UPLOAD HELPERS ----------
@@ -15782,11 +15882,21 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             manual: m.manual === true,
           }),
         );
-        // Portal (approved) members first, manually added members at the bottom.
-        sheet.members = [
-          ...sheet.members.filter((m) => !isAnnualManualRow(m)),
-          ...sheet.members.filter((m) => isAnnualManualRow(m)),
-        ];
+        // Order by CSF ID serial (21001, 21002, ...). Rows without a numeric
+        // CSF ID (blank, "-", EXIM001 etc.) go to the bottom: portal members
+        // first, then manually added rows. Sort is stable.
+        const csfSerial = (m) => {
+          const id = String(m.csfId || "").trim();
+          return /^\d+$/.test(id) ? Number(id) : Infinity;
+        };
+        const portalRows = sheet.members.filter((m) => !isAnnualManualRow(m));
+        const manualRows = sheet.members.filter((m) => isAnnualManualRow(m));
+        sheet.members = [...portalRows, ...manualRows]
+          .map((m, i) => ({ m, i, k: csfSerial(m) }))
+          .sort((a, b) =>
+            a.k === b.k ? a.i - b.i : a.k < b.k ? -1 : 1,
+          )
+          .map((x) => x.m);
         return sheet;
       }
 
@@ -16955,7 +17065,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         showToast(`Excel sheet CSF-Fund-Sheet-${sheet.year}.csv downloaded!`);
       };
 
-      window.exportAnnualPDF = () => {
+      window.exportAnnualPDF = async () => {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           return showToast(
             "PDF library not loaded. Check internet connection.",
@@ -16973,28 +17083,19 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           unit: "mm",
           format: "a4",
         });
-
-        pdf.setFillColor(6, 78, 59);
-        pdf.rect(0, 0, 297, 24, "F");
-        pdf.setTextColor(255, 255, 255);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(15);
-        pdf.text("CHANDPURISHA SPECIAL FORCE (CSF)", 14, 11);
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(10);
-        pdf.text(
-          `12-Month Annual Fund Sheet - Year ${sheet.year} (${sheet.status.toUpperCase()})`,
-          14,
-          18,
-        );
+        const ctx = {
+          logo: await loadImageAsPngDataUrl(CSF_LOGO_DATA),
+          pill: `12-MONTH ANNUAL FUND SHEET - YEAR ${sheet.year} (${sheet.status.toUpperCase()})`,
+        };
 
         pdf.setTextColor(30, 41, 59);
+        pdf.setFont("helvetica", "normal");
         pdf.setFontSize(9.5);
-        pdf.text(`Members: ${sheet.members.length}`, 14, 31);
-        pdf.text(`Monthly Fee: BDT ${stats.fixed}`, 55, 31);
-        pdf.text(`Regular Fund: BDT ${stats.regularTotal}`, 110, 31);
-        pdf.text(`Extra Fund: BDT ${stats.extraTotal}`, 175, 31);
-        pdf.text(`Grand Total: BDT ${stats.grandTotal}`, 235, 31);
+        pdf.text(`Members: ${sheet.members.length}`, 20, 56);
+        pdf.text(`Monthly Fee: BDT ${stats.fixed}`, 62, 56);
+        pdf.text(`Regular Fund: BDT ${stats.regularTotal}`, 112, 56);
+        pdf.text(`Extra Fund: BDT ${stats.extraTotal}`, 172, 56);
+        pdf.text(`Grand Total: BDT ${stats.grandTotal}`, 228, 56);
 
         const bodyRows = sheet.members.map((m, i) => {
           const rs = stats.rowStats[i];
@@ -17017,15 +17118,16 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         ]);
 
         pdf.autoTable({
-          startY: 36,
+          startY: 62,
+          margin: { top: 58, bottom: 46, left: 20, right: 20 },
           head: [["#", "Member", "CSF ID", ...ANNUAL_MONTH_NAMES, "Extra", "Total"]],
           body: bodyRows,
           headStyles: { fillColor: [6, 95, 70], fontSize: 8 },
           styles: { fontSize: 7.5, halign: "center", cellPadding: 2 },
           columnStyles: {
             0: { cellWidth: 8 },
-            1: { halign: "left", cellWidth: 36 },
-            2: { cellWidth: 20 },
+            1: { halign: "left", cellWidth: 40 },
+            2: { cellWidth: 22 },
           },
           didParseCell: (data) => {
             if (data.row.index === bodyRows.length - 1) {
@@ -17033,8 +17135,9 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               data.cell.styles.fillColor = [241, 245, 249];
             }
           },
+          didDrawPage: () => csfPdfDrawFrame(pdf, ctx),
         });
-
+        csfPdfDrawSigs(pdf);
         pdf.save(`CSF-Fund-Sheet-${sheet.year}.pdf`);
       };
 
