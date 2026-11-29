@@ -724,6 +724,10 @@
         z-index: 1;
         box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.08);
       }
+      .annual-sheet-table .annual-csf-col {
+        min-width: 90px;
+        text-align: center;
+      }
       .annual-sheet-table thead .annual-member-col {
         background: #f8fafc;
         z-index: 3;
@@ -3311,7 +3315,7 @@
                     data-lucide="hand-heart"
                     class="w-4 h-4 text-emerald-600"
                   ></i>
-                  <span>Free Donation (Voluntary / General)</span>
+                  <span>Free Donation </span>
                 </h3>
                 <span
                   class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200"
@@ -3359,7 +3363,7 @@
                     onclick="toggleFreeMonthPanel()"
                     class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm text-left outline-none focus:ring-2 focus:ring-emerald-500"
                   >
-                    <span id="pay-free-month-text" class="text-slate-600 truncate">Select month(s) (optional)</span>
+                    <span id="pay-free-month-text" class="text-slate-600 truncate">Select month(s) (Optional)</span>
                     <span class="text-slate-500 shrink-0">&#9662;</span>
                   </button>
                   <input id="pay-month" type="text" readonly tabindex="-1" class="hidden" value="" />
@@ -4552,6 +4556,57 @@
                     </button>
                   </form>
 
+                  <!-- ===== EXTRA DONATION (added) ===== -->
+                  <div
+                    id="fin-extra-donation-card"
+                    class="bg-white/70 border border-emerald-100 rounded-2xl p-4 space-y-3"
+                  >
+                    <h4 class="text-sm font-bold text-emerald-950">
+                      Extra Donation
+                    </h4>
+                    <form
+                      id="fin-xd-form"
+                      onsubmit="addExtraDonation(event)"
+                      class="space-y-2.5"
+                    >
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input
+                          id="fin-xd-name"
+                          type="text"
+                          required
+                          autocomplete="off"
+                          placeholder="Name"
+                          class="px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                        <input
+                          id="fin-xd-csf"
+                          type="text"
+                          autocomplete="off"
+                          data-allow-viewonly="true"
+                          oninput="onExtraDonationCsfInput()"
+                          placeholder="CSF ID"
+                          class="px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                        <input
+                          id="fin-xd-amount"
+                          type="number"
+                          min="0.01"
+                          step="any"
+                          required
+                          placeholder="Amount (৳)"
+                          class="px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                        />
+                      </div>
+                      <button
+                        id="fin-xd-btn"
+                        type="submit"
+                        class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition"
+                      >
+                        Add Donation
+                      </button>
+                    </form>
+                  </div>
+
                   <div
                     class="flex flex-wrap items-center justify-between gap-2"
                   >
@@ -4604,6 +4659,7 @@
                         autocomplete="off"
                         data-allow-viewonly="true"
                         placeholder="Search by CSF ID or member name"
+                        oninput="mpsAutoSearch()"
                         onkeydown="if(event.key==='Enter'){event.preventDefault();searchMemberPayments();}"
                         class="flex-1 px-3 py-2.5 bg-white border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                       />
@@ -4997,14 +5053,14 @@
                       </form>
 
                       <div class="flex flex-wrap items-center gap-2">
-                        <input
+                        <!-- <input
                           id="fin-annual-search"
                           type="search"
                           data-allow-viewonly="true"
                           oninput="renderAnnualSheetTableOnly()"
                           placeholder="Search member / ID..."
                           class="px-3 py-2 bg-white border border-emerald-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500 w-40 sm:w-44"
-                        />
+                        /> -->
                         <button
                           type="button"
                           id="fin-annual-sync-members-btn"
@@ -9595,6 +9651,9 @@
             setupPresence(user.uid);
             wasInApp = true;
             listenAllData();
+            // Return to the page the user was on before the refresh.
+            setTimeout(() => window.restoreLastView && window.restoreLastView(), 700);
+            setTimeout(() => window.restoreLastView && window.restoreLastView(), 2500);
             lucide.createIcons();
           } catch (err) {
             hideLoading();
@@ -14650,6 +14709,168 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         }
       };
 
+      // ================= EXTRA DONATION (added feature) =================
+      let xdAutoName = "";
+
+      window.onExtraDonationCsfInput = () => {
+        const csfEl = document.getElementById("fin-xd-csf");
+        const nameEl = document.getElementById("fin-xd-name");
+        const q = (csfEl?.value || "").trim().toLowerCase();
+        if (q && nameEl && (!nameEl.value.trim() || nameEl.value === xdAutoName)) {
+          const m = allMembers.find(
+            (x) => (x.csfId || "").trim().toLowerCase() === q,
+          );
+          xdAutoName = m ? m.name || "" : "";
+          nameEl.value = xdAutoName;
+        }
+        window.renderExtraDonations();
+      };
+
+      function xdRows() {
+        const q = (document.getElementById("fin-xd-csf")?.value || "")
+          .trim()
+          .toLowerCase();
+        return allFinance
+          .filter((x) => x.source === "extra_donation")
+          .filter((x) => !q || (x.csfId || "").trim().toLowerCase() === q)
+          .sort(
+            (a, b) =>
+              (b.date || "").localeCompare(a.date || "") ||
+              tsToDate(b.createdAt) - tsToDate(a.createdAt),
+          );
+      }
+
+      window.renderExtraDonations = () => {
+        const el = document.getElementById("fin-xd-list");
+        if (!el) return;
+        const q = (document.getElementById("fin-xd-csf")?.value || "").trim();
+        const rows = xdRows();
+        const total = rows.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const canEditFin = canEditSector("finance");
+        if (!rows.length) {
+          el.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">${q ? "No extra donation found for CSF ID " + escapeHtml(q) + "." : "No extra donations yet."}</p>`;
+          return;
+        }
+        el.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <p class="text-[11px] font-bold text-slate-500 uppercase">${q ? "Donations for CSF ID: " + escapeHtml(q) : "All extra donations"} (${rows.length})</p>
+            <button type="button" data-allow-viewonly="true" onclick="printExtraDonations()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs px-3.5 py-1.5 rounded-xl font-semibold transition">Print / Save as PDF</button>
+          </div>
+          <div class="overflow-x-auto max-h-72 overflow-y-auto border border-emerald-100 rounded-xl bg-white/80">
+            <table class="w-full text-sm">
+              <thead class="bg-emerald-50 text-emerald-900 text-[11px] uppercase">
+                <tr>
+                  <th class="text-left px-3 py-2">#</th>
+                  <th class="text-left px-3 py-2">Date</th>
+                  <th class="text-left px-3 py-2">Name</th>
+                  <th class="text-left px-3 py-2">CSF ID</th>
+                  <th class="text-right px-3 py-2">Amount</th>
+                  ${canEditFin ? '<th class="px-3 py-2"></th>' : ""}
+                </tr>
+              </thead>
+              <tbody>
+                ${rows
+                  .map(
+                    (x, i) => `<tr class="border-t border-emerald-50">
+                  <td class="px-3 py-2 text-slate-500">${i + 1}</td>
+                  <td class="px-3 py-2 whitespace-nowrap">${escapeHtml(x.date || "")}</td>
+                  <td class="px-3 py-2 font-semibold text-slate-800">${escapeHtml(x.donorName || "")}</td>
+                  <td class="px-3 py-2">${escapeHtml(x.csfId || "-")}</td>
+                  <td class="px-3 py-2 text-right font-extrabold text-emerald-700 whitespace-nowrap">${BDT(x.amount)}</td>
+                  ${canEditFin ? `<td class="px-3 py-2 text-right"><button onclick="deleteFinanceEntry('${x.id}')" class="text-[11px] text-red-600 hover:underline">Delete</button></td>` : ""}
+                </tr>`,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-center justify-between bg-emerald-700 text-white rounded-xl px-3 py-2 mt-1.5">
+            <span class="text-sm font-bold">Total extra donation</span>
+            <span class="text-sm font-extrabold">${BDT(total)}</span>
+          </div>`;
+      };
+
+      window.addExtraDonation = async (e) => {
+        e.preventDefault();
+        if (!requireSectorEdit("finance")) return;
+        const btn = document.getElementById("fin-xd-btn");
+        const name = document.getElementById("fin-xd-name").value.trim();
+        const csfId = document.getElementById("fin-xd-csf").value.trim();
+        const amount = Number(document.getElementById("fin-xd-amount").value);
+        if (!name) return showToast("Enter donor name.", "error");
+        if (!(amount > 0)) return showToast("Enter a valid amount.", "error");
+        btn.disabled = true;
+        try {
+          await addDoc(collection(db, "finance"), {
+            type: "income",
+            category: "Extra Donation",
+            amount,
+            date: localDateStr(),
+            note: name + (csfId ? " (" + csfId + ")" : ""),
+            donorName: name,
+            csfId,
+            source: "extra_donation",
+            createdAt: serverTimestamp(),
+            createdBy: currentUser.uid,
+          });
+          document.getElementById("fin-xd-amount").value = "";
+          document.getElementById("fin-xd-name").value = "";
+          xdAutoName = "";
+          showToast("Extra donation added.");
+        } catch (err) {
+          showToast("Failed to add donation: " + err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      window.printExtraDonations = () => {
+        const rows = xdRows();
+        if (!rows.length) return showToast("Nothing to print.", "warn");
+        const q = (document.getElementById("fin-xd-csf")?.value || "").trim();
+        const total = rows.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const fmt = (n) =>
+          "BDT " +
+          Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+        const html = `<!doctype html><html><head><meta charset="utf-8">
+          <title>Extra Donation Report<\/title>
+          <style>
+            body{font-family:"Plus Jakarta Sans","Segoe UI","Noto Sans Bengali",Arial,sans-serif;color:#0f172a;margin:24px;font-size:12px}
+            .hd{background:#064e3b;color:#fff;padding:14px 16px;border-radius:8px}
+            .hd h1{margin:0;font-size:18px}.hd p{margin:3px 0 0;font-size:12px}
+            .meta{margin:14px 0;font-size:13px}
+            table{width:100%;border-collapse:collapse;margin-top:8px}
+            th{background:#065f46;color:#fff;text-align:left;padding:6px 8px;font-size:11px}
+            td{border-bottom:1px solid #e2e8f0;padding:6px 8px;vertical-align:top}
+            .r{text-align:right;white-space:nowrap}
+            .tot td{font-weight:800;background:#ecfdf5;border-top:2px solid #065f46}
+            .ft{margin-top:18px;font-size:10px;color:#64748b}
+            @media print{body{margin:10mm}}
+          <\/style><\/head><body>
+          <div class="hd"><h1>DARBER E CHANDPURISHAH<\/h1><p>Extra Donation Report<\/p><\/div>
+          <div class="meta">${q ? "CSF ID: <b>" + escapeHtml(q) + "<\/b>" : "All extra donations"}<\/div>
+          <table><thead><tr><th>#<\/th><th>Date<\/th><th>Name<\/th><th>CSF ID<\/th><th class="r">Amount<\/th><\/tr><\/thead><tbody>
+            ${rows.map((x, i) => `<tr><td>${i + 1}<\/td><td>${escapeHtml(x.date || "-")}<\/td><td>${escapeHtml(x.donorName || "")}<\/td><td>${escapeHtml(x.csfId || "-")}<\/td><td class="r">${fmt(x.amount)}<\/td><\/tr>`).join("")}
+            <tr class="tot"><td colspan="4">Total<\/td><td class="r">${fmt(total)}<\/td><\/tr>
+          <\/tbody><\/table>
+          <p class="ft">Generated on ${new Date().toLocaleDateString("en-GB")}<\/p>
+          <\/body><\/html>`;
+        const iframe = document.createElement("iframe");
+        iframe.style.cssText =
+          "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+        document.body.appendChild(iframe);
+        const w = iframe.contentWindow;
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        w.onafterprint = () => iframe.remove();
+        setTimeout(() => iframe.remove(), 120000);
+        setTimeout(() => {
+          w.focus();
+          w.print();
+        }, 400);
+      };
+
       window.deleteFinanceEntry = async (id) => {
         if (!requireSectorEdit("finance")) return;
         if (!confirm("Delete this entry permanently?")) return;
@@ -14676,6 +14897,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
       window.renderFinanceLedger = () => {
         const el = document.getElementById("fin-ledger-list");
         if (!el) return;
+        if (window.renderExtraDonations) window.renderExtraDonations();
         const rows = ledgerRows();
         if (!rows.length) {
           el.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No entries for ${escapeHtml(scopeLabel())}.</p>`;
@@ -14689,7 +14911,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           <div class="bg-white/80 border ${inc ? "border-emerald-100" : "border-red-100"} rounded-xl px-3 py-2.5 flex items-center justify-between gap-3">
             <div class="min-w-0">
               <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(x.category || "")}
-                ${x.source === "payment" ? '<span class="ml-1 text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">member payment</span>' : ""}</p>
+                ${x.source === "payment" ? '<span class="ml-1 text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">member payment</span>' : ""}${x.source === "extra_donation" ? '<span class="ml-1 text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-bold">extra donation</span>' : ""}</p>
               <p class="text-[11px] text-slate-500 truncate">${escapeHtml(x.date || "")}${x.note ? " • " + escapeHtml(x.note) : ""}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -14782,6 +15004,50 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
       // ================= MEMBER-WISE PAYMENT SEARCH (added feature) =================
       // Uses existing: allMembers, allPayments, allFinance, isPaymentConfirmed,
       // escapeHtml, BDT, localDateStr, showToast. Nothing existing is modified.
+      // Donors who gave Extra Donation but are not registered members
+      // become searchable "people" automatically.
+      function mpsExtraDonors() {
+        const seen = {};
+        const out = [];
+        allFinance
+          .filter((f) => f.source === "extra_donation")
+          .forEach((f) => {
+            const csf = mpsNorm(f.csfId);
+            if (csf && allMembers.some((m) => mpsNorm(m.csfId) === csf)) return;
+            const key = csf ? "c:" + csf : "n:" + mpsNorm(f.donorName);
+            if (key === "n:" || seen[key]) return;
+            seen[key] = true;
+            out.push({
+              id: "xd:" + encodeURIComponent(key),
+              name: f.donorName || "Donor",
+              csfId: (f.csfId || "").trim(),
+              virtual: true,
+            });
+          });
+        return out;
+      }
+
+      function mpsAllPeople() {
+        return allMembers.concat(mpsExtraDonors());
+      }
+
+      function mpsFindMember(id) {
+        return (
+          allMembers.find((x) => x.id === id) ||
+          mpsExtraDonors().find((x) => x.id === id)
+        );
+      }
+
+      let mpsTimer = null;
+      window.mpsAutoSearch = () => {
+        clearTimeout(mpsTimer);
+        mpsTimer = setTimeout(() => {
+          const v = document.getElementById("fin-msearch-input")?.value || "";
+          if (!v.trim()) return window.clearMemberPaymentSearch();
+          window.searchMemberPayments();
+        }, 250);
+      };
+
       function mpsNorm(v) {
         return String(v || "")
           .trim()
@@ -14803,6 +15069,16 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
       }
 
       function mpsFinanceBelongsTo(f, m) {
+        if (f.source === "extra_donation") {
+          const cx = mpsNorm(m.csfId);
+          if (cx) return mpsNorm(f.csfId) === cx;
+          return (
+            !!m.virtual &&
+            !m.csfId &&
+            !mpsNorm(f.csfId) &&
+            mpsNorm(f.donorName) === mpsNorm(m.name)
+          );
+        }
         if (f.source !== "manual_annual_entry") return false;
         if (f.memberUid && f.memberUid === m.id) return true;
         const c = mpsNorm(m.csfId);
@@ -14867,7 +15143,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           box.innerHTML = `<p class="text-xs text-slate-500">Type a CSF ID or member name, then press Search.</p>`;
           return;
         }
-        const matches = allMembers.filter(
+        const matches = mpsAllPeople().filter(
           (m) => mpsNorm(m.csfId).includes(q) || mpsNorm(m.name).includes(q),
         );
         const exact = matches.filter((m) => mpsNorm(m.csfId) === q);
@@ -14904,7 +15180,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
       window.renderMemberPaymentReport = (memberId) => {
         const box = document.getElementById("fin-msearch-result");
-        const m = allMembers.find((x) => x.id === memberId);
+        const m = mpsFindMember(memberId);
         if (!box || !m) return;
         const recs = mpsBuildRecords(m);
         const funds = mpsFundTotals(recs);
@@ -14960,7 +15236,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
       };
 
       window.printMemberPaymentReport = (memberId) => {
-        const m = allMembers.find((x) => x.id === memberId);
+        const m = mpsFindMember(memberId);
         if (!m) return;
         const recs = mpsBuildRecords(m);
         if (!recs.length) return showToast("No payment records to print.", "warn");
@@ -15458,6 +15734,19 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           }));
       }
 
+      // A row is "manual" if it was added with "+ Add Member" (flag), or (older
+      // rows without the flag) it has no portal link and matches no portal member.
+      function isAnnualManualRow(m) {
+        if (m.manual === true) return true;
+        if (m.uid) return false;
+        if (!allMembers.length) return false;
+        return !allMembers.some(
+          (pm) =>
+            pm.approved !== false &&
+            annualRowMatches(m, pm.uid || pm.id, pm.csfId, pm.name),
+        );
+      }
+
       function getOrCreateAnnualSheet(year = activeAnnualYear) {
         const yr = Number(year) || new Date().getFullYear();
         if (!annualSheets[yr]) {
@@ -15490,8 +15779,14 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             name: (m.name || "Member").trim(),
             months: normalizeAnnualMonths(m.months),
             extra: Math.max(0, Math.round(Number(m.extra) || 0)),
+            manual: m.manual === true,
           }),
         );
+        // Portal (approved) members first, manually added members at the bottom.
+        sheet.members = [
+          ...sheet.members.filter((m) => !isAnnualManualRow(m)),
+          ...sheet.members.filter((m) => isAnnualManualRow(m)),
+        ];
         return sheet;
       }
 
@@ -15596,6 +15891,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                 name: m.name || "",
                 months: normalizeAnnualMonths(m.months),
                 extra: Math.max(0, Math.round(Number(m.extra) || 0)),
+                manual: m.manual === true,
               })),
               updatedAt: serverTimestamp(),
               updatedBy: currentUserProfile?.name || "Admin",
@@ -15736,6 +16032,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           tfoot.innerHTML = `
             <tr>
               <td class="annual-member-col">মোট হিসাব (Total)</td>
+              <td></td>
               ${stats.monthTotals
                 .map((mt) => `<td>৳${mt.toLocaleString("en-US")}</td>`)
                 .join("")}
@@ -15764,7 +16061,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const theadRow = document.getElementById("fin-annual-thead-row");
         if (theadRow) {
           theadRow.innerHTML = `
-            <th class="annual-member-col">সদস্য / Member</th>
+            <th class="annual-member-col">Member</th>
+            <th class="annual-csf-col">CSF ID</th>
             ${ANNUAL_MONTH_NAMES.map(
               (m) =>
                 `<th>${m}<br><span class="text-[10px] font-medium text-slate-400">(${fixed}৳)</span></th>`,
@@ -15791,7 +16089,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           });
 
         if (!indexed.length) {
-          tbody.innerHTML = `<tr><td colspan="${editable ? 16 : 15}" class="py-8 text-center text-slate-500 text-xs">${sheet.members.length ? "No matching members found." : "No members in this year's sheet yet. Click '+ Add Member' or 'Sync Members'."}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="${editable ? 17 : 16}" class="py-8 text-center text-slate-500 text-xs">${sheet.members.length ? "No matching members found." : "No members in this year's sheet yet. Click '+ Add Member' or 'Sync Members'."}</td></tr>`;
           updateAnnualSummaryCardsAndFooter(sheet);
           return;
         }
@@ -15855,8 +16153,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               <tr data-annual-row="${idx}">
                 <td class="annual-member-col">
                   <div class="font-bold text-slate-800 leading-tight">${escapeHtml(m.name)}</div>
-                  ${m.csfId ? `<div class="text-[10px] font-semibold text-emerald-700">${escapeHtml(m.csfId)}</div>` : ""}
                 </td>
+                <td class="annual-csf-col text-xs font-semibold text-emerald-700 whitespace-nowrap">${m.csfId ? escapeHtml(m.csfId) : "-"}</td>
                 ${monthsHtml}
                 <td id="fin-annual-row-extra-${idx}" class="font-bold text-amber-700">
                   ${
@@ -16307,6 +16605,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           csfId,
           name,
           months: Array(12).fill(0),
+          manual: true,
         });
         if (nameEl) nameEl.value = "";
         if (csfEl) csfEl.value = "";
@@ -16701,7 +17000,8 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           const rs = stats.rowStats[i];
           return [
             i + 1,
-            m.name + (m.csfId ? ` (${m.csfId})` : ""),
+            m.name,
+            m.csfId || "-",
             ...m.months.map((v) => v || 0),
             rs.rowExtra,
             rs.rowTotal,
@@ -16710,6 +17010,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         bodyRows.push([
           "",
           "TOTAL",
+          "",
           ...stats.monthTotals,
           stats.extraTotal,
           stats.grandTotal,
@@ -16717,13 +17018,14 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
         pdf.autoTable({
           startY: 36,
-          head: [["#", "Member", ...ANNUAL_MONTH_NAMES, "Extra", "Total"]],
+          head: [["#", "Member", "CSF ID", ...ANNUAL_MONTH_NAMES, "Extra", "Total"]],
           body: bodyRows,
           headStyles: { fillColor: [6, 95, 70], fontSize: 8 },
           styles: { fontSize: 7.5, halign: "center", cellPadding: 2 },
           columnStyles: {
             0: { cellWidth: 8 },
-            1: { halign: "left", cellWidth: 42 },
+            1: { halign: "left", cellWidth: 36 },
+            2: { cellWidth: 20 },
           },
           didParseCell: (data) => {
             if (data.row.index === bodyRows.length - 1) {
@@ -16734,6 +17036,86 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         });
 
         pdf.save(`CSF-Fund-Sheet-${sheet.year}.pdf`);
+      };
+
+      // ================= REMEMBER LAST VIEW (stays on same page after refresh) =================
+      const LAST_VIEW_KEY = "darber_last_view";
+      let lvRestoring = false;
+      let lvUserNavigated = false;
+      let lvDone = false;
+
+      function lvRead() {
+        try {
+          return JSON.parse(localStorage.getItem(LAST_VIEW_KEY) || "null");
+        } catch (_) {
+          return null;
+        }
+      }
+      function lvSave(patch) {
+        if (lvRestoring || !currentUser) return;
+        try {
+          const cur = lvRead();
+          const base = cur && cur.uid === currentUser.uid ? cur : { uid: currentUser.uid };
+          localStorage.setItem(LAST_VIEW_KEY, JSON.stringify({ ...base, ...patch }));
+        } catch (_) {}
+      }
+
+      (function wrapNavForMemory() {
+        const origTab = window.switchTab;
+        window.switchTab = (tabName, fromHistory) => {
+          const r = origTab(tabName, fromHistory);
+          if (!lvRestoring) {
+            lvUserNavigated = true;
+            if (tabNames[tabName] && activeTab === tabName)
+              lvSave({ tab: tabName, sector: null, sub: null });
+          }
+          return r;
+        };
+        const origOpen = window.openAdminSector;
+        window.openAdminSector = (rawSectorId, preferredSubTab) => {
+          if (!lvRestoring) {
+            lvUserNavigated = true;
+            lvSave({ sub: null });
+          }
+          const r = origOpen(rawSectorId, preferredSubTab);
+          if (activeAdminSector) lvSave({ tab: "admin", sector: activeAdminSector });
+          return r;
+        };
+        const origClose = window.closeAdminSector;
+        window.closeAdminSector = () => {
+          const r = origClose();
+          lvSave({ sector: null, sub: null });
+          return r;
+        };
+        const origFin = window.switchFinanceTab;
+        window.switchFinanceTab = (tab) => {
+          const r = origFin(tab);
+          if (activeAdminSector === "finance") lvSave({ sub: tab });
+          return r;
+        };
+      })();
+
+      window.restoreLastView = () => {
+        if (lvDone || lvUserNavigated) return;
+        const v = lvRead();
+        if (!v || !currentUser || v.uid !== currentUser.uid) return;
+        if (!v.tab || v.tab === "dashboard" || !tabNames[v.tab]) {
+          lvDone = true;
+          return;
+        }
+        if (v.tab === "admin" && !hasAdminPanelAccess()) return;
+        if (!canAccessTab(v.tab)) return;
+        lvRestoring = true;
+        try {
+          window.switchTab(v.tab, false);
+          if (v.tab === "admin" && v.sector && hasAdminPanelAccess()) {
+            window.openAdminSector(v.sector, v.sub || null);
+          }
+          lvDone = true;
+        } catch (_) {
+        } finally {
+          lvRestoring = false;
+        }
       };
 
       // ================= THEME (DARK / LIGHT) & UPDATE FORM =================
