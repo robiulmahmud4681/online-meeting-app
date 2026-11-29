@@ -1771,7 +1771,7 @@
             class="w-full px-4 py-3 rounded-xl font-semibold flex items-center gap-3 hover:bg-emerald-50 transition"
           >
             <i data-lucide="wallet" class="w-4 h-4"></i>
-            <span>Monthly Fee</span>
+            <span>Monthly Token</span>
           </button>
           <button
             onclick="switchTab('events')"
@@ -3070,7 +3070,7 @@
               <i data-lucide="wallet" class="w-5 h-5"></i>
             </div>
             <div>
-              <h2 class="text-lg font-bold text-emerald-950">Monthly Fee</h2>
+              <h2 class="text-lg font-bold text-emerald-950">Monthly Token</h2>
               <p class="text-xs text-slate-500">
                 Pay your mandatory monthly ৳11 Token Donation or make a
                 voluntary Free Donation
@@ -3080,7 +3080,7 @@
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="glass rounded-2xl p-3 text-center">
-              <p class="text-[11px] text-slate-500 font-semibold">Monthly Fee Paid</p>
+              <p class="text-[11px] text-slate-500 font-semibold">Monthly Token Paid</p>
               <p
                 id="mypay-total"
                 class="text-lg font-extrabold text-emerald-700"
@@ -3140,7 +3140,7 @@
               class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition border-2 bg-emerald-600 text-white border-emerald-600 shadow flex items-center justify-center gap-1.5"
             >
               <i data-lucide="coins" class="w-4 h-4"></i>
-              <span>Monthly Fee (৳11)</span>
+              <span>Monthly Token (৳11)</span>
             </button>
             <button
               type="button"
@@ -3201,7 +3201,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-bold text-emerald-950 flex items-center gap-2">
                   <i data-lucide="coins" class="w-4 h-4 text-emerald-600"></i>
-                  <span>Send Payment (Monthly Fee)</span>
+                  <span>Send Payment (Monthly Token)</span>
                 </h3>
                 <span
                   class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"
@@ -3243,7 +3243,7 @@
                       id="pay-token-extra-hint"
                       class="text-[11px] font-semibold text-emerald-700 mt-1"
                     >
-                      Standard Monthly Fee: ৳11
+                      Standard Monthly Token: ৳11
                     </p>
                   </div>
                   <div>
@@ -4971,7 +4971,7 @@
                       class="bg-white/80 border border-emerald-100 rounded-2xl p-3.5"
                     >
                       <p class="text-[11px] font-semibold text-slate-500">
-                        Monthly Fixed Fee
+                        Monthly Fixed Token
                       </p>
                       <div class="flex items-center gap-1.5 mt-0.5">
                         <span class="text-lg font-extrabold text-emerald-800"
@@ -5248,7 +5248,7 @@
                           ><span
                             class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300 inline-block"
                           ></span>
-                          Fixed Fee Paid (11৳)</span
+                          Fixed Token Paid (11৳)</span
                         >
                         <span class="inline-flex items-center gap-1.5"
                           ><span
@@ -5482,7 +5482,7 @@
                         </option>
                         <option value="events">Open Events</option>
                         <option value="publication">Open Publication</option>
-                        <option value="payments">Open Monthly Fee</option>
+                        <option value="payments">Open Monthly Token</option>
                         <option value="chat">Open Group Chat</option>
                       </select>
                     </div>
@@ -6933,7 +6933,7 @@
                 class="text-xs font-extrabold text-amber-950 flex items-center gap-1.5"
               >
                 <i data-lucide="coins" class="w-4 h-4 text-amber-700"></i>
-                <span>Monthly ৳11 Fee &amp; Reminder Log</span>
+                <span>Monthly ৳11 Token &amp; Reminder Log</span>
               </span>
               <span id="modal-mem-fee-status-badge"></span>
             </div>
@@ -7042,7 +7042,7 @@
         <div class="space-y-3 pt-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Monthly Fee</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Monthly Token</span>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Free Donation</span>
             </div>
             <div class="inline-flex rounded-lg border border-emerald-200 overflow-hidden text-[11px] font-bold">
@@ -7609,7 +7609,7 @@
         chat: "Group Chat",
         members: "Members & Status",
         csf: "CSF",
-        payments: "Monthly Fee",
+        payments: "Monthly Token",
         events: "Events",
         publication: "Publication",
         profile: "My Profile",
@@ -8591,8 +8591,8 @@
               <i data-lucide="bell-ring" class="w-4 h-4 text-red-600 animate-pulse shrink-0"></i>
               <span>${
                 hasAdminNotice
-                  ? `Admin Fee Notice (${escapeHtml(reminderInfo.formatted)}):`
-                  : "Mandatory Monthly Fee Due:"
+                  ? `Admin Token Notice (${escapeHtml(reminderInfo.formatted)}):`
+                  : "Mandatory Monthly Token Due:"
               }</span>
             </span>
             <span class="text-red-900">
@@ -10666,7 +10666,7 @@
         await addDoc(collection(db, "notifications"), {
           type: "fee_reminder",
           title: `Monthly ৳${state.monthlyFee} Token Donation Due`,
-          body: `প্রিয় ${memberObj.name || "Member"}, আপনার ${monthLabel} মাসের নির্ধারিত ৳${amt} (Token Donation) এখনো পরিশোধ করা হয়নি। অনুগ্রহ করে Monthly Fee → Token Donation থেকে জমা দিন।`,
+          body: `প্রিয় ${memberObj.name || "Member"}, আপনার ${monthLabel} মাসের নির্ধারিত ৳${amt} (Token Donation) এখনো পরিশোধ করা হয়নি। অনুগ্রহ করে Monthly Token → Token Donation থেকে জমা দিন।`,
           targetRole: "specific",
           targetUid: uid,
           targetTab: "payments",
@@ -12799,7 +12799,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         lucide.createIcons();
       };
 
-      // ===== Auto due-month label for the Monthly Fee payment box / receipt (added) =====
+      // ===== Auto due-month label for the Monthly Token payment box / receipt (added) =====
       function fmtDueMonthsLabel(idxs, year) {
         if (!idxs.length) return "";
         let txt = idxs.map((i) => FULL_MONTH_NAMES[i]).join(", ");
@@ -12903,7 +12903,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const val = Math.floor(Number(amtEl.value) || 0);
         if (!(val > 0)) {
           hintEl.className = "text-[11px] font-semibold text-red-600 mt-1";
-          hintEl.textContent = `Mandatory monthly fee: ৳${fixed}`;
+          hintEl.textContent = `Mandatory monthly token: ৳${fixed}`;
           setTokenMonthField(0);
           return;
         }
@@ -13123,7 +13123,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               }
               return;
             }
-            // Free Donation must never count toward Monthly Fee months
+            // Free Donation must never count toward Monthly Token months
             if (!isTokenDonationPayment(p)) return;
             const mIdx = parseAnnualMonthIndexForYear(
               p.month,
@@ -13446,7 +13446,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
         const isTokP = (p) =>
           p.donationMode === "token" ||
-          /token donation|monthly ৳?11/i.test(p.category || p.purpose || "");
+          /token donation|monthly (?:fee |token )?৳?11/i.test(p.category || p.purpose || "");
         const filterStyles = {
           all: "bg-slate-800 text-white",
           monthly: "bg-emerald-600 text-white",
@@ -13553,11 +13553,11 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
             const isTok =
               p.donationMode === "token" ||
-              /token donation|monthly ৳?11/i.test(
+              /token donation|monthly (?:fee |token )?৳?11/i.test(
                 p.category || p.purpose || "",
               );
             const modePill = isTok
-              ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Monthly Fee</span>`
+              ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Monthly Token</span>`
               : `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-violet-600 text-white">Free Donation</span>`;
 
             return `
@@ -13567,7 +13567,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <p class="font-extrabold ${isTok ? "text-emerald-800" : "text-violet-800"}">${BDT(p.amount)}</p>
                   ${modePill}
-                  ${p.category ? `<span class="text-xs font-semibold text-slate-500">• ${escapeHtml(p.category)}</span>` : ""}
+                  ${p.category ? `<span class="text-xs font-semibold text-slate-500">• ${escapeHtml(tokenLabel(p.category))}</span>` : ""}
                 </div>
                 <p class="text-xs text-slate-500 mt-0.5">${p.month ? `Period: ${escapeHtml(p.month)} • ` : ""}Method: ${escapeHtml(p.paymentMethod || "N/A")}</p>
                 ${p.senderNumber ? `<p class="text-xs text-slate-600 mt-0.5">Sender No: <strong class="text-slate-800">${escapeHtml(p.senderNumber)}</strong></p>` : ""}
@@ -13709,7 +13709,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
         let category = "";
         if (isToken) {
-          category = "Monthly Fee (৳11)";
+          category = "Monthly Token (৳11)";
         } else {
           const catSel = document.getElementById("pay-category");
           category =
@@ -13747,7 +13747,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             phone: currentUserProfile.phone || "",
             senderNumber,
             amount,
-            // Monthly Fee: due month(s) auto-filled. Free Donation: only month(s) the member picked (optional)
+            // Monthly Token: due month(s) auto-filled. Free Donation: only month(s) the member picked (optional)
             month: isToken
               ? month ||
                 new Date().toLocaleDateString("en-US", {
@@ -13768,7 +13768,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             donationType: isToken ? "Token Donation" : "Free Donation",
             category: category || "Free Donation",
             purpose: isToken
-              ? "Monthly Fee (৳11)"
+              ? "Monthly Token (৳11)"
               : category || "Free Donation",
             status: "awaiting_collector",
             createdAt: serverTimestamp(),
@@ -14106,11 +14106,11 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
             const isTokReq =
               p.donationMode === "token" ||
-              /token donation|monthly ৳?11/i.test(
+              /token donation|monthly (?:fee |token )?৳?11/i.test(
                 p.category || p.purpose || "",
               );
             const finModeBadge = isTokReq
-              ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Monthly Fee</span>`
+              ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Monthly Token</span>`
               : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">Free Donation</span>`;
 
             return `
@@ -14125,7 +14125,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               <div class="flex items-center gap-2 flex-wrap">
                 <p class="text-lg font-extrabold text-emerald-800">${BDT(p.amount)}</p>
                 ${finModeBadge}
-                ${p.category ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(p.category)}</span>` : ""}
+                ${p.category ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(tokenLabel(p.category))}</span>` : ""}
               </div>
               <div class="text-xs text-slate-600 space-y-0.5">
                 <p><strong>Month:</strong> ${escapeHtml(p.month || "N/A")} • <strong>Method:</strong> ${escapeHtml(p.paymentMethod || "N/A")}</p>
@@ -14149,7 +14149,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             "afterbegin",
             `<div class="col-span-full grid grid-cols-2 gap-2">
               <div class="rounded-xl p-3 border bg-emerald-50 border-emerald-200 text-center">
-                <p class="text-[11px] font-bold text-emerald-900">Monthly Fee Total (Confirmed)</p>
+                <p class="text-[11px] font-bold text-emerald-900">Monthly Token Total (Confirmed)</p>
                 <p class="text-base font-extrabold text-emerald-700">${BDT(sum(mf))} <span class="text-[10px] font-semibold">• ${mf.length} receipt(s)</span></p>
               </div>
               <div class="rounded-xl p-3 border bg-sky-50 border-sky-200 text-center">
@@ -14224,7 +14224,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         }
 
         try {
-          // Monthly Fee and Free Donation have separate receipt series
+          // Monthly Token and Free Donation have separate receipt series
           const isMonthlyPay = isTokenDonationPayment(p);
           const rcPrefix = isMonthlyPay ? "CSF-MF" : "CSF-FD";
           const rcSeqKey = isMonthlyPay ? "receiptSeqMonthly" : "receiptSeqFree";
@@ -14248,7 +14248,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
           await setDoc(doc(db, "finance", "pay_" + id), {
             type: "income",
-            category: p.category || p.purpose || "Donation",
+            category: tokenLabel(p.category || p.purpose || "Donation"),
             amount: Number(p.amount),
             date: localDateStr(),
             note: `${p.name || "Member"} • ${receiptNo} • ${trxId}`,
@@ -14548,7 +14548,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         }
         return {
           receiptTitle: isTokenDonationPayment(p)
-            ? "MONTHLY FEE RECEIPT"
+            ? "MONTHLY TOKEN RECEIPT"
             : "FREE DONATION RECEIPT",
           yearClear,
           p,
@@ -14561,7 +14561,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
           memberName: p.name || member?.name || "Member",
           csfId: csfIdVal,
           phone: phoneVal,
-          category: p.category || p.purpose || "Donation",
+          category: tokenLabel(p.category || p.purpose || "Donation"),
           month: isTokenDonationPayment(p) ? monthStr : (p.month || "").trim(),
           method:
             (p.paymentMethod || (p.trxId ? "Verified Transfer" : "Pending")) +
@@ -15761,7 +15761,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         };
       }
 
-      // Allocates only into the months the member selected (Monthly Fee payments)
+      // Allocates only into the months the member selected (Monthly Token payments)
       function allocateToSelectedMonths(amount, paidMonths, fee, selected) {
         const f = Number(fee) > 0 ? Math.round(Number(fee)) : 11;
         let left = Math.max(0, Math.round(Number(amount) || 0));
@@ -15804,9 +15804,14 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         };
       }
 
+      // Old saved payments still say "Monthly Token"; always show them as "Monthly Token".
+      function tokenLabel(v) {
+        return String(v == null ? "" : v).replace(/Monthly Token/gi, "Monthly Token");
+      }
+
       function isTokenDonationPayment(p) {
         if (p?.donationMode) return p.donationMode === "token";
-        return /token donation|monthly\s*৳?\s*11/i.test(
+        return /token donation|monthly\s*(?:fee|token)?\s*৳?\s*11/i.test(
           `${p?.category || ""} ${p?.purpose || ""} ${p?.donationType || ""}`,
         );
       }
@@ -16801,7 +16806,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         sheet.monthlyFee = fee;
         renderAnnualSheet();
         await saveAnnualSheetToCloud(sheet);
-        showToast(`Monthly fixed fee updated to ৳${fee} for ${sheet.year}.`);
+        showToast(`Monthly fixed token updated to ৳${fee} for ${sheet.year}.`);
       };
 
       window.addAnnualMember = async (e) => {
@@ -17212,7 +17217,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         pdf.setFont("helvetica", "normal");
         pdf.setFontSize(9.5);
         pdf.text(`Members: ${sheet.members.length}`, 20, 56);
-        pdf.text(`Monthly Fee: BDT ${stats.fixed}`, 62, 56);
+        pdf.text(`Monthly Token: BDT ${stats.fixed}`, 62, 56);
         pdf.text(`Regular Fund: BDT ${stats.regularTotal}`, 112, 56);
         pdf.text(`Extra Fund: BDT ${stats.extraTotal}`, 172, 56);
         pdf.text(`Grand Total: BDT ${stats.grandTotal}`, 228, 56);
@@ -18687,7 +18692,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             dashCard(
               "wallet",
               "purple",
-              "Monthly Fee",
+              "Monthly Token",
               BDT(paid),
               pend ? `${pend} pending` : "Paid",
               "dashGo('payments')",
@@ -20156,7 +20161,7 @@ ${joinInfo}`,
         { key: "csf", label: "CSF", desc: "CSF info & help desk" },
         {
           key: "payments",
-          label: "Monthly Fee",
+          label: "Monthly Token",
           desc: "Token & free donations",
         },
         { key: "events", label: "Events", desc: "Programs & upcoming events" },
