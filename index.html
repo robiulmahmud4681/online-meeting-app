@@ -17263,13 +17263,29 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
       // ================= REMEMBER LAST VIEW (stays on same page after refresh) =================
       const LAST_VIEW_KEY = "darber_last_view";
+      // Only a real page refresh restores the last page. A fresh open of the
+      // app (new tab / app re-launch) always starts at Home/Dashboard.
+      const lvIsReload = (() => {
+        try {
+          const nav = performance.getEntriesByType("navigation")[0];
+          if (nav) return nav.type === "reload";
+          return performance.navigation && performance.navigation.type === 1;
+        } catch (_) {
+          return false;
+        }
+      })();
+      // sessionStorage lives only as long as the tab/app session
+      // (survives refresh, cleared when the app is closed).
+      try {
+        localStorage.removeItem(LAST_VIEW_KEY); // old persistent value
+      } catch (_) {}
       let lvRestoring = false;
       let lvUserNavigated = false;
       let lvDone = false;
 
       function lvRead() {
         try {
-          return JSON.parse(localStorage.getItem(LAST_VIEW_KEY) || "null");
+          return JSON.parse(sessionStorage.getItem(LAST_VIEW_KEY) || "null");
         } catch (_) {
           return null;
         }
@@ -17279,7 +17295,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         try {
           const cur = lvRead();
           const base = cur && cur.uid === currentUser.uid ? cur : { uid: currentUser.uid };
-          localStorage.setItem(LAST_VIEW_KEY, JSON.stringify({ ...base, ...patch }));
+          sessionStorage.setItem(LAST_VIEW_KEY, JSON.stringify({ ...base, ...patch }));
         } catch (_) {}
       }
 
@@ -17320,6 +17336,10 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
       window.restoreLastView = () => {
         if (lvDone || lvUserNavigated) return;
+        if (!lvIsReload) {
+          lvDone = true; // fresh open -> stay on Home/Dashboard
+          return;
+        }
         const v = lvRead();
         if (!v || !currentUser || v.uid !== currentUser.uid) return;
         if (!v.tab || v.tab === "dashboard" || !tabNames[v.tab]) {
