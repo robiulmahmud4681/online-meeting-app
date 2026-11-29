@@ -3133,7 +3133,7 @@
               type="button"
               id="pay-subtab-token"
               onclick="switchMemberPayPart('token')"
-              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-emerald-700 text-white shadow flex items-center justify-center gap-1.5"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition border-2 bg-emerald-600 text-white border-emerald-600 shadow flex items-center justify-center gap-1.5"
             >
               <i data-lucide="coins" class="w-4 h-4"></i>
               <span>Monthly Fee (৳11)</span>
@@ -3142,7 +3142,7 @@
               type="button"
               id="pay-subtab-free"
               onclick="switchMemberPayPart('free')"
-              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-emerald-800 hover:bg-emerald-50 flex items-center justify-center gap-1.5"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition border-2 bg-violet-50 text-violet-800 border-violet-200 hover:bg-violet-100 flex items-center justify-center gap-1.5"
             >
               <i data-lucide="hand-heart" class="w-4 h-4"></i>
               <span>Free Donation</span>
@@ -3307,24 +3307,24 @@
           <!-- PART 2: FREE DONATION (ANY VOLUNTARY AMOUNT) -->
           <div id="pay-view-free" class="hidden space-y-4">
             <div
-              class="glass p-5 rounded-2xl space-y-3 border border-sky-200/80"
+              class="glass p-5 rounded-2xl space-y-3 border border-violet-200/80"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="font-bold text-emerald-950 flex items-center gap-2">
+                <h3 class="font-bold text-violet-900 flex items-center gap-2">
                   <i
                     data-lucide="hand-heart"
-                    class="w-4 h-4 text-emerald-600"
+                    class="w-4 h-4 text-violet-600"
                   ></i>
                   <span>Free Donation </span>
                 </h3>
                 <span
-                  class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200"
+                  class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200"
                 >
                   Any Amount • Same 3-Step System
                 </span>
               </div>
               <div
-                class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900 space-y-1"
+                class="bg-violet-50/90 border border-violet-200 rounded-xl p-3 text-xs text-violet-900 space-y-1"
               >
                 <p class="font-bold">
                   How Free Donation &amp; Money Receipt Works (3 Simple Steps):
@@ -3343,7 +3343,7 @@
               >
                 <select
                   id="pay-category"
-                  class="hidden w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  class="hidden w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-violet-500"
                 ></select>
                 <div class="grid grid-cols-1 gap-3">
                   <input
@@ -3353,7 +3353,7 @@
                     step="any"
                     required
                     placeholder="Free Donation Amount (BDT ৳) *"
-                    class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-violet-500"
                   />
                 </div>
                 <div>
@@ -3361,7 +3361,7 @@
                     type="button"
                     id="pay-free-month-btn"
                     onclick="toggleFreeMonthPanel()"
-                    class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm text-left outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm text-left outline-none focus:ring-2 focus:ring-violet-500"
                   >
                     <span id="pay-free-month-text" class="text-slate-600 truncate">Select month(s) (Optional)</span>
                     <span class="text-slate-500 shrink-0">&#9662;</span>
@@ -3372,7 +3372,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <select
                     id="pay-method"
-                    class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-violet-500"
                   >
                     <option value="bKash">bKash</option>
                     <option value="Nagad">Nagad</option>
@@ -3384,7 +3384,7 @@
                     id="pay-sender-number"
                     type="text"
                     placeholder="Your Sender Account / Mobile No. *"
-                    class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-violet-500"
                   />
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3393,14 +3393,14 @@
                     type="text"
                     Optional
                     placeholder="Your CSF ID (Optional)"
-                    class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-violet-500"
                   />
                   <input
                     id="pay-trx"
                     type="text"
                     autocomplete="off"
                     placeholder="Transaction ID (TrxID) *"
-                    class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
+                    class="w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-violet-500"
                   />
                 </div>
                 <input
@@ -3408,12 +3408,12 @@
                   type="text"
                   optinal
                   placeholder="Note / Purpose (Optional)"
-                  class="w-full px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  class="w-full px-3.5 py-2.5 bg-white/80 border border-violet-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-violet-500"
                 />
                 <button
                   id="pay-submit-btn"
                   type="submit"
-                  class="w-full bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 text-white py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-emerald-700/20 transition"
+                  class="w-full bg-gradient-to-r from-violet-700 to-violet-600 hover:from-violet-800 hover:to-violet-700 text-white py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-violet-700/20 transition"
                 >
                   Submit Free Donation
                 </button>
@@ -3428,7 +3428,21 @@
               <i data-lucide="history" class="w-4 h-4 text-emerald-600"></i>
               <span>Payment History</span>
             </h3>
-            <div id="mypay-list" class="space-y-2"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Monthly Fee</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-600 text-white"><span class="w-2 h-2 rounded-full bg-white"></span>Free Donation</span>
+              </div>
+              <div class="inline-flex rounded-lg border border-emerald-200 overflow-hidden text-[11px] font-bold">
+                <button type="button" id="mypay-f-all" onclick="setMypayFilter('all')">All</button>
+                <button type="button" id="mypay-f-monthly" onclick="setMypayFilter('monthly')">Monthly</button>
+                <button type="button" id="mypay-f-free" onclick="setMypayFilter('free')">Donation</button>
+              </div>
+            </div>
+            <div
+              id="mypay-list"
+              class="space-y-2 max-h-[480px] overflow-y-auto overscroll-contain rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-2.5"
+            ></div>
           </div>
         </section>
 
@@ -12734,7 +12748,22 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         if (freeView)
           freeView.classList.toggle("hidden", memberPayPart !== "free");
 
-        applySubTabPillStyles("pay-subtab", ["token", "free"], memberPayPart);
+        const payTabBase =
+          "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition border-2 flex items-center justify-center gap-1.5 ";
+        const tokBtn = document.getElementById("pay-subtab-token");
+        const freeBtn = document.getElementById("pay-subtab-free");
+        if (tokBtn)
+          tokBtn.className =
+            payTabBase +
+            (memberPayPart === "token"
+              ? "bg-emerald-600 text-white border-emerald-600 shadow"
+              : "bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100");
+        if (freeBtn)
+          freeBtn.className =
+            payTabBase +
+            (memberPayPart === "free"
+              ? "bg-violet-600 text-white border-violet-600 shadow"
+              : "bg-violet-50 text-violet-800 border-violet-200 hover:bg-violet-100");
         renderPaymentInfo();
         lucide.createIcons();
       };
@@ -12810,7 +12839,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         panel.classList.toggle("hidden", !freeMonthOpen);
         panel.innerHTML = `<p class="text-[11px] font-bold text-slate-600 mb-1.5">Choose month(s) (${yr}):</p><div class="grid grid-cols-4 sm:grid-cols-6 gap-1.5">${ANNUAL_MONTH_NAMES.map((n, i) => {
           const on = freeMonthSel.includes(i);
-          return `<button type="button" onclick="toggleFreeMonth(${i})" class="rounded-xl py-2 border text-xs font-bold transition ${on ? "bg-emerald-600 border-emerald-700 text-white" : "bg-white hover:bg-emerald-50 border-slate-200 text-slate-700"}">${n}${on ? " ✓" : ""}</button>`;
+          return `<button type="button" onclick="toggleFreeMonth(${i})" class="rounded-xl py-2 border text-xs font-bold transition ${on ? "bg-violet-600 border-violet-700 text-white" : "bg-white hover:bg-violet-50 border-slate-200 text-slate-700"}">${n}${on ? " ✓" : ""}</button>`;
         }).join("")}</div>`;
       }
 
@@ -13326,6 +13355,12 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         }
       }
 
+      let mypayFilter = "all";
+      window.setMypayFilter = (f) => {
+        mypayFilter = f;
+        renderMemberPayments();
+      };
+
       function renderMemberPayments() {
         const listEl = document.getElementById("mypay-list");
         const mine = allPayments.filter((p) => p.uid === currentUser?.uid);
@@ -13352,12 +13387,40 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         renderFreeMonthPicker();
         if (!listEl) return;
 
+        const isTokP = (p) =>
+          p.donationMode === "token" ||
+          /token donation|monthly ৳?11/i.test(p.category || p.purpose || "");
+        const filterStyles = {
+          all: "bg-slate-800 text-white",
+          monthly: "bg-emerald-600 text-white",
+          free: "bg-violet-600 text-white",
+        };
+        ["all", "monthly", "free"].forEach((k) => {
+          const b = document.getElementById("mypay-f-" + k);
+          if (!b) return;
+          b.className =
+            "px-3 py-1.5 transition " +
+            (mypayFilter === k
+              ? filterStyles[k]
+              : "bg-white text-slate-600 hover:bg-slate-50");
+        });
+        const shown = mine.filter(
+          (p) =>
+            mypayFilter === "all" ||
+            (mypayFilter === "monthly") === !!isTokP(p),
+        );
+
         if (!mine.length) {
           listEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-4">No donation requests yet.</p>`;
           lucide.createIcons();
           return;
         }
-        listEl.innerHTML = mine
+        if (!shown.length) {
+          listEl.innerHTML = `<p class="text-sm text-slate-500 text-center py-4">No records in this filter.</p>`;
+          lucide.createIcons();
+          return;
+        }
+        listEl.innerHTML = shown
           .map((p) => {
             const confirmed = isPaymentConfirmed(p);
             const awaitingCollector =
@@ -13437,15 +13500,15 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                 p.category || p.purpose || "",
               );
             const modePill = isTok
-              ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">Monthly Fee</span>`
-              : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200">Free Donation</span>`;
+              ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Monthly Fee</span>`
+              : `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-violet-600 text-white">Free Donation</span>`;
 
             return `
-          <div class="bg-white/75 border ${confirmed ? "border-emerald-200" : awaitingCollector ? "border-sky-200" : "border-emerald-100"} rounded-xl p-3.5 space-y-2">
+          <div class="${isTok ? "bg-emerald-50/80 border-l-[5px] border-l-emerald-500" : "bg-violet-50/80 border-l-[5px] border-l-violet-500"} border ${confirmed ? "border-emerald-200" : awaitingCollector ? "border-sky-200" : "border-emerald-100"} rounded-xl p-3.5 space-y-2">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <p class="font-bold text-slate-800">${BDT(p.amount)}</p>
+                  <p class="font-extrabold ${isTok ? "text-emerald-800" : "text-violet-800"}">${BDT(p.amount)}</p>
                   ${modePill}
                   ${p.category ? `<span class="text-xs font-semibold text-slate-500">• ${escapeHtml(p.category)}</span>` : ""}
                 </div>
