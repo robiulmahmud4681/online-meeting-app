@@ -5001,7 +5001,7 @@
                         </span>
                       </div>
                       <p class="text-xs text-emerald-100 mt-1">
-                        মাসিক নির্ধারিত চাঁদা
+                        মাসিক নির্ধারিত টোকেন 
                         <strong id="fin-annual-fee-label">৳11</strong>। এর বেশি
                         জমা দিলে অতিরিক্ত অংশ স্বয়ংক্রিয়ভাবে
                         <strong>Extra</strong> কলামে যোগ হবে এবং বছর শেষে হিসাব
@@ -22177,7 +22177,7 @@ ${joinInfo}`,
           await addDoc(collection(s.ctx.db, "notifications"), {
             type: "fee_reminder",
             title: `${evLabel(s.ev)} – Payment Reminder`,
-            body: `প্রিয ${u.name || "Member"}, ${evLabel(s.ev)} এর চাঁদা এখনো পরিশোধ করা হয়নি। অনুগ্রহ করে দ্রুত জমা দিন।`,
+            body: `প্রিয ${u.name || "Member"}, ${evLabel(s.ev)} এর নজরানা এখনো পরিশোধ করা হয়নি। অনুগ্রহ করে দ্রুত জমা দিন।`,
             targetRole: "specific", targetUid: u.id, targetTab: "payments",
             createdByUid: s.ctx.uid, authorName: s.ctx.name || "Committee", readBy: [], createdAt: serverTimestamp(),
           });
