@@ -21940,7 +21940,7 @@ ${joinInfo}`,
       const evLeadKeys = (s) => Object.keys(EV_PERMS).filter((k) => (k !== "manageStaff" || s.ctx.isAdmin) && s.ctx.perms[k]);
       function evComStaffForm(s) {
         return `<form onsubmit="evUi.staffCreate(event,'${s.key}')" autocomplete="off" class="glass rounded-2xl p-4 grid sm:grid-cols-2 gap-3 mb-3"><p class="sm:col-span-2 font-bold text-emerald-900 text-sm">Add a committee member for ${escapeHtml(evLabel(s.ev))}</p>
-          <input name="name" required placeholder="Full name *" class="${evInput}" /><input name="username" required pattern="[a-z0-9._\\-]{3,30}" placeholder="Username (a-z 0-9 . _ -) *" class="${evInput}" />
+          <input name="name" required placeholder="Full name *" class="${evInput}" /><input name="username" required pattern="[a-z0-9._\\-]{3,30}" placeholder="Username " class="${evInput}" />
           <input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="Password (min 8) *" class="${evInput} sm:col-span-2" />
           <div class="sm:col-span-2 grid sm:grid-cols-2 gap-1.5">${evLeadKeys(s).map((k) => `<label class="flex items-center gap-1.5 text-xs"><input type="checkbox" id="evcn-${s.key}-${k}" ${k === "donations" ? "checked" : ""} /> ${EV_PERMS[k]}</label>`).join("")}</div>
           <button class="${evBtn("bg-emerald-700 text-white sm:col-span-2 py-2.5")}">Create member account</button>
