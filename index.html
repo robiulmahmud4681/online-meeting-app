@@ -22387,7 +22387,7 @@ ${joinInfo}`,
           <button onclick="evAdmToggleStaff('${m.id}',${!m.active})" class="${evBtn("bg-amber-50 border border-amber-200 text-amber-800")}">${m.active ? "Deactivate" : "Reactivate"}</button>
           <input id="evs-pw-${m.id}" type="password" autocomplete="new-password" placeholder="New password (min 8)" class="${evInput} !w-auto flex-1 min-w-[150px]" /><button onclick="evAdmResetPw('${m.id}')" class="${evBtn("bg-white border border-emerald-200 text-emerald-800")}">Reset password</button></div></div>`).join("");
         return `<form onsubmit="evAdmCreateStaff(event)" autocomplete="off" class="glass rounded-2xl p-4 grid sm:grid-cols-2 gap-3 mb-3"><p class="sm:col-span-2 font-bold text-emerald-900 text-sm">Create committee member account (no public registration exists)</p>
-          <input name="name" required placeholder="Full name *" class="${evInput}" /><input name="username" " placeholder=" @Username  " class="${evInput}" />
+          <input name="name" required placeholder="Full name *" class="${evInput}" /><input name="username" required pattern="[a-z0-9._\\-]{3,30}" placeholder="Username (a-z 0-9 . _ -) *" class="${evInput}" />
           <input name="password" type="password" minlength="8" required autocomplete="new-password" placeholder="Password (min 8) *" class="${evInput}" />
           <select name="eventId" required class="${evInput}"><option value="">Assign to event & year </option>${evEventOpts("")}</select>
           <div class="sm:col-span-2 grid sm:grid-cols-2 gap-1.5">${evPermBoxes("evn-p", { donations: true, history: true })}</div>
@@ -22401,7 +22401,7 @@ ${joinInfo}`,
       window.evAdmCreateStaff = async (e) => {
         e.preventDefault();
         const f = new FormData(e.target), username = String(f.get("username")).trim().toLowerCase(), password = String(f.get("password")), ev = evEvents.find((x) => x.id === f.get("eventId"));
-        if (!/^[a-z0-9._-]{3,30}$/.test(username)) return showToast("Invalid username.", "error");
+       if (!/^[a-z0-9._-]{3,30}$/.test(username)) return showToast("Invalid username.", "error");
         if (password.length < 8) return showToast("Password must be at least 8 characters.", "error");
         if (!ev) return showToast("Choose an event & year.", "error");
         try {
