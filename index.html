@@ -9371,65 +9371,11 @@
         history.go(nextIdx - navIndex);
       };
 
-      // Exit prompt: an extra "guard" entry sits below Home, so pressing Back on Home
-      // asks "Exit the app?" instead of silently leaving.
-      function showExitPrompt() {
-        if (document.getElementById("exit-app-modal")) return;
-        const m = document.createElement("div");
-        m.id = "exit-app-modal";
-        m.className = "fixed inset-0 z-[300] bg-black/50 flex items-center justify-center p-4";
-        m.innerHTML = `<div class="bg-white rounded-3xl shadow-2xl w-full max-w-xs p-6 text-center space-y-4"><div class="w-14 h-14 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center text-2xl">⏻</div><div><p class="font-extrabold text-lg text-slate-800">Exit the app?</p><p class="text-xs text-slate-500 mt-1">Do you want to close the app?</p></div><div class="flex gap-2"><button type="button" onclick="exitAppCancel()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Stay</button><button type="button" onclick="exitAppConfirm()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold">Exit</button></div></div>`;
-        document.body.appendChild(m);
-      }
-      window.exitAppCancel = () => {
-        document.getElementById("exit-app-modal")?.remove();
-        // push a fresh Home entry (created from a tap, so the phone's Back button will not skip it)
-        try { history.pushState({ tab: "dashboard", i: 0 }, ""); } catch (_) {}
-        navIndex = 0;
-        navStack = ["dashboard"];
-        syncNavHistoryButtons();
-      };
-      window.exitAppConfirm = () => {
-        document.getElementById("exit-app-modal")?.remove();
-        const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-        try { window.close(); } catch (_) {}
-        setTimeout(() => { try { history.back(); } catch (_) {} }, 50);
-        setTimeout(() => {
-          if (document.hidden) return;
-          // still here: re-arm Home so the app keeps working
-          try { history.pushState({ tab: "dashboard", i: 0 }, ""); } catch (_) {}
-          navIndex = 0;
-          navStack = ["dashboard"];
-          if (!standalone && typeof showToast === "function")
-            showToast("Tab ta bondho korte phone er Home button chapun ba browser tab close korun.", "info");
-        }, 900);
-      };
-
       try {
         history.replaceState({ tab: "dashboard", i: 0 }, "");
       } catch (_) {}
-      // Phones (Chrome) ignore history entries that were created without a tap, so the "Exit?"
-      // guard is created on the user's FIRST touch/click instead of at page load.
-      let exitGuardArmed = false;
-      const armExitGuard = () => {
-        if (exitGuardArmed) return;
-        exitGuardArmed = true;
-        if (navStack.length > 1 || navIndex > 0) return;
-        try {
-          history.replaceState({ guard: true }, "");
-          history.pushState({ tab: "dashboard", i: 0 }, "");
-          navIndex = 0;
-        } catch (_) {}
-      };
-      ["pointerdown", "touchstart", "mousedown", "keydown"].forEach((evn) =>
-        window.addEventListener(evn, armExitGuard, { capture: true, passive: true }),
-      );
       syncNavHistoryButtons();
       window.addEventListener("popstate", (e) => {
-        if (e.state && e.state.guard) {
-          showExitPrompt();
-          return;
-        }
         const i = e.state && typeof e.state.i === "number" ? e.state.i : 0;
         const tab = navStack[i];
         if (!tab) return;
