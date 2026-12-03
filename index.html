@@ -9383,25 +9383,47 @@
       }
       window.exitAppCancel = () => {
         document.getElementById("exit-app-modal")?.remove();
-        try { history.forward(); } catch (_) {}
+        // push a fresh Home entry (created from a tap, so the phone's Back button will not skip it)
+        try { history.pushState({ tab: "dashboard", i: 0 }, ""); } catch (_) {}
+        navIndex = 0;
+        navStack = ["dashboard"];
+        syncNavHistoryButtons();
       };
       window.exitAppConfirm = () => {
         document.getElementById("exit-app-modal")?.remove();
-        // Installed app / PWA: leaving the first history entry closes the app.
+        const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
         try { window.close(); } catch (_) {}
-        try { window.open("", "_self"); window.close(); } catch (_) {}
         setTimeout(() => { try { history.back(); } catch (_) {} }, 50);
-        // Normal browser tabs cannot be closed by a website: tell the user instead of showing a blank page.
         setTimeout(() => {
-          if (!document.hidden && typeof showToast === "function")
-            showToast("Your browser does not allow a website to close its own tab. Please close this tab / app manually.", "warn");
+          if (document.hidden) return;
+          // still here: re-arm Home so the app keeps working
+          try { history.pushState({ tab: "dashboard", i: 0 }, ""); } catch (_) {}
+          navIndex = 0;
+          navStack = ["dashboard"];
+          if (!standalone && typeof showToast === "function")
+            showToast("Tab ta bondho korte phone er Home button chapun ba browser tab close korun.", "info");
         }, 900);
       };
 
       try {
-        history.replaceState({ guard: true }, "");
-        history.pushState({ tab: "dashboard", i: 0 }, "");
+        history.replaceState({ tab: "dashboard", i: 0 }, "");
       } catch (_) {}
+      // Phones (Chrome) ignore history entries that were created without a tap, so the "Exit?"
+      // guard is created on the user's FIRST touch/click instead of at page load.
+      let exitGuardArmed = false;
+      const armExitGuard = () => {
+        if (exitGuardArmed) return;
+        exitGuardArmed = true;
+        if (navStack.length > 1 || navIndex > 0) return;
+        try {
+          history.replaceState({ guard: true }, "");
+          history.pushState({ tab: "dashboard", i: 0 }, "");
+          navIndex = 0;
+        } catch (_) {}
+      };
+      ["pointerdown", "touchstart", "mousedown", "keydown"].forEach((evn) =>
+        window.addEventListener(evn, armExitGuard, { capture: true, passive: true }),
+      );
       syncNavHistoryButtons();
       window.addEventListener("popstate", (e) => {
         if (e.state && e.state.guard) {
