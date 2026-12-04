@@ -29,6 +29,7 @@
           #ecfdf5 100%
         );
         background-attachment: fixed;
+        overflow-x: clip;
       }
       .glass {
         background: rgba(255, 255, 255, 0.74);
@@ -309,6 +310,9 @@
       }
       .nav-drawer.nav-drawer-open .nav-menu-items > button:nth-child(11) {
         animation-delay: 0.4s;
+      }
+      .nav-drawer.nav-drawer-open .nav-menu-items > button:nth-child(12) {
+        animation-delay: 0.43s;
       }
       .annual-extra-input {
         width: 72px;
@@ -1540,25 +1544,25 @@
     <div id="app-view" class="hidden min-h-screen flex flex-col">
       <header class="glass-emerald text-white shadow-lg sticky top-0 z-40">
         <div
-          class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3"
+          class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3"
         >
-          <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
             <button
               type="button"
               onclick="toggleNavMenu()"
               id="hamburger-btn"
-              class="relative bg-white/15 hover:bg-white/25 border border-white/25 p-2.5 rounded-xl flex items-center justify-center shrink-0"
+              class="relative bg-white/15 hover:bg-white/25 border border-white/25 p-2 sm:p-2.5 rounded-xl flex items-center justify-center shrink-0"
               aria-label="Open Navigation Menu"
               aria-expanded="false"
             >
-              <i data-lucide="menu" class="w-5 h-5"></i>
+              <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
               <span
                 id="hamburger-dot"
                 class="hidden absolute -top-1 -right-1 w-3 h-3 bg-amber-400 border-2 border-emerald-900 rounded-full"
               ></span>
             </button>
 
-            <div class="flex items-center gap-1 shrink-0">
+            <div class="hidden sm:flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 id="nav-prev-btn"
@@ -1587,7 +1591,7 @@
               type="button"
               onclick="switchTab('csf')"
               title="Open CSF Info"
-              class="flex items-center gap-3 min-w-0 text-left cursor-pointer hover:opacity-90 active:scale-[0.99] transition focus:outline-none"
+              class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 text-left cursor-pointer hover:opacity-90 active:scale-[0.99] transition focus:outline-none"
             >
               <img
                 src="./csf-logo.png"
@@ -1598,29 +1602,31 @@
                   }
                 "
                 alt="Chandpurisha Special Force"
-                class="w-10 h-10 rounded-full object-cover border-2 border-white/70 bg-white shadow-sm shrink-0"
+                class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-white/70 bg-white shadow-sm shrink-0"
               />
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <h1
-                  class="font-bold text-sm sm:text-lg leading-tight tracking-tight truncate"
+                  class="font-bold text-[13px] sm:text-lg leading-tight tracking-tight truncate"
                 >
                   Chandpurisha Special Force
                 </h1>
                 <p
-                  class="text-[11px] text-emerald-100/90 flex items-center gap-1.5 truncate"
+                  class="text-[10px] sm:text-[11px] text-emerald-100/90 flex items-center gap-1.5 truncate"
                 >
                   <span
-                    class="inline-block w-2 h-2 bg-emerald-300 rounded-full animate-pulse shrink-0"
+                    class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 bg-emerald-300 rounded-full animate-pulse shrink-0"
                   ></span>
-                  <span id="current-page-label" class="font-semibold text-white"
+                  <span
+                    id="current-page-label"
+                    class="font-semibold text-white truncate"
                     >Dashboard</span
                   >
                   <span
                     id="header-wing-pill"
-                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/20 text-emerald-100 border border-emerald-200/30"
+                    class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/20 text-emerald-100 border border-emerald-200/30 shrink-0"
                     >Boys Portal</span
                   >
-                  <span class="hidden md:inline text-emerald-200/80"
+                  <span class="hidden md:inline text-emerald-200/80 shrink-0"
                     >• Worldwide Cloud</span
                   >
                 </p>
@@ -1628,37 +1634,15 @@
             </button>
           </div>
 
-          <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div
-              id="admin-portal-switcher"
-              class="hidden items-center bg-white/15 border border-white/25 rounded-xl p-1 gap-1"
-              title="Main Admin: Switch Boys / Girls Portal"
-            >
-              <button
-                type="button"
-                id="header-wing-btn-boys"
-                onclick="switchPortalWing('boys')"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition"
-              >
-                Boys
-              </button>
-              <button
-                type="button"
-                id="header-wing-btn-girls"
-                onclick="switchPortalWing('girls')"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition"
-              >
-                Girls
-              </button>
-            </div>
+          <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onclick="toggleTheme()"
-              class="theme-toggle relative bg-white/15 hover:bg-white/25 border border-white/25 p-2.5 rounded-xl transition flex items-center justify-center shrink-0 text-white"
+              class="theme-toggle relative bg-white/15 hover:bg-white/25 border border-white/25 p-2 sm:p-2.5 rounded-xl transition flex items-center justify-center shrink-0 text-white"
               aria-label="Toggle dark / light theme"
               title="Dark / Light mode"
             >
-              <i data-lucide="moon" class="w-5 h-5"></i>
+              <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             </button>
             <!-- NOTIFICATION BELL & DROPDOWN -->
             <div class="relative" id="notif-wrapper">
@@ -1666,7 +1650,7 @@
                 type="button"
                 id="notif-bell-btn"
                 onclick="toggleNotifDropdown()"
-                class="relative bg-white/15 hover:bg-white/25 border border-white/25 p-2.5 rounded-xl transition flex items-center justify-center shrink-0"
+                class="relative bg-white/15 hover:bg-white/25 border border-white/25 p-2 sm:p-2.5 rounded-xl transition flex items-center justify-center shrink-0"
                 aria-label="Notifications"
                 title="Notifications"
               >
@@ -1766,7 +1750,7 @@
             <div
               onclick="switchTab('profile')"
               title="My Profile"
-              class="cursor-pointer flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 p-1.5 sm:px-3 sm:py-1.5 rounded-full transition"
+              class="cursor-pointer flex items-center gap-2 sm:gap-2.5 bg-white/10 hover:bg-white/20 border border-white/15 p-1 sm:px-3 sm:py-1.5 rounded-full transition shrink-0"
             >
               <img
                 id="nav-user-avatar"
@@ -1837,7 +1821,7 @@
           <p
             class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5 px-1"
           >
-            Main Admin Portal Switch
+            Developer Portal Switch
           </p>
           <div class="grid grid-cols-2 gap-1.5 pb-2">
             <button
@@ -1943,6 +1927,14 @@
             <span>Publication</span>
           </button>
           <button
+            onclick="switchTab('dailytask')"
+            id="tab-dailytask"
+            class="w-full px-4 py-3 rounded-xl font-semibold flex items-center gap-3 hover:bg-emerald-50 transition"
+          >
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>Daily Task</span>
+          </button>
+          <button
             onclick="switchTab('profile')"
             id="tab-profile"
             class="w-full px-4 py-3 rounded-xl font-semibold flex items-center gap-3 hover:bg-emerald-50 transition"
@@ -2000,6 +1992,48 @@
         id="global-fee-reminder-banner"
         class="hidden bg-red-50/95 backdrop-blur-md border-b-2 border-red-300 text-red-950 px-4 py-2.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-center gap-2.5"
       ></div>
+
+      <div
+        id="developer-claim-banner"
+        class="hidden bg-gradient-to-r from-violet-900 via-purple-800 to-indigo-900 text-white border-b border-violet-400/50 px-4 py-2.5 text-xs sm:text-sm shadow-md"
+      >
+        <div
+          class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span
+              class="w-7 h-7 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0"
+            >
+              <i data-lucide="code-2" class="w-4 h-4 text-violet-200"></i>
+            </span>
+            <p class="font-medium leading-snug">
+              <strong class="font-extrabold text-amber-200"
+                >Developer Designation Request:</strong
+              >
+              As the 1st profile (Main Admin), accept
+              <strong>Developer</strong> designation to access both Boys &amp;
+              Girls portals, inspect issues, and grant Developer to others.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="dev-claim-banner-accept-btn"
+              onclick="acceptDeveloperDesignation()"
+              class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow transition"
+            >
+              Accept Developer
+            </button>
+            <button
+              type="button"
+              onclick="dismissDeveloperClaimBanner()"
+              class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition"
+            >
+              Later
+            </button>
+          </div>
+        </div>
+      </div>
 
       <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
         <div
@@ -2942,6 +2976,49 @@
               </div>
             </div>
 
+            <!-- DEVELOPER DESIGNATION ACCEPTANCE REQUEST (Visible ONLY to 1st profile until accepted) -->
+            <div
+              id="prof-dev-claim-card"
+              class="hidden bg-gradient-to-br from-violet-50 via-purple-50 to-indigo-50 border-2 border-violet-300 p-4 rounded-2xl space-y-3 shadow-sm"
+            >
+              <div class="flex items-start gap-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-violet-700 text-white flex items-center justify-center shrink-0 shadow"
+                >
+                  <i data-lucide="code-2" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-sm font-extrabold text-violet-950">
+                      Developer Designation Request
+                    </h3>
+                    <span
+                      class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-violet-200 text-violet-900"
+                      >1st Profile Only</span
+                    >
+                  </div>
+                  <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                    Accept the <strong>Developer</strong> designation to unlock
+                    dual access to both
+                    <strong>Boys &amp; Girls Portals</strong>, appear in Girls
+                    Portal for support/problem reporting, manage all
+                    designations, and grant Developer designation to others.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="prof-dev-claim-accept-btn"
+                  onclick="acceptDeveloperDesignation()"
+                  class="bg-violet-700 hover:bg-violet-800 disabled:opacity-60 text-white text-xs font-extrabold px-4 py-2 rounded-xl inline-flex items-center gap-1.5 shadow transition"
+                >
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  <span>Accept Developer Designation</span>
+                </button>
+              </div>
+            </div>
+
             <!-- CSF ID APPLICATION CARD (Visible only if user has no CSF ID) -->
             <div
               id="prof-csfid-apply-card"
@@ -3134,6 +3211,39 @@
                     class="w-full mt-1 px-3.5 py-2.5 bg-white/80 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
+              </div>
+
+              <div
+                id="prof-whatsapp-wrap"
+                class="hidden p-3.5 rounded-2xl bg-violet-50/90 border border-violet-200 space-y-1.5"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <label
+                    for="prof-whatsapp"
+                    class="text-xs font-extrabold text-violet-900 uppercase tracking-wider flex items-center gap-1.5"
+                  >
+                    <i
+                      data-lucide="message-circle"
+                      class="w-3.5 h-3.5 text-emerald-600"
+                    ></i>
+                    <span>Developer WhatsApp Number (Portal Support)</span>
+                  </label>
+                  <span
+                    class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800"
+                    >Developer Contact</span
+                  >
+                </div>
+                <input
+                  type="text"
+                  id="prof-whatsapp"
+                  placeholder="e.g. +8801XXXXXXXXX or https://wa.me/8801XXXXXXXXX"
+                  class="w-full px-3.5 py-2.5 bg-white border border-violet-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-violet-500"
+                />
+                <p class="text-[11px] text-violet-700">
+                  Shown on your Developer profile across Boys &amp; Girls
+                  portals so members can contact you on WhatsApp for issue
+                  reports.
+                </p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3935,6 +4045,338 @@
           ></div>
         </section>
 
+        <!-- DAILY TASK & IBADAH LOG TAB -->
+        <section id="section-dailytask" class="hidden space-y-5">
+          <div
+            class="glass p-5 sm:p-6 rounded-3xl flex flex-wrap items-center justify-between gap-4 border border-emerald-200/80"
+          >
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div
+                class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"
+              >
+                <i data-lucide="clipboard-check" class="w-6 h-6"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-950">
+                  Daily Task &amp; Namaj Log
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500">
+                  Record your 5 Waqt Namaj, daily activities, places visited
+                  &amp; notes
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                id="dt-today-namaj-pill"
+                class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200"
+              >
+                Today: 0/5 Waqt
+              </span>
+              <span
+                id="dt-total-days-pill"
+                class="text-xs font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200"
+              >
+                0 Days Logged
+              </span>
+            </div>
+          </div>
+
+          <div
+            id="dt-subtab-bar"
+            class="hidden glass p-1.5 rounded-2xl inline-flex items-center gap-1.5 border border-emerald-200/80"
+          >
+            <button
+              type="button"
+              id="dt-subbtn-mine"
+              onclick="setDailyTaskSubTab('mine')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow transition"
+            >
+              My Daily Task
+            </button>
+            <button
+              type="button"
+              id="dt-subbtn-all"
+              onclick="setDailyTaskSubTab('all')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition"
+            >
+              Members' Daily Logs (Admin)
+            </button>
+          </div>
+
+          <div id="dt-mine-view" class="space-y-5">
+            <form
+              id="daily-task-form"
+              onsubmit="saveDailyTask(event)"
+              class="glass p-5 sm:p-6 rounded-3xl border border-emerald-200/80 space-y-4"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-3"
+              >
+                <div>
+                  <h3
+                    class="text-base sm:text-lg font-extrabold text-emerald-950 flex items-center gap-2"
+                  >
+                    <i
+                      data-lucide="notebook-pen"
+                      class="w-5 h-5 text-emerald-700"
+                    ></i>
+                    <span id="dt-form-heading">Write Daily Task</span>
+                  </h3>
+                  <p class="text-xs text-slate-500">
+                    Select date and update your Namaj &amp; full-day routine
+                  </p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input
+                    type="date"
+                    id="dt-date"
+                    required
+                    onchange="loadDailyTaskFormForDate(this.value)"
+                    class="px-3 py-2 bg-white/90 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-950 outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                  <button
+                    type="button"
+                    onclick="resetDailyTaskToToday()"
+                    class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition"
+                  >
+                    Today
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label
+                    class="text-xs font-extrabold uppercase tracking-wider text-emerald-900"
+                  >
+                    5 Waqt Namaj Completed (কয় ওয়াক্ত নামাজ আদায় করেছেন)
+                  </label>
+                  <span
+                    id="dt-namaj-live-count"
+                    class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white"
+                    >0 / 5 Waqt</span
+                  >
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  <label
+                    class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-emerald-200 bg-white/80 hover:bg-emerald-50 cursor-pointer transition"
+                  >
+                    <span class="text-xs font-bold text-slate-800"
+                      >Fajr (ফজর)</span
+                    >
+                    <input
+                      type="checkbox"
+                      id="dt-fajr"
+                      onchange="updateDailyTaskNamajCounter()"
+                      class="w-4 h-4 accent-emerald-600"
+                    />
+                  </label>
+                  <label
+                    class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-emerald-200 bg-white/80 hover:bg-emerald-50 cursor-pointer transition"
+                  >
+                    <span class="text-xs font-bold text-slate-800"
+                      >Dhuhr (যোহর)</span
+                    >
+                    <input
+                      type="checkbox"
+                      id="dt-dhuhr"
+                      onchange="updateDailyTaskNamajCounter()"
+                      class="w-4 h-4 accent-emerald-600"
+                    />
+                  </label>
+                  <label
+                    class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-emerald-200 bg-white/80 hover:bg-emerald-50 cursor-pointer transition"
+                  >
+                    <span class="text-xs font-bold text-slate-800"
+                      >Asr (আসর)</span
+                    >
+                    <input
+                      type="checkbox"
+                      id="dt-asr"
+                      onchange="updateDailyTaskNamajCounter()"
+                      class="w-4 h-4 accent-emerald-600"
+                    />
+                  </label>
+                  <label
+                    class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-emerald-200 bg-white/80 hover:bg-emerald-50 cursor-pointer transition"
+                  >
+                    <span class="text-xs font-bold text-slate-800"
+                      >Maghrib (মাগরিব)</span
+                    >
+                    <input
+                      type="checkbox"
+                      id="dt-maghrib"
+                      onchange="updateDailyTaskNamajCounter()"
+                      class="w-4 h-4 accent-emerald-600"
+                    />
+                  </label>
+                  <label
+                    class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-emerald-200 bg-white/80 hover:bg-emerald-50 cursor-pointer transition col-span-2 sm:col-span-1"
+                  >
+                    <span class="text-xs font-bold text-slate-800"
+                      >Isha (ইশা)</span
+                    >
+                    <input
+                      type="checkbox"
+                      id="dt-isha"
+                      onchange="updateDailyTaskNamajCounter()"
+                      class="w-4 h-4 accent-emerald-600"
+                    />
+                  </label>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <label
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      id="dt-extra-tilawat"
+                      class="w-3.5 h-3.5 accent-teal-600"
+                    />
+                    <span>Quran Tilawat</span>
+                  </label>
+                  <label
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      id="dt-extra-tahajjud"
+                      class="w-3.5 h-3.5 accent-teal-600"
+                    />
+                    <span>Tahajjud</span>
+                  </label>
+                  <label
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer"
+                  >
+                    <input
+                      type="checkbox"
+                      id="dt-extra-zikr"
+                      class="w-3.5 h-3.5 accent-teal-600"
+                    />
+                    <span>Zikr / Durood Sharif</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label
+                    class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+                  >
+                    Where Did You Go Today? (কোথায় কোথায় গিয়েছেন)
+                  </label>
+                  <textarea
+                    id="dt-places"
+                    rows="2"
+                    placeholder="e.g. Mosque, School/Office, Darbar Sharif, Home..."
+                    class="w-full mt-1 px-3.5 py-2.5 bg-white/90 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  ></textarea>
+                </div>
+                <div>
+                  <label
+                    class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+                  >
+                    Notes / Extra Thoughts (অতিরিক্ত নোট - Optional)
+                  </label>
+                  <textarea
+                    id="dt-notes"
+                    rows="2"
+                    placeholder="Any personal reminder, gratitude or reflection..."
+                    class="w-full mt-1 px-3.5 py-2.5 bg-white/90 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  class="text-xs font-bold text-slate-700 uppercase tracking-wider"
+                >
+                  What Did You Do All Day? (সারাদিন কী কী করেছেন) *
+                </label>
+                <textarea
+                  id="dt-work"
+                  rows="3"
+                  required
+                  placeholder="Write your full daily activities, study, work, CSF duty, good deeds..."
+                  class="w-full mt-1 px-3.5 py-2.5 bg-white/90 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                <button
+                  type="submit"
+                  id="dt-save-btn"
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-800 hover:to-emerald-700 text-white shadow-lg shadow-emerald-700/20 inline-flex items-center gap-2 transition"
+                >
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Save Daily Task</span>
+                </button>
+              </div>
+            </form>
+
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3
+                  class="text-base font-extrabold text-emerald-950 flex items-center gap-2"
+                >
+                  <i data-lucide="history" class="w-4 h-4 text-emerald-700"></i>
+                  <span>My Saved Daily History</span>
+                </h3>
+                <input
+                  type="month"
+                  id="dt-my-month-filter"
+                  onchange="renderDailyTasks()"
+                  class="px-3 py-1.5 bg-white/90 border border-emerald-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div
+                id="dt-my-list"
+                class="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+              ></div>
+            </div>
+          </div>
+
+          <div id="dt-all-view" class="hidden space-y-4">
+            <div
+              class="glass p-4 rounded-2xl border border-emerald-100 flex flex-wrap items-center justify-between gap-3"
+            >
+              <div class="flex flex-wrap items-center gap-2">
+                <input
+                  type="date"
+                  id="dt-admin-date"
+                  onchange="renderDailyTasks()"
+                  class="px-3 py-2 bg-white/90 border border-emerald-200 rounded-xl text-xs font-bold outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+                <button
+                  type="button"
+                  onclick="
+                    const d = document.getElementById('dt-admin-date');
+                    if (d) {
+                      d.value = '';
+                      renderDailyTasks();
+                    }
+                  "
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+                >
+                  All Dates
+                </button>
+              </div>
+              <input
+                type="search"
+                id="dt-admin-search"
+                oninput="renderDailyTasks()"
+                placeholder="Search member name, places, activity..."
+                class="px-3 py-2 bg-white/90 border border-emerald-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64"
+              />
+            </div>
+            <div
+              id="dt-all-list"
+              class="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+            ></div>
+          </div>
+        </section>
+
         <!-- EVENT & COMMITTEE MANAGEMENT (ADMIN ONLY) -->
         <section id="section-evmgmt" class="hidden space-y-5">
           <div
@@ -3998,7 +4440,7 @@
                 </p>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap max-w-full">
               <div
                 id="admin-wing-switcher-box"
                 class="hidden items-center gap-1 bg-emerald-50 border border-emerald-200 rounded-xl p-1"
@@ -4022,11 +4464,6 @@
                   Girls Wing
                 </button>
               </div>
-              <span
-                id="admin-header-wing-badge"
-                class="text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-200"
-                >Boys Portal</span
-              >
               <span
                 id="admin-access-badge"
                 class="hidden text-[11px] font-bold px-3 py-1.5 rounded-xl border"
@@ -6728,6 +7165,20 @@
                         <option value="girls">Wing: Girls Portal</option>
                       </select>
                     </div>
+                    <label
+                      id="new-mem-dev-wrap"
+                      class="hidden flex items-center gap-2.5 p-2.5 rounded-xl bg-violet-50 border border-violet-200 cursor-pointer text-xs font-bold text-violet-950"
+                    >
+                      <input
+                        type="checkbox"
+                        id="new-mem-dev"
+                        class="w-4 h-4 accent-violet-700 shrink-0"
+                      />
+                      <span
+                        >Grant Developer Designation (Boys &amp; Girls
+                        dual-portal full access)</span
+                      >
+                    </label>
                     <button
                       type="submit"
                       class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition"
@@ -7166,7 +7617,12 @@
             </h3>
             <span id="modal-mem-status"></span>
           </div>
-          <div class="flex items-center justify-center gap-2 flex-wrap mt-0.5">
+          <div class="flex items-center justify-center gap-1.5 flex-wrap mt-1">
+            <span
+              id="modal-mem-dev-badge"
+              class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-300"
+              >Developer</span
+            >
             <p
               id="modal-mem-desig"
               class="text-sm font-semibold text-emerald-700"
@@ -7187,6 +7643,18 @@
             <span>Verified Email</span>
           </div>
           <p id="modal-mem-bio" class="text-xs text-slate-500 mt-2 italic"></p>
+          <div
+            id="modal-dev-contact-bar"
+            class="hidden mt-3 p-2.5 rounded-2xl bg-violet-50 border border-violet-200 space-y-2"
+          >
+            <p class="text-[11px] font-extrabold text-violet-900">
+              Developer Support • Contact to report any portal issue
+            </p>
+            <div
+              id="modal-dev-contact-links"
+              class="flex flex-wrap items-center justify-center gap-2"
+            ></div>
+          </div>
 
           <div
             class="mt-5 space-y-2.5 text-left bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4 text-sm max-h-72 overflow-y-auto"
@@ -7276,6 +7744,23 @@
                 href="#"
                 class="text-slate-700 font-medium text-xs sm:text-sm"
                 >Not provided</a
+              >
+            </div>
+            <div
+              id="modal-mem-whatsapp-row"
+              class="hidden flex items-center gap-3"
+            >
+              <i
+                data-lucide="message-circle"
+                class="w-4 h-4 text-emerald-600 shrink-0"
+              ></i>
+              <a
+                id="modal-mem-whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-emerald-700 hover:underline font-semibold text-xs sm:text-sm"
+                >WhatsApp</a
               >
             </div>
 
@@ -7397,10 +7882,19 @@
               >
                 Designation &amp; Role (Admin Control)
               </label>
-              <span class="text-[10px] font-semibold text-emerald-700"
+              <span
+                id="modal-mem-desig-hint"
+                class="text-[10px] font-semibold text-emerald-700"
                 >Auto-updates Admin / Sub-Admin access</span
               >
             </div>
+            <p
+              id="modal-dev-desig-note"
+              class="hidden text-[11px] font-semibold text-violet-900 bg-violet-50 border border-violet-200 rounded-xl px-2.5 py-1.5"
+            >
+              Developer designation &amp; full dual-portal access will always
+              remain attached alongside the selected designation.
+            </p>
             <div class="flex items-center gap-2">
               <select
                 id="modal-mem-desig-select"
@@ -7442,7 +7936,7 @@
                 for="modal-mem-wing-select"
                 class="block text-xs font-extrabold text-sky-950"
               >
-                Portal / Wing (Main Admin Only)
+                Portal / Wing (Developer Only)
               </label>
               <span class="text-[10px] font-semibold text-sky-700"
                 >Assign to Boys or Girls Portal</span
@@ -7467,6 +7961,10 @@
           </div>
 
           <div id="modal-admin-actions" class="mt-3 hidden space-y-2">
+            <button
+              id="modal-role-dev-btn"
+              class="hidden w-full py-2.5 rounded-xl text-xs font-semibold border transition"
+            ></button>
             <button
               id="modal-role-btn"
               class="w-full py-2.5 rounded-xl text-xs font-semibold border transition"
@@ -7828,7 +8326,7 @@
             type="text"
             id="pub-title"
             required
-            placeholder="Publication Title *"
+            placeholder="Book / Publication Name *"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
           />
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -7836,9 +8334,9 @@
               id="pub-category"
               class="px-3 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
             >
+              <option value="Book">Book</option>
               <option value="Article">Article</option>
               <option value="Magazine">Magazine</option>
-              <option value="Book">Book</option>
               <option value="Journal">Journal</option>
               <option value="Newsletter">Newsletter</option>
               <option value="Report">Report</option>
@@ -7857,35 +8355,122 @@
             />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input
-              type="date"
-              id="pub-date"
-              class="px-3 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
-            />
-            <input
-              type="url"
-              id="pub-cover"
-              placeholder="Cover Image URL (Optional)"
-              class="px-3 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500"
-            />
+            <div>
+              <label
+                class="text-[11px] font-bold text-slate-600 uppercase tracking-wider"
+                >Publish Date</label
+              >
+              <input
+                type="date"
+                id="pub-date"
+                class="w-full mt-1 px-3 py-2 bg-slate-50 border border-emerald-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+            <div>
+              <label
+                class="text-[11px] font-bold text-slate-600 uppercase tracking-wider"
+                >Cover Page Photo Upload</label
+              >
+              <input
+                type="file"
+                id="pub-cover-file"
+                accept="image/*"
+                onchange="handlePubCoverFileChange(this)"
+                class="w-full mt-1 px-2.5 py-1.5 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:font-bold"
+              />
+            </div>
+          </div>
+          <div
+            id="pub-cover-preview-wrap"
+            class="hidden flex items-center justify-between gap-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img
+                id="pub-cover-preview"
+                src=""
+                alt="Cover preview"
+                class="w-12 h-14 object-cover rounded-lg border border-emerald-300 bg-white shrink-0"
+              />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-emerald-950 truncate">
+                  Cover Page Ready
+                </p>
+                <p id="pub-cover-meta" class="text-[11px] text-emerald-700">
+                  Compressed JPEG
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="clearPubCoverUpload()"
+              class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition"
+            >
+              Remove
+            </button>
           </div>
           <input
             type="url"
-            id="pub-file-url"
-            placeholder="PDF / Google Drive / Document Link (Optional)"
-            class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+            id="pub-cover"
+            placeholder="Or paste Cover Image URL (Optional)"
+            class="w-full px-3.5 py-2 bg-slate-50 border border-emerald-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500"
           />
+
+          <div
+            class="p-3 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2"
+          >
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <label
+                class="text-[11px] font-extrabold text-sky-900 uppercase tracking-wider flex items-center gap-1.5"
+              >
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-700"></i>
+                <span>Book PDF Upload (Direct File)</span>
+              </label>
+              <span class="text-[10px] font-semibold text-sky-700"
+                >Max ~650 KB direct PDF</span
+              >
+            </div>
+            <input
+              type="file"
+              id="pub-pdf-file"
+              accept="application/pdf,.pdf"
+              onchange="handlePubPdfFileChange(this)"
+              class="w-full px-2.5 py-1.5 bg-white border border-sky-200 rounded-xl text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-sky-700 file:text-white file:font-bold"
+            />
+            <div
+              id="pub-pdf-status-wrap"
+              class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-sky-200"
+            >
+              <span
+                id="pub-pdf-status"
+                class="text-xs font-bold text-sky-900 truncate"
+                >document.pdf</span
+              >
+              <button
+                type="button"
+                onclick="clearPubPdfUpload()"
+                class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 shrink-0"
+              >
+                Remove
+              </button>
+            </div>
+            <input
+              type="url"
+              id="pub-file-url"
+              placeholder="Or paste Google Drive / External PDF Link (For larger PDFs)"
+              class="w-full px-3 py-2 bg-white border border-sky-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-sky-500"
+            />
+          </div>
+
           <textarea
             id="pub-summary"
             rows="2"
-            required
-            placeholder="Short summary / abstract *"
+            placeholder="Short summary / about this book (Optional)"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
           ></textarea>
           <textarea
             id="pub-content"
-            rows="5"
-            placeholder="Full article / publication text (Optional if linking PDF)"
+            rows="4"
+            placeholder="Full article / book text (Optional if uploading PDF)"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
           ></textarea>
           <label
@@ -8302,6 +8887,15 @@
       let allMembers = [];
       let evMyDonWingLoaded = "";
 
+      const PRIMARY_DEVELOPER_EMAIL = "robiulmahmud4681@gmail.com";
+      let developerBootstrap = {
+        loaded: false,
+        accepted: false,
+        rootUid: "",
+        rootEmail: "",
+      };
+      let devClaimDismissed = false;
+
       let activePortalWing = "boys";
       try {
         const savedWing = localStorage.getItem("darber_admin_wing");
@@ -8323,11 +8917,38 @@
       function getWingLabel(wing) {
         return normalizeWing(wing) === "girls" ? "Girls Portal" : "Boys Portal";
       }
+      function isDeveloper(profile = currentUserProfile) {
+        return Boolean(
+          profile?.isDeveloper === true || profile?.role === "developer",
+        );
+      }
+      function canSwitchPortals(profile = currentUserProfile) {
+        return isDeveloper(profile);
+      }
+      function isRootDeveloper(profile = currentUserProfile) {
+        if (!isDeveloper(profile) || !developerBootstrap.accepted) return false;
+        const myEmail = String(profile?.email || currentUser?.email || "")
+          .trim()
+          .toLowerCase();
+        if (
+          developerBootstrap.rootUid &&
+          currentUser?.uid === developerBootstrap.rootUid
+        ) {
+          return true;
+        }
+        return (
+          myEmail === PRIMARY_DEVELOPER_EMAIL ||
+          profile?.isBootstrapFounder === true
+        );
+      }
+      function canManageDevelopers(profile = currentUserProfile) {
+        return isRootDeveloper(profile);
+      }
       function getActivePortalWing() {
         if (!currentUserProfile) {
           return activePortalWing === "girls" ? "girls" : "boys";
         }
-        if (isMainAdmin(currentUserProfile)) {
+        if (canSwitchPortals(currentUserProfile)) {
           return activePortalWing === "girls" ? "girls" : "boys";
         }
         return getUserWing(currentUserProfile);
@@ -8353,13 +8974,20 @@
       let allNotifications = [];
       let allEvents = [];
       let allPublications = [];
+      let allDailyTasks = [];
       let eventStatusFilter = "all";
       let pubCategoryFilter = "all";
       let eventsUnsub = null;
       let publicationsUnsub = null;
+      let dailyTasksUnsub = null;
       let generalAccessUnsub = null;
       let eventsPermissionDenied = false;
       let publicationsPermissionDenied = false;
+      let dailyTasksPermissionDenied = false;
+      let dailyTaskSubTab = "mine";
+      let uploadedPubCover = "";
+      let uploadedPubPdf = null;
+      let pubReaderBlobUrl = "";
       let annualDirtyYear = null;
       const DEFAULT_GENERAL_ACCESS = {
         tabs: {
@@ -8371,6 +8999,7 @@
           payments: true,
           events: true,
           publication: true,
+          dailytask: true,
           profile: true,
         },
         features: {
@@ -8461,6 +9090,22 @@
         return raw ? "Member" : "General User";
       }
 
+      function formatMemberDesignation(m) {
+        const base = getSelectableDesignation(m);
+        return isDeveloper(m) ? `Developer • ${base}` : base;
+      }
+
+      function getDirectoryMembers() {
+        const byId = new Map();
+        allMembers.forEach((m) => byId.set(m.id, m));
+        allUsersRaw.forEach((m) => {
+          if (isDeveloper(m) && m.approved !== false && !m.disabled) {
+            if (!byId.has(m.id)) byId.set(m.id, m);
+          }
+        });
+        return Array.from(byId.values());
+      }
+
       const tabNames = {
         dashboard: "Dashboard",
         updates: "Updates & Notice",
@@ -8471,6 +9116,7 @@
         payments: "Monthly Token",
         events: "Events",
         publication: "Publication",
+        dailytask: "Daily Task",
         profile: "My Profile",
         admin: "Admin Panel",
         evmgmt: "Event Management",
@@ -8598,7 +9244,7 @@
       let pendingApprovalUnsub = null;
 
       function isMainAdmin(profile = currentUserProfile) {
-        return profile?.role === "admin";
+        return isDeveloper(profile) || profile?.role === "admin";
       }
 
       function getUserSubAdminSectors(profile = currentUserProfile) {
@@ -8636,6 +9282,7 @@
       function isGeneralUser(profile = currentUserProfile) {
         if (!profile) return false;
         if (
+          isDeveloper(profile) ||
           isMainAdmin(profile) ||
           getUserSubAdminSectors(profile).length > 0
         ) {
@@ -8643,6 +9290,116 @@
         }
         return getSelectableDesignation(profile) === "General User";
       }
+
+      function isEligibleForDeveloperClaim() {
+        if (!currentUser || !currentUserProfile) return false;
+        if (
+          currentUserProfile.approved === false ||
+          currentUserProfile.disabled
+        )
+          return false;
+        if (!developerBootstrap.loaded || developerBootstrap.accepted === true)
+          return false;
+        if (isDeveloper(currentUserProfile)) return false;
+        if (allUsersRaw.some((u) => isDeveloper(u))) return false;
+        if (currentUserProfile.role !== "admin") return false;
+        const myEmail = String(
+          currentUser.email || currentUserProfile.email || "",
+        )
+          .trim()
+          .toLowerCase();
+        return (
+          myEmail === PRIMARY_DEVELOPER_EMAIL ||
+          currentUserProfile.isBootstrapFounder === true
+        );
+      }
+
+      function renderDeveloperClaimRequestUI() {
+        const eligible = isEligibleForDeveloperClaim();
+        const banner = document.getElementById("developer-claim-banner");
+        const profCard = document.getElementById("prof-dev-claim-card");
+        if (banner) {
+          banner.classList.toggle("hidden", !(eligible && !devClaimDismissed));
+        }
+        if (profCard) {
+          profCard.classList.toggle("hidden", !eligible);
+        }
+        lucide.createIcons();
+      }
+
+      window.dismissDeveloperClaimBanner = () => {
+        devClaimDismissed = true;
+        renderDeveloperClaimRequestUI();
+      };
+
+      window.acceptDeveloperDesignation = async () => {
+        if (!isEligibleForDeveloperClaim()) {
+          showToast(
+            "Developer designation request is only available for the 1st Main Admin profile before acceptance.",
+            "error",
+          );
+          return;
+        }
+        if (
+          !confirm(
+            "Accept the Developer designation? You will get full access to both Boys & Girls portals and can grant Developer to others.",
+          )
+        ) {
+          return;
+        }
+        const bBtn = document.getElementById("dev-claim-banner-accept-btn");
+        const pBtn = document.getElementById("prof-dev-claim-accept-btn");
+        if (bBtn) bBtn.disabled = true;
+        if (pBtn) pBtn.disabled = true;
+        try {
+          const email = String(
+            currentUser.email || currentUserProfile.email || "",
+          )
+            .trim()
+            .toLowerCase();
+          const batch = writeBatch(db);
+          batch.set(doc(db, "settings", "developer_bootstrap"), {
+            accepted: true,
+            rootUid: currentUser.uid,
+            rootEmail: email,
+            acceptedAt: serverTimestamp(),
+          });
+          batch.update(doc(db, "users", currentUser.uid), {
+            isDeveloper: true,
+            role: "admin",
+            developerSince: serverTimestamp(),
+          });
+          await batch.commit();
+          developerBootstrap = {
+            loaded: true,
+            accepted: true,
+            rootUid: currentUser.uid,
+            rootEmail: email,
+          };
+          currentUserProfile = {
+            ...currentUserProfile,
+            isDeveloper: true,
+            role: "admin",
+          };
+          renderDeveloperClaimRequestUI();
+          updateNavUserUI();
+          fillProfileForm();
+          syncPortalWingUI();
+          syncAdminRoleUI();
+          listenAllData();
+          showToast(
+            "Congratulations! Developer designation activated with Boys & Girls portal access.",
+          );
+        } catch (err) {
+          showToast(
+            "Failed to accept Developer designation: " + err.message,
+            "error",
+          );
+        } finally {
+          if (bBtn) bBtn.disabled = false;
+          if (pBtn) pBtn.disabled = false;
+        }
+      };
 
       function canUseGeneralFeature(featKey, profile = currentUserProfile) {
         if (!isGeneralUser(profile)) return true;
@@ -8670,6 +9427,7 @@
           "payments",
           "events",
           "publication",
+          "dailytask",
           "profile",
         ];
         return order.find((t) => canAccessTab(t, profile)) || null;
@@ -8863,14 +9621,14 @@
       function syncPortalWingUI() {
         const w = getActivePortalWing();
         const isGirls = w === "girls";
-        const main = isMainAdmin();
+        const canSwitch = canSwitchPortals();
 
         const headerPill = document.getElementById("header-wing-pill");
         if (headerPill) {
           headerPill.textContent = isGirls ? "Girls Portal" : "Boys Portal";
           headerPill.className = isGirls
-            ? "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/90 text-white border border-rose-200/60"
-            : "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/20 text-emerald-100 border border-emerald-200/30";
+            ? "hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/90 text-white border border-rose-200/60 shrink-0"
+            : "hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-400/20 text-emerald-100 border border-emerald-200/30 shrink-0";
         }
 
         const drawerLabel = document.getElementById("drawer-wing-label");
@@ -8878,24 +9636,8 @@
           drawerLabel.textContent = isGirls ? "Girls Wing" : "Boys Wing";
         }
 
-        const switcher = document.getElementById("admin-portal-switcher");
-        if (switcher) {
-          switcher.classList.toggle("hidden", !main);
-          switcher.classList.toggle("flex", main);
-        }
-        const hBoys = document.getElementById("header-wing-btn-boys");
-        const hGirls = document.getElementById("header-wing-btn-girls");
-        if (hBoys && hGirls) {
-          hBoys.className = !isGirls
-            ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition bg-white text-emerald-900 shadow-sm"
-            : "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-emerald-100 hover:bg-white/15";
-          hGirls.className = isGirls
-            ? "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition bg-rose-500 text-white shadow-sm"
-            : "px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition text-emerald-100 hover:bg-white/15";
-        }
-
         const drSw = document.getElementById("drawer-portal-switcher");
-        if (drSw) drSw.classList.toggle("hidden", !main);
+        if (drSw) drSw.classList.toggle("hidden", !canSwitch);
         const dBoys = document.getElementById("drawer-wing-btn-boys");
         const dGirls = document.getElementById("drawer-wing-btn-girls");
         if (dBoys && dGirls) {
@@ -8909,8 +9651,8 @@
 
         const admSwBox = document.getElementById("admin-wing-switcher-box");
         if (admSwBox) {
-          admSwBox.classList.toggle("hidden", !main);
-          admSwBox.classList.toggle("flex", main);
+          admSwBox.classList.toggle("hidden", !canSwitch);
+          admSwBox.classList.toggle("flex", canSwitch);
         }
         const aBoys = document.getElementById("admin-wing-btn-boys");
         const aGirls = document.getElementById("admin-wing-btn-girls");
@@ -8922,29 +9664,33 @@
             ? "px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-rose-600 text-white shadow-sm"
             : "px-2.5 py-1 rounded-lg text-[11px] font-bold transition text-rose-700 hover:bg-rose-50";
         }
-        const admBadge = document.getElementById("admin-header-wing-badge");
-        if (admBadge) {
-          admBadge.textContent = isGirls ? "Girls Portal" : "Boys Portal";
-          admBadge.className = isGirls
-            ? "text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-rose-50 text-rose-800 border-rose-200"
-            : "text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-200";
-        }
 
         const newMemWing = document.getElementById("new-mem-wing");
         if (newMemWing) {
           newMemWing.value = w;
-          newMemWing.disabled = !main;
+          newMemWing.disabled = !canSwitch;
+        }
+        const newMemDevWrap = document.getElementById("new-mem-dev-wrap");
+        if (newMemDevWrap) {
+          const canGrantDev = canManageDevelopers();
+          newMemDevWrap.classList.toggle("hidden", !canGrantDev);
+          if (!canGrantDev) {
+            const devChk = document.getElementById("new-mem-dev");
+            if (devChk) devChk.checked = false;
+          }
         }
         const profWing = document.getElementById("prof-wing");
         if (profWing && currentUserProfile) {
-          profWing.value = getWingLabel(getUserWing(currentUserProfile));
+          profWing.value = isDeveloper(currentUserProfile)
+            ? `${getWingLabel(getUserWing(currentUserProfile))} (Dual-Portal Developer)`
+            : getWingLabel(getUserWing(currentUserProfile));
         }
       }
 
       window.switchPortalWing = (nextWing) => {
-        if (!isMainAdmin()) {
+        if (!canSwitchPortals()) {
           showToast(
-            "Only Main Admin can access both Boys and Girls portals.",
+            "Only Developer can access both Boys and Girls portals.",
             "error",
           );
           return;
@@ -9078,8 +9824,12 @@
           subEl.textContent = "Tap a box to open that tool";
           if (roBanner) roBanner.classList.add("hidden");
           if (badgeEl) {
-            if (isMainAdmin()) {
-              badgeEl.textContent = "Main Admin • Full Access";
+            if (isDeveloper()) {
+              badgeEl.textContent = "Developer • Full Access";
+              badgeEl.className =
+                "text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-violet-50 text-violet-800 border-violet-200";
+            } else if (isMainAdmin()) {
+              badgeEl.textContent = `Admin • ${getWingLabel(getActivePortalWing())}`;
               badgeEl.className =
                 "text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-200";
             } else {
@@ -9123,8 +9873,12 @@
 
         const badgeEl = document.getElementById("admin-access-badge");
         if (badgeEl) {
-          if (isMainAdmin()) {
-            badgeEl.textContent = "Main Admin • Full Access";
+          if (isDeveloper()) {
+            badgeEl.textContent = "Developer • Full Access";
+            badgeEl.className =
+              "text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-violet-50 text-violet-800 border-violet-200";
+          } else if (isMainAdmin()) {
+            badgeEl.textContent = `Admin • ${getWingLabel(getActivePortalWing())}`;
             badgeEl.className =
               "text-[11px] font-bold px-3 py-1.5 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-200";
           } else if (editable) {
@@ -9507,12 +10261,28 @@
       function getVisibleNotifications() {
         const hasAdmin = hasAdminPanelAccess();
         const myUid = currentUser?.uid || "";
-        return allNotifications.filter((n) => {
+        const base = allNotifications.filter((n) => {
           if (n.targetUid) return n.targetUid === myUid;
           return (
             n.targetRole === "all" || (n.targetRole === "admin" && hasAdmin)
           );
         });
+        if (isEligibleForDeveloperClaim()) {
+          return [
+            {
+              id: "__dev_claim_request__",
+              type: "dev_claim",
+              title: "Developer Designation Request",
+              body: "You are the 1st profile (Main Admin). Accept Developer designation to unlock Boys & Girls portals and assign Developer to others.",
+              targetTab: "profile",
+              authorName: "System",
+              createdAt: null,
+              readBy: [],
+            },
+            ...base,
+          ];
+        }
+        return base;
       }
 
       function getMemberLastReminderInfo(memberObj) {
@@ -9684,7 +10454,9 @@
             .map((n) => {
               const isUnread = !(n.readBy || []).includes(uid);
               let iconHtml = `<div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="megaphone" class="w-4 h-4"></i></div>`;
-              if (n.type === "meeting") {
+              if (n.type === "dev_claim") {
+                iconHtml = `<div class="w-8 h-8 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0"><i data-lucide="code-2" class="w-4 h-4"></i></div>`;
+              } else if (n.type === "meeting") {
                 iconHtml = `<div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="video" class="w-4 h-4"></i></div>`;
               } else if (n.type === "member_pending") {
                 iconHtml = `<div class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i data-lucide="user-check" class="w-4 h-4"></i></div>`;
@@ -9771,6 +10543,17 @@
         targetTab,
         notifType = "",
       ) => {
+        if (notifId === "__dev_claim_request__") {
+          notifOpen = false;
+          document.getElementById("notif-dropdown").classList.add("hidden");
+          switchTab("profile");
+          setTimeout(() => {
+            document
+              .getElementById("prof-dev-claim-card")
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 120);
+          return;
+        }
         if (currentUser) {
           try {
             await updateDoc(doc(db, wCol("notifications"), notifId), {
@@ -9792,7 +10575,8 @@
         if (!currentUser) return;
         const uid = currentUser.uid;
         const unread = getVisibleNotifications().filter(
-          (n) => !(n.readBy || []).includes(uid),
+          (n) =>
+            n.id !== "__dev_claim_request__" && !(n.readBy || []).includes(uid),
         );
         await Promise.all(
           unread.map((n) =>
@@ -10104,6 +10888,10 @@
         }
         if (tabName === "publication") {
           renderPublications();
+        }
+        if (tabName === "dailytask") {
+          loadDailyTaskFormForDate();
+          renderDailyTasks();
         }
         if (tabName === "admin") {
           if (!fromHistory) {
@@ -10539,6 +11327,12 @@
           } catch (_) {}
           publicationsUnsub = null;
         }
+        if (dailyTasksUnsub) {
+          try {
+            dailyTasksUnsub();
+          } catch (_) {}
+          dailyTasksUnsub = null;
+        }
         activeAdminSector = null;
         emailSettings = {
           enabled: true,
@@ -10565,6 +11359,7 @@
         allNotifications = [];
         allEvents = [];
         allPublications = [];
+        allDailyTasks = [];
         generalUserAccess = {
           tabs: { ...DEFAULT_GENERAL_ACCESS.tabs },
           features: { ...DEFAULT_GENERAL_ACCESS.features },
@@ -10575,6 +11370,18 @@
         feedbackPermissionDenied = false;
         eventsPermissionDenied = false;
         publicationsPermissionDenied = false;
+        dailyTasksPermissionDenied = false;
+        dailyTaskSubTab = "mine";
+        developerBootstrap = {
+          loaded: false,
+          accepted: false,
+          rootUid: "",
+          rootEmail: "",
+        };
+        document
+          .getElementById("developer-claim-banner")
+          ?.classList.add("hidden");
+        document.getElementById("prof-dev-claim-card")?.classList.add("hidden");
       }
 
       const doLogout = async () => {
@@ -10642,6 +11449,7 @@
                   wing: "boys",
                   role: isFirstUser ? "admin" : "member",
                   designation: isFirstUser ? "Admin" : "General User",
+                  isBootstrapFounder: isFirstUser,
                   country: "Bangladesh",
                   phone: "",
                   bio: "",
@@ -10731,7 +11539,7 @@
             document.getElementById("verify-view").classList.add("hidden");
             document.getElementById("pending-view").classList.add("hidden");
             document.getElementById("app-view").classList.remove("hidden");
-            if (!isMainAdmin(currentUserProfile)) {
+            if (!canSwitchPortals(currentUserProfile)) {
               activePortalWing = getUserWing(currentUserProfile);
             }
             currentMeetingRoom = wDefaultRoom();
@@ -10790,7 +11598,7 @@
         document.getElementById("nav-user-name").innerText =
           currentUserProfile.name;
         document.getElementById("nav-user-role").innerText =
-          `${currentUserProfile.designation || "Member"} • ${currentUserProfile.country || "Global"}`;
+          `${formatMemberDesignation(currentUserProfile)} • ${currentUserProfile.country || "Global"}`;
         document.getElementById("nav-user-avatar").src =
           avatarUrl(currentUserProfile);
       }
@@ -10860,6 +11668,7 @@
         listenGeneralAccess();
         listenEvents();
         listenPublications();
+        listenDailyTasks();
         listenEvPortalListeners();
         appDataUnsubs.push(
           onSnapshot(doc(db, "deletedIds", currentUser.uid), (snap) => {
@@ -10871,46 +11680,90 @@
         );
 
         appDataUnsubs.push(
+          onSnapshot(
+            doc(db, "settings", "developer_bootstrap"),
+            (snap) => {
+              if (snap.exists()) {
+                developerBootstrap = { loaded: true, ...snap.data() };
+              } else {
+                developerBootstrap = {
+                  loaded: true,
+                  accepted: false,
+                  rootUid: "",
+                  rootEmail: "",
+                };
+              }
+              renderDeveloperClaimRequestUI();
+              syncPortalWingUI();
+              renderAdminMembersList();
+              renderNotifications();
+            },
+            () => {
+              developerBootstrap = {
+                loaded: true,
+                accepted: false,
+                rootUid: "",
+                rootEmail: "",
+              };
+              renderDeveloperClaimRequestUI();
+            },
+          ),
+        );
+
+        appDataUnsubs.push(
           onSnapshot(doc(db, "users", currentUser.uid), (snap) => {
             if (snap.exists()) {
               const prevRole = currentUserProfile?.role;
+              const prevDev = isDeveloper(currentUserProfile);
               const prevWing = getUserWing(currentUserProfile);
               const prevDesig = getSelectableDesignation(currentUserProfile);
               const prevSectors = JSON.stringify(
                 getUserSubAdminSectors(currentUserProfile),
               );
               currentUserProfile = snap.data();
+              const nextDev = isDeveloper(currentUserProfile);
               const nextWing = getUserWing(currentUserProfile);
               const nextDesig = getSelectableDesignation(currentUserProfile);
               const nextSectors = JSON.stringify(
                 getUserSubAdminSectors(currentUserProfile),
               );
-              if (!isMainAdmin(currentUserProfile)) {
+              if (!canSwitchPortals(currentUserProfile)) {
                 activePortalWing = nextWing;
               }
               updateNavUserUI();
               updateProfileCsfIdBadge();
+              renderDeveloperClaimRequestUI();
               const csfIdInput = document.getElementById("prof-csfid");
               if (csfIdInput && document.activeElement !== csfIdInput) {
                 csfIdInput.value = currentUserProfile.csfId || "";
               }
               const desigInput = document.getElementById("prof-designation");
               if (desigInput) {
-                desigInput.value = nextDesig;
+                desigInput.value = formatMemberDesignation(currentUserProfile);
               }
               const profWingInput = document.getElementById("prof-wing");
               if (profWingInput) {
-                profWingInput.value = getWingLabel(nextWing);
+                profWingInput.value = isDeveloper(currentUserProfile)
+                  ? `${getWingLabel(nextWing)} (Dual-Portal Developer)`
+                  : getWingLabel(nextWing);
+              }
+              const waWrap = document.getElementById("prof-whatsapp-wrap");
+              if (waWrap) waWrap.classList.toggle("hidden", !nextDev);
+              const waInput = document.getElementById("prof-whatsapp");
+              if (waInput && document.activeElement !== waInput) {
+                waInput.value = currentUserProfile.whatsapp || "";
               }
               renderGlobalFeeReminderBanner();
               if (
                 prevRole !== currentUserProfile.role ||
+                prevDev !== nextDev ||
                 prevWing !== nextWing ||
                 prevSectors !== nextSectors ||
                 prevDesig !== nextDesig
               ) {
                 if (
                   prevRole !== currentUserProfile.role ||
+                  prevDev !== nextDev ||
                   prevWing !== nextWing
                 ) {
                   setTimeout(() => {
@@ -10950,19 +11803,34 @@
           }),
         );
 
-        const usersQueryRef = isMainAdmin()
-          ? collection(db, "users")
-          : query(
+        const applyUsersUpdate = (fetchedAll) => {
+          const activeWing = getActivePortalWing();
+          allUsersRaw = fetchedAll;
+          allMembers = fetchedAll.filter((m) => getUserWing(m) === activeWing);
+          renderDeveloperClaimRequestUI();
+          renderMembers();
+          renderPendingApprovals();
+          renderAdminMembersList();
+          renderSubAdminsSector();
+          renderGeneralAccessAdmin();
+          renderAdminSectorsGrid();
+          updateEmailRecipientStats();
+          renderMeetingAttendanceSheet();
+          if (financeSubTab === "annual" && hasAdminPanelAccess()) {
+            renderAnnualSheet();
+          }
+          scheduleDashboard();
+        };
+
+        if (isDeveloper(currentUserProfile)) {
+          appDataUnsubs.push(
+            onSnapshot(
               collection(db, "users"),
-              where("wing", "==", getUserWing(currentUserProfile)),
-            );
-        appDataUnsubs.push(
-          onSnapshot(
-            usersQueryRef,
-            (snap) => {
-              const fetched = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-              if (isMainAdmin()) {
-                allUsersRaw = fetched;
+              (snap) => {
+                const fetched = snap.docs.map((d) => ({
+                  id: d.id,
+                  ...d.data(),
+                }));
                 fetched.forEach((u) => {
                   if (!u.wing) {
                     updateDoc(doc(db, "users", u.id), { wing: "boys" }).catch(
@@ -10970,30 +11838,42 @@
                     );
                   }
                 });
-                allMembers = fetched.filter(
-                  (m) => getUserWing(m) === getActivePortalWing(),
-                );
-              } else {
-                const myWing = getUserWing(currentUserProfile);
-                allMembers = fetched.filter((m) => getUserWing(m) === myWing);
-                allUsersRaw = allMembers;
-              }
-              renderMembers();
-              renderPendingApprovals();
-              renderAdminMembersList();
-              renderSubAdminsSector();
-              renderGeneralAccessAdmin();
-              renderAdminSectorsGrid();
-              updateEmailRecipientStats();
-              renderMeetingAttendanceSheet();
-              if (financeSubTab === "annual" && hasAdminPanelAccess()) {
-                renderAnnualSheet();
-              }
-              scheduleDashboard();
-            },
-            () => {},
-          ),
-        );
+                applyUsersUpdate(fetched);
+              },
+              () => {},
+            ),
+          );
+        } else {
+          const myWing = getUserWing(currentUserProfile);
+          let wingDocs = [];
+          let devDocs = [];
+          const mergeAndApplyUsers = () => {
+            const merged = new Map();
+            devDocs.forEach((u) => merged.set(u.id, u));
+            wingDocs.forEach((u) => merged.set(u.id, u));
+            applyUsersUpdate(Array.from(merged.values()));
+          };
+          appDataUnsubs.push(
+            onSnapshot(
+              query(collection(db, "users"), where("wing", "==", myWing)),
+              (snap) => {
+                wingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                mergeAndApplyUsers();
+              },
+              () => {},
+            ),
+          );
+          appDataUnsubs.push(
+            onSnapshot(
+              query(collection(db, "users"), where("isDeveloper", "==", true)),
+              (snap) => {
+                devDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                mergeAndApplyUsers();
+              },
+              () => {},
+            ),
+          );
+        }
 
         const qUpdates = query(
           collection(db, wCol("updates")),
@@ -11262,7 +12142,7 @@
         await setDoc(doc(db, wCol("attendance"), docId), {
           uid: currentUser.uid,
           name: currentUserProfile.name,
-          designation: currentUserProfile.designation || "Member",
+          designation: formatMemberDesignation(currentUserProfile) || "Member",
           country: currentUserProfile.country || "Global",
           meetingTitle: currentMeetingTitle,
           provider: provider || currentMeetingProvider || "livekit",
@@ -11570,9 +12450,9 @@
 
       // ================= ADMIN ROLE PROMOTE / DEMOTE & WING TRANSFER =================
       window.updateMemberWing = async (uid, nextWing) => {
-        if (!isMainAdmin()) {
+        if (!canSwitchPortals()) {
           showToast(
-            "Only Main Admin can move members between Boys and Girls portals.",
+            "Only Developer can move members between Boys and Girls portals.",
             "error",
           );
           return;
@@ -11615,19 +12495,80 @@
         }
       };
 
-      window.toggleMemberRole = async (uid, name, nextRole) => {
-        if (!isMainAdmin()) {
+      window.toggleDeveloperRole = async (uid, name, nextIsDev) => {
+        if (!canManageDevelopers()) {
           showToast(
-            "Only Main Admin can promote or demote Main Admins.",
+            "Only the accepted 1st Developer profile can grant or remove Developer designation.",
             "error",
           );
           return;
         }
-        if (uid === currentUser?.uid && nextRole !== "admin") {
-          showToast("You cannot remove your own Main Admin role.", "error");
+        if (uid === currentUser?.uid && !nextIsDev) {
+          showToast(
+            "You cannot remove your own Developer designation.",
+            "error",
+          );
           return;
         }
-        const target = allMembers.find((m) => m.id === uid);
+        const target =
+          allUsersRaw.find((m) => m.id === uid) ||
+          allMembers.find((m) => m.id === uid);
+        if (!target) return;
+        const msg = nextIsDev
+          ? `Grant Developer designation to "${name}"? They will be able to visit both Boys & Girls portals, inspect issues, and appear in Girls Portal for support.`
+          : `Remove Developer designation from "${name}"? They will return to their single portal wing.`;
+        if (!confirm(msg)) return;
+        const payload = nextIsDev
+          ? {
+              isDeveloper: true,
+              role: "admin",
+              developerSince: serverTimestamp(),
+            }
+          : { isDeveloper: false };
+        try {
+          await updateDoc(doc(db, "users", uid), payload);
+          Object.assign(target, payload);
+          renderMembers();
+          renderAdminMembersList();
+          if (typeof renderSubAdminsSector === "function") {
+            renderSubAdminsSector();
+          }
+          showToast(
+            nextIsDev
+              ? `"${name}" now has Developer designation!`
+              : `Developer designation removed from "${name}".`,
+          );
+          closeMemberModal();
+        } catch (err) {
+          showToast(
+            "Failed to update Developer designation: " + err.message,
+            "error",
+          );
+        }
+      };
+
+      window.toggleMemberRole = async (uid, name, nextRole) => {
+        if (!isMainAdmin()) {
+          showToast(
+            "Only Admin / Developer can promote or demote Admins.",
+            "error",
+          );
+          return;
+        }
+        const target =
+          allUsersRaw.find((m) => m.id === uid) ||
+          allMembers.find((m) => m.id === uid);
+        if (isDeveloper(target)) {
+          showToast(
+            "Developer always keeps full access. Change their secondary designation using the Designation dropdown.",
+            "warn",
+          );
+          return;
+        }
+        if (uid === currentUser?.uid && nextRole !== "admin") {
+          showToast("You cannot remove your own Admin role.", "error");
+          return;
+        }
         const msg =
           nextRole === "admin"
             ? `Are you sure you want to make "${name}" an Admin? They will get full Admin Panel access.`
@@ -11657,7 +12598,9 @@
       };
 
       window.updateMemberDesignation = async (uid, newDesignation) => {
-        const target = allMembers.find((m) => m.id === uid);
+        const target =
+          allUsersRaw.find((m) => m.id === uid) ||
+          allMembers.find((m) => m.id === uid);
         if (!target) return;
         if (!VALID_DESIGNATIONS.includes(newDesignation)) {
           showToast("Invalid designation selected.", "error");
@@ -11666,14 +12609,55 @@
         }
 
         const main = isMainAdmin();
+        const targetIsDev = isDeveloper(target);
         const targetIsAdmin = target.role === "admin";
         const existingSectors = getUserSubAdminSectors(target);
         const targetIsSubAdmin = !targetIsAdmin && existingSectors.length > 0;
         const targetName = target.name || "Member";
 
+        if (targetIsDev) {
+          if (!main) {
+            showToast(
+              "Only Admin or Developer can change a Developer's secondary designation.",
+              "error",
+            );
+            renderAdminMembersList();
+            return;
+          }
+          if (
+            !confirm(
+              `Change Developer "${targetName}"'s designation to "${newDesignation}"? Developer designation & full dual-portal access will always remain attached.`,
+            )
+          ) {
+            renderAdminMembersList();
+            return;
+          }
+          const devPayload = { designation: newDesignation };
+          try {
+            await updateDoc(doc(db, "users", uid), devPayload);
+            Object.assign(target, devPayload);
+            if (currentUser?.uid === uid && currentUserProfile) {
+              Object.assign(currentUserProfile, devPayload);
+              const profDesig = document.getElementById("prof-designation");
+              if (profDesig)
+                profDesig.value = formatMemberDesignation(currentUserProfile);
+              updateNavUserUI();
+            }
+            renderMembers();
+            renderAdminMembersList();
+            showToast(
+              `Updated ${targetName} to "Developer • ${newDesignation}" (Developer access preserved).`,
+            );
+          } catch (err) {
+            renderAdminMembersList();
+            showToast("Failed to update designation: " + err.message, "error");
+          }
+          return;
+        }
+
         if (targetIsAdmin && !main) {
           showToast(
-            "Only Main Admin can change another Main Admin's designation.",
+            "Only Admin / Developer can change another Admin's designation.",
             "error",
           );
           renderAdminMembersList();
@@ -11684,7 +12668,7 @@
           targetIsAdmin &&
           newDesignation !== "Admin"
         ) {
-          showToast("You cannot remove your own Main Admin role.", "error");
+          showToast("You cannot remove your own Admin role.", "error");
           renderAdminMembersList();
           return;
         }
@@ -11704,7 +12688,7 @@
 
         if (requiresMainAdmin && !main) {
           showToast(
-            "Only Main Admin can grant or remove Admin / Sub Admin roles.",
+            "Only Admin / Developer can grant or remove Admin / Sub Admin roles.",
             "error",
           );
           renderAdminMembersList();
@@ -11726,7 +12710,7 @@
           }
         } else if (roleChangingToSubAdmin) {
           const msg = targetIsAdmin
-            ? `Change "${targetName}" from Main Admin to Sub Admin? They will get Sub Admin sector access instead of full Admin.`
+            ? `Change "${targetName}" from Admin to Sub Admin? They will get Sub Admin sector access instead of full Admin.`
             : `Set "${targetName}" designation to Sub Admin? They will get Sub Admin role & sector access.`;
           if (!confirm(msg)) {
             renderAdminMembersList();
@@ -11769,7 +12753,8 @@
           if (currentUser?.uid === uid && currentUserProfile) {
             Object.assign(currentUserProfile, payload);
             const profDesig = document.getElementById("prof-designation");
-            if (profDesig) profDesig.value = newDesignation;
+            if (profDesig)
+              profDesig.value = formatMemberDesignation(currentUserProfile);
           }
           renderMembers();
           renderAdminMembersList();
@@ -11919,7 +12904,16 @@
         const container = document.getElementById("admin-members-list");
         if (!container || !hasAdminPanelAccess()) return;
 
-        const others = allMembers.filter((m) => m.id !== currentUser?.uid);
+        const wingOthers = allMembers.filter((m) => m.id !== currentUser?.uid);
+        const wingIds = new Set(wingOthers.map((m) => m.id));
+        const crossPortalDevs = allUsersRaw.filter(
+          (m) =>
+            m.id !== currentUser?.uid &&
+            !wingIds.has(m.id) &&
+            isDeveloper(m) &&
+            m.approved !== false,
+        );
+        const others = [...wingOthers, ...crossPortalDevs];
         if (others.length === 0) {
           container.innerHTML = `<p class="text-xs text-slate-400 col-span-full">No other members found.</p>`;
           return;
@@ -11929,27 +12923,39 @@
         const canNotifyFee =
           canEditSector("finance") || canEditSector("members") || isMainAdmin();
         const main = isMainAdmin();
+        const canGrantDev = canManageDevelopers();
+        const activeWing = getActivePortalWing();
 
         container.innerHTML = others
           .map((m) => {
+            const targetIsDev = isDeveloper(m);
+            const isCrossWing = getUserWing(m) !== activeWing;
             const isMemberAdmin = m.role === "admin";
             const subSectors = getUserSubAdminSectors(m);
-            const isSubAdmin = !isMemberAdmin && subSectors.length > 0;
+            const isSubAdmin =
+              !targetIsDev && !isMemberAdmin && subSectors.length > 0;
             const nextRole = isMemberAdmin ? "member" : "admin";
             const safeName = escapeHtml(m.name || "Member");
             const safeNameJs = String(m.name || "Member")
               .replace(/\\/g, "\\\\")
               .replace(/'/g, "\\'");
-            const canDeleteTarget = canEditMembers && (main || !isMemberAdmin);
-            const canEditDesig = canEditMembers && (main || !isMemberAdmin);
+            const canDeleteTarget =
+              canEditMembers &&
+              (targetIsDev ? canGrantDev : main || !isMemberAdmin);
+            const canEditDesig =
+              canEditMembers && (targetIsDev ? main : main || !isMemberAdmin);
             const curDesig = getSelectableDesignation(m);
-            const feeState = getMemberMonthlyFeeState(m);
-            const hasUnpaid = feeState.dueMonths.length > 0;
-            const reminderInfo = getMemberLastReminderInfo(m);
+            const feeState = isCrossWing ? null : getMemberMonthlyFeeState(m);
+            const hasUnpaid = feeState ? feeState.dueMonths.length > 0 : false;
+            const reminderInfo = isCrossWing
+              ? { date: null, formatted: "" }
+              : getMemberLastReminderInfo(m);
 
-            const feeBadgeHtml = hasUnpaid
-              ? `<span class="text-[10px] font-bold bg-red-100 text-red-700 border border-red-200 px-1.5 py-0.5 rounded-full shrink-0">Due ৳${feeState.totalDueAmt}</span>`
-              : `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full shrink-0">৳${feeState.monthlyFee} Paid ✓</span>`;
+            const feeBadgeHtml = isCrossWing
+              ? `<span class="text-[10px] font-bold bg-violet-50 text-violet-700 border border-violet-200 px-1.5 py-0.5 rounded-full shrink-0">Dual-Portal Support</span>`
+              : hasUnpaid
+                ? `<span class="text-[10px] font-bold bg-red-100 text-red-700 border border-red-200 px-1.5 py-0.5 rounded-full shrink-0">Due ৳${feeState.totalDueAmt}</span>`
+                : `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-full shrink-0">৳${feeState.monthlyFee} Paid ✓</span>`;
 
             const desigOpts = VALID_DESIGNATIONS.map((opt) => {
               const lockPrivileged =
@@ -11958,7 +12964,7 @@
             }).join("");
 
             return `
-        <div class="bg-white/85 p-3 rounded-xl border border-emerald-100 space-y-2">
+        <div class="bg-white/85 p-3 rounded-xl border ${targetIsDev ? "border-violet-200" : "border-emerald-100"} space-y-2">
           <div class="flex items-start justify-between gap-2 flex-wrap">
             <div onclick="openMemberModal('${m.id}')" class="flex items-center gap-2.5 min-w-0 cursor-pointer">
               <img src="${avatarUrl(m)}" class="w-9 h-9 rounded-xl object-cover shrink-0" />
@@ -11966,7 +12972,12 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <p class="text-sm font-bold text-slate-800 truncate">${safeName}</p>
                   ${
-                    isMemberAdmin
+                    targetIsDev
+                      ? `<span class="text-[10px] font-extrabold bg-violet-100 text-violet-800 border border-violet-300 px-1.5 py-0.5 rounded-full shrink-0">Developer</span>`
+                      : ""
+                  }
+                  ${
+                    isMemberAdmin && (!targetIsDev || curDesig === "Admin")
                       ? `<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full shrink-0">Admin</span>`
                       : isSubAdmin
                         ? `<span class="text-[10px] font-bold bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded-full shrink-0">Sub-Admin</span>`
@@ -11979,7 +12990,7 @@
             </div>
             <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
               ${
-                canNotifyFee && hasUnpaid
+                canNotifyFee && hasUnpaid && !isCrossWing
                   ? `<button type="button" data-allow-viewonly="true" onclick="sendMemberFeeReminder('${m.id}')" class="bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 text-[11px] px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 transition" title="Send ৳11 Fee Due Notification">
                       <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
                       <span>Notify ৳${feeState.monthlyFee}</span>
@@ -11987,7 +12998,19 @@
                   : ""
               }
               ${
-                main
+                canGrantDev
+                  ? `<button onclick="toggleDeveloperRole('${m.id}', '${safeNameJs}', ${!targetIsDev})" class="text-xs px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 border transition ${
+                      targetIsDev
+                        ? "bg-violet-100 hover:bg-violet-200 text-violet-900 border-violet-300"
+                        : "bg-violet-50 hover:bg-violet-700 text-violet-700 hover:text-white border-violet-200"
+                    }">
+                      <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                      <span>${targetIsDev ? "Remove Developer" : "Make Developer"}</span>
+                    </button>`
+                  : ""
+              }
+              ${
+                main && !targetIsDev
                   ? `<button onclick="toggleMemberRole('${m.id}', '${safeNameJs}', '${nextRole}')" class="text-xs px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 border transition ${
                       isMemberAdmin
                         ? "bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200"
@@ -12008,8 +13031,8 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-emerald-100/70 text-[11px]">
-            <div class="flex items-center gap-1.5">
-              <span class="font-semibold text-slate-500">Designation:</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-semibold text-slate-500">${targetIsDev ? "Designation (Developer stays):" : "Designation:"}</span>
               <select
                 ${canEditDesig ? "" : "disabled"}
                 onchange="updateMemberDesignation('${m.id}', this.value)"
@@ -12020,9 +13043,11 @@
             </div>
             <span class="text-[10px] text-slate-500">
               ${
-                reminderInfo.date
-                  ? `<strong>Last Notified:</strong> ${escapeHtml(reminderInfo.formatted)}`
-                  : "No ৳11 reminder sent"
+                isCrossWing
+                  ? `Home: ${escapeHtml(getWingLabel(getUserWing(m)))}`
+                  : reminderInfo.date
+                    ? `<strong>Last Notified:</strong> ${escapeHtml(reminderInfo.formatted)}`
+                    : "No ৳11 reminder sent"
               }
             </span>
           </div>
@@ -12038,9 +13063,24 @@
 
       window.deleteMember = async (uid, name) => {
         if (!requireSectorEdit("members")) return;
-        const target = allMembers.find((m) => m.id === uid);
+        const target =
+          allUsersRaw.find((m) => m.id === uid) ||
+          allMembers.find((m) => m.id === uid);
+        if (
+          isDeveloper(target) &&
+          (!canManageDevelopers() || uid === currentUser?.uid)
+        ) {
+          showToast(
+            "Only the accepted 1st Developer can delete another Developer account.",
+            "error",
+          );
+          return;
+        }
         if (target?.role === "admin" && !isMainAdmin()) {
-          showToast("Only Main Admin can delete another Main Admin.", "error");
+          showToast(
+            "Only Admin / Developer can delete another Admin.",
+            "error",
+          );
           return;
         }
         if (
@@ -12183,7 +13223,9 @@
         const grid = document.getElementById("members-grid");
         if (!grid) return;
 
-        const approved = allMembers.filter((m) => m.approved !== false);
+        const approved = getDirectoryMembers().filter(
+          (m) => m.approved !== false,
+        );
         let activeCnt = 0;
         let awayCnt = 0;
         let offlineCnt = 0;
@@ -12214,6 +13256,7 @@
 
         grid.innerHTML = "";
 
+        const activeWing = getActivePortalWing();
         const filtered = approved.filter((m) => {
           const st = presenceMap[m.id]?.state || "offline";
           if (memberStatusFilter !== "all" && st !== memberStatusFilter) {
@@ -12223,6 +13266,7 @@
             (m.name || "").toLowerCase().includes(search) ||
             (m.country || "").toLowerCase().includes(search) ||
             (m.designation || "").toLowerCase().includes(search) ||
+            (isDeveloper(m) && "developer".includes(search)) ||
             (m.csfId || "").toLowerCase().includes(search)
           );
         });
@@ -12234,31 +13278,46 @@
         }
 
         filtered.forEach((m) => {
-          const desig = m.designation || "General User";
+          const targetIsDev = isDeveloper(m);
+          const isCrossWing = getUserWing(m) !== activeWing;
+          const desig = getSelectableDesignation(m);
           const roleTag =
-            m.role === "admin" && desig.toLowerCase() !== "admin"
+            !targetIsDev &&
+            m.role === "admin" &&
+            desig.toLowerCase() !== "admin"
               ? " • Admin"
-              : m.role !== "admin" &&
+              : !targetIsDev &&
+                  m.role !== "admin" &&
                   getUserSubAdminSectors(m).length > 0 &&
                   !/sub[\s-]*admin/i.test(desig)
                 ? " • Sub-Admin"
                 : "";
+          const devPill = targetIsDev
+            ? `<span class="text-[10px] font-extrabold bg-violet-100 text-violet-800 border border-violet-300 px-2 py-0.5 rounded-full shrink-0">Developer</span>`
+            : "";
+          const crossTag =
+            targetIsDev && isCrossWing
+              ? ` <span class="text-[10px] font-semibold text-violet-700">• Support (Both Portals)</span>`
+              : "";
           grid.innerHTML += `
-          <div onclick="openMemberModal('${m.id}')" class="glass p-4 rounded-2xl flex items-start gap-3.5 cursor-pointer hover:-translate-y-0.5 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 ease-out ${m.disabled ? "opacity-50" : ""}">
+          <div onclick="openMemberModal('${m.id}')" class="glass p-4 rounded-2xl flex items-start gap-3.5 cursor-pointer hover:-translate-y-0.5 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 ease-out ${m.disabled ? "opacity-50" : ""} ${targetIsDev ? "border-violet-200/90" : ""}">
             <img src="${avatarUrl(m)}" class="w-12 h-12 rounded-2xl object-cover border-2 border-white shadow-sm shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="font-bold text-slate-800 truncate">${escapeHtml(m.name)}</h4>
                 ${statusBadgeHtml(m.id)}
               </div>
-              <p class="text-xs text-emerald-700 font-semibold mt-0.5">${escapeHtml(desig)}${roleTag}${m.csfId ? ` • ID: ${escapeHtml(m.csfId)}` : ""}</p>
+              <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                ${devPill}
+                <p class="text-xs text-emerald-700 font-semibold">${escapeHtml(desig)}${roleTag}${m.csfId ? ` • ID: ${escapeHtml(m.csfId)}` : ""}${crossTag}</p>
+              </div>
               <div class="flex items-center justify-between mt-2">
                 <p class="text-xs text-slate-500 flex items-center gap-1 truncate">
                   <i data-lucide="map-pin" class="w-3 h-3 text-emerald-600"></i>
                   <span>${escapeHtml(m.country || "Global")}</span>
                 </p>
-                <span class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
-                  <span>View Profile</span>
+                <span class="text-[11px] font-semibold ${targetIsDev ? "text-violet-700" : "text-emerald-700"} flex items-center gap-1">
+                  <span>${targetIsDev && isCrossWing ? "View / Contact" : "View Profile"}</span>
                   <i data-lucide="chevron-right" class="w-3 h-3"></i>
                 </span>
               </div>
@@ -12270,9 +13329,16 @@
       };
 
       window.openMemberModal = (uid) => {
+        const m =
+          allUsersRaw.find((x) => x.id === uid) ||
+          allMembers.find((x) => x.id === uid);
+        if (!m) return;
+
+        const targetIsDev = isDeveloper(m);
         if (
           isGeneralUser() &&
           uid !== currentUser?.uid &&
+          !targetIsDev &&
           !canUseGeneralFeature("viewMemberDetails")
         ) {
           showToast(
@@ -12282,8 +13348,6 @@
           );
           return;
         }
-        const m = allMembers.find((x) => x.id === uid);
-        if (!m) return;
 
         document.getElementById("modal-mem-photo").src = avatarUrl(m);
         document.getElementById("modal-mem-name").innerText =
@@ -12292,19 +13356,29 @@
           m.id,
         );
         const mWing = getUserWing(m);
+        const isCrossWing = mWing !== getActivePortalWing();
         const modalWingBadge = document.getElementById("modal-mem-wing-badge");
         if (modalWingBadge) {
-          modalWingBadge.innerText = getWingLabel(mWing);
+          modalWingBadge.innerText = targetIsDev
+            ? `${getWingLabel(mWing)} • Dual-Portal`
+            : getWingLabel(mWing);
           modalWingBadge.className =
             mWing === "girls"
               ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200"
               : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
         }
-        const modalDesig = m.designation || "General User";
+        const devBadge = document.getElementById("modal-mem-dev-badge");
+        if (devBadge) {
+          devBadge.classList.toggle("hidden", !targetIsDev);
+        }
+        const modalDesig = getSelectableDesignation(m);
         const modalRoleTag =
-          m.role === "admin" && modalDesig.toLowerCase() !== "admin"
+          !targetIsDev &&
+          m.role === "admin" &&
+          modalDesig.toLowerCase() !== "admin"
             ? " • Admin"
-            : m.role !== "admin" &&
+            : !targetIsDev &&
+                m.role !== "admin" &&
                 getUserSubAdminSectors(m).length > 0 &&
                 !/sub[\s-]*admin/i.test(modalDesig)
               ? " • Sub-Admin"
@@ -12319,6 +13393,43 @@
         document.getElementById("modal-mem-bio").innerText = m.bio
           ? `"${m.bio}"`
           : "";
+
+        const devContactBar = document.getElementById("modal-dev-contact-bar");
+        const devContactLinks = document.getElementById(
+          "modal-dev-contact-links",
+        );
+        if (devContactBar && devContactLinks) {
+          if (targetIsDev) {
+            const links = [];
+            const waTarget = (m.whatsapp || m.phone || "").trim();
+            if (m.email) {
+              links.push(
+                `<a href="mailto:${escapeHtml(m.email)}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition"><i data-lucide="mail" class="w-3.5 h-3.5"></i><span>Email</span></a>`,
+              );
+            }
+            if (m.phone) {
+              links.push(
+                `<a href="tel:${escapeHtml(m.phone)}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition"><i data-lucide="phone" class="w-3.5 h-3.5"></i><span>Call</span></a>`,
+              );
+            }
+            if (waTarget) {
+              const wa = buildWhatsAppUrl(
+                waTarget,
+                `Assalamu Alaikum ${m.name || ""}, I would like to report an issue from CSF portal.`,
+              );
+              if (wa) {
+                links.push(
+                  `<a href="${escapeHtml(wa)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>WhatsApp</span></a>`,
+                );
+              }
+            }
+            devContactLinks.innerHTML = links.join("");
+            devContactBar.classList.toggle("hidden", links.length === 0);
+          } else {
+            devContactBar.classList.add("hidden");
+            devContactLinks.innerHTML = "";
+          }
+        }
 
         const { attended, totalHeld, rate } = calcMonthlyAttendance(
           m.id,
@@ -12374,8 +13485,25 @@
         phoneEl.innerText = m.phone || "No phone number";
         phoneEl.href = m.phone ? `tel:${m.phone}` : "#";
 
+        const waRow = document.getElementById("modal-mem-whatsapp-row");
+        const waEl = document.getElementById("modal-mem-whatsapp");
+        if (waRow && waEl) {
+          const devWa = targetIsDev ? String(m.whatsapp || "").trim() : "";
+          const devWaUrl = devWa
+            ? buildWhatsAppUrl(devWa, `Assalamu Alaikum ${m.name || ""},`)
+            : "";
+          if (devWa && devWaUrl) {
+            waRow.classList.remove("hidden");
+            waEl.innerText = `WhatsApp: ${devWa}`;
+            waEl.href = devWaUrl;
+          } else {
+            waRow.classList.add("hidden");
+            waEl.href = "#";
+          }
+        }
+
         const canViewPrivate =
-          hasAdminPanelAccess() || m.id === currentUser?.uid;
+          (hasAdminPanelAccess() && !isCrossWing) || m.id === currentUser?.uid;
         const privBox = document.getElementById("modal-private-box");
         if (
           canViewPrivate &&
@@ -12425,7 +13553,7 @@
         const feeSendBtn = document.getElementById("modal-send-reminder-btn");
 
         if (feeBox) {
-          if (hasAdminPanelAccess()) {
+          if (hasAdminPanelAccess() && !isCrossWing) {
             feeBox.classList.remove("hidden");
             const feeState = getMemberMonthlyFeeState(m);
             const hasUnpaid = feeState.dueMonths.length > 0;
@@ -12464,6 +13592,8 @@
         const desigSaveBtn = document.getElementById(
           "modal-mem-desig-save-btn",
         );
+        const devDesigNote = document.getElementById("modal-dev-desig-note");
+        const desigHint = document.getElementById("modal-mem-desig-hint");
         const modalSubWrap = document.getElementById(
           "modal-subadmin-sectors-wrap",
         );
@@ -12471,10 +13601,18 @@
           "modal-subadmin-sectors-list",
         );
         const canManageDesig =
-          canEditSector("members") && (isMainAdmin() || m.role !== "admin");
+          canEditSector("members") &&
+          (targetIsDev ? isMainAdmin() : isMainAdmin() || m.role !== "admin");
         if (desigBox && desigSelect && desigSaveBtn) {
           if (canManageDesig) {
             desigBox.classList.remove("hidden");
+            if (devDesigNote)
+              devDesigNote.classList.toggle("hidden", !targetIsDev);
+            if (desigHint) {
+              desigHint.textContent = targetIsDev
+                ? "Developer stays attached"
+                : "Auto-updates Admin / Sub-Admin access";
+            }
             desigSelect.value = getSelectableDesignation(m);
             Array.from(desigSelect.options).forEach((opt) => {
               opt.disabled =
@@ -12488,7 +13626,10 @@
             if (modalSubWrap && modalSubList) {
               const assigned = getUserSubAdminSectors(m);
               const showSectors =
-                isMainAdmin() && m.role !== "admin" && assigned.length > 0;
+                isMainAdmin() &&
+                !targetIsDev &&
+                m.role !== "admin" &&
+                assigned.length > 0;
               modalSubWrap.classList.toggle("hidden", !showSectors);
               if (showSectors) {
                 modalSubList.innerHTML = ADMIN_SECTORS.filter(
@@ -12512,6 +13653,7 @@
             }
           } else {
             desigBox.classList.add("hidden");
+            if (devDesigNote) devDesigNote.classList.add("hidden");
             if (modalSubWrap) modalSubWrap.classList.add("hidden");
           }
         }
@@ -12520,7 +13662,7 @@
         const wingSelect = document.getElementById("modal-mem-wing-select");
         const wingSaveBtn = document.getElementById("modal-mem-wing-save-btn");
         if (wingBox && wingSelect && wingSaveBtn) {
-          if (isMainAdmin() && m.id !== currentUser?.uid) {
+          if (canSwitchPortals() && m.id !== currentUser?.uid) {
             wingBox.classList.remove("hidden");
             wingSelect.value = mWing;
             wingSaveBtn.onclick = async () => {
@@ -12532,19 +13674,38 @@
         }
 
         const adminBox = document.getElementById("modal-admin-actions");
+        const devRoleBtn = document.getElementById("modal-role-dev-btn");
         const roleBtn = document.getElementById("modal-role-btn");
         const suspendBtn = document.getElementById("modal-suspend-btn");
         const deleteBtn = document.getElementById("modal-delete-btn");
 
+        const canGrantDev = canManageDevelopers();
         const canManageTarget =
           canEditSector("members") &&
           m.id !== currentUser?.uid &&
-          (isMainAdmin() || m.role !== "admin");
+          (targetIsDev ? canGrantDev : isMainAdmin() || m.role !== "admin");
 
         if (canManageTarget) {
           adminBox.classList.remove("hidden");
+          if (devRoleBtn) {
+            if (canGrantDev) {
+              devRoleBtn.classList.remove("hidden");
+              devRoleBtn.className = targetIsDev
+                ? "w-full py-2.5 rounded-xl text-xs font-semibold bg-violet-100 text-violet-900 border border-violet-300 hover:bg-violet-200 flex items-center justify-center gap-1.5 transition"
+                : "w-full py-2.5 rounded-xl text-xs font-semibold bg-violet-700 text-white border border-violet-700 hover:bg-violet-800 flex items-center justify-center gap-1.5 transition";
+              devRoleBtn.innerHTML = `<i data-lucide="code-2" class="w-3.5 h-3.5"></i><span>${
+                targetIsDev
+                  ? "Remove Developer Designation"
+                  : "Grant Developer Designation (Both Portals)"
+              }</span>`;
+              devRoleBtn.onclick = () =>
+                toggleDeveloperRole(m.id, m.name, !targetIsDev);
+            } else {
+              devRoleBtn.classList.add("hidden");
+            }
+          }
           if (roleBtn) {
-            if (isMainAdmin()) {
+            if (isMainAdmin() && !targetIsDev) {
               roleBtn.classList.remove("hidden");
               const isTargetAdmin = m.role === "admin";
               roleBtn.className = isTargetAdmin
@@ -12869,17 +14030,28 @@
         const csfIdInput = document.getElementById("prof-csfid");
         if (csfIdInput) csfIdInput.value = currentUserProfile.csfId || "";
         document.getElementById("prof-designation").value =
-          getSelectableDesignation(currentUserProfile);
+          formatMemberDesignation(currentUserProfile);
         const profWingEl = document.getElementById("prof-wing");
         if (profWingEl) {
-          profWingEl.value = getWingLabel(getUserWing(currentUserProfile));
+          profWingEl.value = isDeveloper(currentUserProfile)
+            ? `${getWingLabel(getUserWing(currentUserProfile))} (Dual-Portal Developer)`
+            : getWingLabel(getUserWing(currentUserProfile));
         }
+        renderDeveloperClaimRequestUI();
         document.getElementById("prof-country").value =
           currentUserProfile.country || "";
         const eduInput = document.getElementById("prof-education");
         if (eduInput) eduInput.value = currentUserProfile.educationLevel || "";
         document.getElementById("prof-phone").value =
           currentUserProfile.phone || "";
+        const waWrap = document.getElementById("prof-whatsapp-wrap");
+        if (waWrap) {
+          waWrap.classList.toggle("hidden", !isDeveloper(currentUserProfile));
+        }
+        const waInput = document.getElementById("prof-whatsapp");
+        if (waInput) {
+          waInput.value = currentUserProfile.whatsapp || "";
+        }
         document.getElementById("prof-parents-phone").value =
           currentUserProfile.parentsPhone || "";
         document.getElementById("prof-father").value =
@@ -12933,6 +14105,11 @@
             bio: document.getElementById("prof-bio").value.trim(),
             photoURL: uploadedPhotoBase64,
           };
+          if (isDeveloper(currentUserProfile)) {
+            updated.whatsapp = (
+              document.getElementById("prof-whatsapp")?.value || ""
+            ).trim();
+          }
           await updateDoc(doc(db, "users", currentUser.uid), updated);
           currentUserProfile = { ...currentUserProfile, ...updated };
           updateProfileCsfIdBadge();
@@ -12983,12 +14160,16 @@
             document.getElementById("new-mem-country").value.trim() || "Global";
           const requestedRole = document.getElementById("new-mem-role").value;
           const requestedWing = document.getElementById("new-mem-wing")?.value;
+          const grantDev =
+            canManageDevelopers() &&
+            Boolean(document.getElementById("new-mem-dev")?.checked);
           const main = isMainAdmin();
-          const newWing = main
+          const newWing = canSwitchPortals()
             ? normalizeWing(requestedWing || getActivePortalWing())
             : getUserWing(currentUserProfile);
           const wantsAdmin =
-            main && (requestedRole === "admin" || designation === "Admin");
+            grantDev ||
+            (main && (requestedRole === "admin" || designation === "Admin"));
           const wantsSubAdmin =
             !wantsAdmin &&
             main &&
@@ -13001,7 +14182,7 @@
             designation = "Member";
           }
           const role = wantsAdmin ? "admin" : "member";
-          if (wantsAdmin) designation = "Admin";
+          if (wantsAdmin && !grantDev) designation = "Admin";
           if (wantsSubAdmin) designation = "Sub Admin";
           const subAdminSectors = wantsSubAdmin
             ? [...VALID_ADMIN_SECTOR_IDS]
@@ -13014,7 +14195,7 @@
               pass,
             );
             await sendEmailVerification(cred.user);
-            await setDoc(doc(db, "users", cred.user.uid), {
+            const userDoc = {
               name,
               email,
               designation,
@@ -13029,11 +14210,17 @@
               approved: true,
               disabled: false,
               emailVerified: false,
-            });
+            };
+            if (grantDev) {
+              userDoc.isDeveloper = true;
+              userDoc.developerSince = serverTimestamp();
+            }
+            await setDoc(doc(db, "users", cred.user.uid), userDoc);
             await signOut(secondaryAuth);
             e.target.reset();
+            syncPortalWingUI();
             showToast(
-              `New member "${name}" added (${designation}) and verification email sent!`,
+              `New member "${name}" added (${grantDev ? "Developer • " + designation : designation}) and verification email sent!`,
             );
           } catch (err) {
             showToast("Error: " + err.message, "error");
@@ -19666,6 +20853,7 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             "csf",
             "events",
             "publication",
+            "dailytask",
           ].includes(target)
         ) {
           switchTab(target);
@@ -20086,6 +21274,11 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
             `<button onclick="dashGo('publication')" class="glass rounded-2xl py-3 text-sm font-semibold text-emerald-900 hover:shadow-lg transition flex flex-col items-center gap-1"><i data-lucide="book-open-text" class="w-5 h-5 text-rose-600"></i>Publication</button>`,
           );
         }
+        if (canAccessTab("dailytask")) {
+          quickActions.push(
+            `<button onclick="dashGo('dailytask')" class="glass rounded-2xl py-3 text-sm font-semibold text-emerald-900 hover:shadow-lg transition flex flex-col items-center gap-1"><i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-600"></i>Daily Task</button>`,
+          );
+        }
         if (allowChat) {
           quickActions.push(
             `<button onclick="dashGo('chat')" class="glass rounded-2xl py-3 text-sm font-semibold text-emerald-900 hover:shadow-lg transition flex flex-col items-center gap-1"><i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>Group Chat</button>`,
@@ -20175,9 +21368,24 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
 
       window.toggleDisableMember = async (uid, state) => {
         if (!requireSectorEdit("members")) return;
-        const target = allMembers.find((m) => m.id === uid);
+        const target =
+          allUsersRaw.find((m) => m.id === uid) ||
+          allMembers.find((m) => m.id === uid);
+        if (
+          isDeveloper(target) &&
+          (!canManageDevelopers() || uid === currentUser?.uid)
+        ) {
+          showToast(
+            "Only the accepted 1st Developer can suspend another Developer account.",
+            "error",
+          );
+          return;
+        }
         if (target?.role === "admin" && !isMainAdmin()) {
-          showToast("Only Main Admin can suspend another Main Admin.", "error");
+          showToast(
+            "Only Admin / Developer can suspend another Admin.",
+            "error",
+          );
           return;
         }
         await updateDoc(doc(db, "users", uid), { disabled: state });
@@ -21339,7 +22547,10 @@ ${joinInfo}`,
         );
 
         const eligible = allMembers
-          .filter((m) => m.approved !== false && m.role !== "admin")
+          .filter(
+            (m) =>
+              m.approved !== false && m.role !== "admin" && !isDeveloper(m),
+          )
           .filter(
             (m) =>
               !search ||
@@ -21381,6 +22592,7 @@ ${joinInfo}`,
                   (m) =>
                     m.approved !== false &&
                     m.role !== "admin" &&
+                    !isDeveloper(m) &&
                     getUserSubAdminSectors(m).includes(sectorFilter),
                 );
                 return `
@@ -21450,14 +22662,14 @@ ${joinInfo}`,
       window.toggleSubAdminSector = async (uid, sectorId) => {
         if (!isMainAdmin()) {
           showToast(
-            "Only Main Admin can assign or remove Sub-Admin sectors.",
+            "Only Admin / Developer can assign or remove Sub-Admin sectors.",
             "error",
           );
           return;
         }
         if (!VALID_ADMIN_SECTOR_IDS.has(sectorId)) return;
         const member = allMembers.find((m) => m.id === uid);
-        if (!member || member.role === "admin") return;
+        if (!member || member.role === "admin" || isDeveloper(member)) return;
 
         const current = getUserSubAdminSectors(member);
         const exists = current.includes(sectorId);
@@ -21526,6 +22738,11 @@ ${joinInfo}`,
           key: "publication",
           label: "Publication",
           desc: "Books, articles & journals",
+        },
+        {
+          key: "dailytask",
+          label: "Daily Task",
+          desc: "Daily routine, Namaj & activity log",
         },
         {
           key: "profile",
@@ -21616,6 +22833,7 @@ ${joinInfo}`,
           "payments",
           "events",
           "publication",
+          "dailytask",
           "profile",
         ];
         navOrder.forEach((tabKey) => {
@@ -21775,6 +22993,7 @@ ${joinInfo}`,
             payments: false,
             events: true,
             publication: true,
+            dailytask: true,
             profile: true,
           };
           generalUserAccess.features = {
@@ -21793,6 +23012,7 @@ ${joinInfo}`,
             payments: false,
             events: true,
             publication: true,
+            dailytask: false,
             profile: true,
           };
           generalUserAccess.features = {
@@ -22296,6 +23516,152 @@ ${joinInfo}`,
         renderPublications();
       };
 
+      function getPublicationCoverSrc(p) {
+        return (
+          safeImg(p?.coverData) ||
+          (isSafeHttpUrl(p?.coverUrl) ? p.coverUrl : "")
+        );
+      }
+
+      function syncPublicationUploadPreviews() {
+        const coverWrap = document.getElementById("pub-cover-preview-wrap");
+        const coverImg = document.getElementById("pub-cover-preview");
+        const coverMeta = document.getElementById("pub-cover-meta");
+        if (coverWrap && coverImg) {
+          if (uploadedPubCover) {
+            coverImg.src = uploadedPubCover;
+            if (coverMeta) {
+              coverMeta.textContent = `${Math.max(1, Math.round((uploadedPubCover.length * 0.75) / 1024))} KB • Ready`;
+            }
+            coverWrap.classList.remove("hidden");
+          } else {
+            coverImg.src = "";
+            coverWrap.classList.add("hidden");
+          }
+        }
+
+        const pdfWrap = document.getElementById("pub-pdf-status-wrap");
+        const pdfStatus = document.getElementById("pub-pdf-status");
+        if (pdfWrap && pdfStatus) {
+          if (uploadedPubPdf?.dataUrl) {
+            const kb = uploadedPubPdf.fileSize
+              ? Math.max(1, Math.round(uploadedPubPdf.fileSize / 1024))
+              : Math.max(
+                  1,
+                  Math.round((uploadedPubPdf.dataUrl.length * 0.75) / 1024),
+                );
+            pdfStatus.textContent = `${uploadedPubPdf.fileName || "book.pdf"} (${kb} KB)`;
+            pdfWrap.classList.remove("hidden");
+          } else {
+            pdfStatus.textContent = "";
+            pdfWrap.classList.add("hidden");
+          }
+        }
+      }
+
+      window.handlePubCoverFileChange = async (input) => {
+        const file = input?.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          input.value = "";
+          return showToast("Please select a valid cover image file.", "error");
+        }
+        try {
+          const compressed = await compressImage(file, 720, 0.72, false);
+          const pdfLen = uploadedPubPdf?.dataUrl?.length || 0;
+          if (compressed.length + pdfLen > 940000) {
+            input.value = "";
+            return showToast(
+              "Combined Cover + PDF exceeds database size limit. Use a smaller PDF or paste a Drive link.",
+              "error",
+            );
+          }
+          uploadedPubCover = compressed;
+          syncPublicationUploadPreviews();
+        } catch (err) {
+          input.value = "";
+          showToast(err?.message || "Could not process cover image.", "error");
+        }
+      };
+
+      window.clearPubCoverUpload = () => {
+        uploadedPubCover = "";
+        const f = document.getElementById("pub-cover-file");
+        if (f) f.value = "";
+        syncPublicationUploadPreviews();
+      };
+
+      window.handlePubPdfFileChange = (input) => {
+        const file = input?.files?.[0];
+        if (!file) return;
+        const isPdf =
+          file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
+        if (!isPdf) {
+          input.value = "";
+          return showToast("Please select a valid PDF file (.pdf).", "error");
+        }
+        if (file.size > 680 * 1024) {
+          input.value = "";
+          return showToast(
+            "PDF file is larger than 680 KB. Please compress the PDF or paste a Google Drive / Document link below.",
+            "error",
+          );
+        }
+        const reader = new FileReader();
+        reader.onerror = () => {
+          input.value = "";
+          showToast("Could not read PDF file.", "error");
+        };
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          if (!dataUrl.startsWith("data:application/pdf")) {
+            input.value = "";
+            return showToast("Invalid PDF format.", "error");
+          }
+          if (dataUrl.length + uploadedPubCover.length > 940000) {
+            input.value = "";
+            return showToast(
+              "PDF + Cover exceeds cloud limit. Use a smaller PDF or paste a Google Drive link.",
+              "error",
+            );
+          }
+          uploadedPubPdf = {
+            dataUrl,
+            fileName: file.name || "book.pdf",
+            fileSize: file.size || 0,
+          };
+          syncPublicationUploadPreviews();
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.clearPubPdfUpload = () => {
+        uploadedPubPdf = null;
+        const f = document.getElementById("pub-pdf-file");
+        if (f) f.value = "";
+        syncPublicationUploadPreviews();
+      };
+
+      window.openPublicationPdf = async (id) => {
+        const p = allPublications.find((x) => x.id === id);
+        if (!p?.fileData) return;
+        try {
+          const res = await fetch(p.fileData);
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } catch (err) {
+          showToast("Could not open PDF: " + (err?.message || err), "error");
+        }
+      };
+
       window.renderPublications = () => {
         const grid = document.getElementById("publications-grid");
         const pill = document.getElementById("pub-count-pill");
@@ -22321,7 +23687,7 @@ ${joinInfo}`,
           }
           if (q) {
             const hay =
-              `${p.title || ""} ${p.author || ""} ${p.issue || ""} ${p.summary || ""} ${p.category || ""}`.toLowerCase();
+              `${p.title || ""} ${p.author || ""} ${p.issue || ""} ${p.summary || ""} ${p.category || ""} ${p.fileName || ""}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -22334,26 +23700,38 @@ ${joinInfo}`,
 
         grid.innerHTML = filtered
           .map((p) => {
-            const cover = isSafeHttpUrl(p.coverUrl)
-              ? `<img src="${escapeHtml(p.coverUrl)}" alt="${escapeHtml(p.title || "")}" class="w-full h-40 object-cover border-b border-emerald-100" />`
+            const coverSrc = getPublicationCoverSrc(p);
+            const cover = coverSrc
+              ? `<img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(p.title || "")}" class="w-full h-48 object-cover border-b border-emerald-100" />`
               : `<div class="w-full h-24 bg-gradient-to-br from-rose-700 via-emerald-800 to-teal-700 flex items-center justify-center text-white/90"><i data-lucide="book-open-text" class="w-8 h-8"></i></div>`;
-            const fileBtn = isSafeHttpUrl(p.fileUrl)
-              ? `<a href="${escapeHtml(p.fileUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 inline-flex items-center gap-1 transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>PDF / File</span></a>`
-              : "";
+            const hasPdfData = Boolean(
+              typeof p.fileData === "string" &&
+              p.fileData.startsWith("data:application/pdf"),
+            );
+            const fileBtn = hasPdfData
+              ? `<button type="button" onclick="openPublicationPdf('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 inline-flex items-center gap-1 transition"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>PDF</span></button>`
+              : isSafeHttpUrl(p.fileUrl)
+                ? `<a href="${escapeHtml(p.fileUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 inline-flex items-center gap-1 transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>PDF / File</span></a>`
+                : "";
+            const summaryText =
+              p.summary ||
+              (hasPdfData
+                ? `PDF Book: ${p.fileName || p.title || "Document"}`
+                : "");
             return `
               <div class="glass rounded-2xl overflow-hidden border border-emerald-100 flex flex-col justify-between hover:shadow-xl transition">
                 <div>
                   ${cover}
                   <div class="p-4 space-y-2">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtml(p.category || "Article")}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtml(p.category || "Book")}</span>
                       ${p.issue ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${escapeHtml(p.issue)}</span>` : ""}
                     </div>
                     <h3 class="text-base font-extrabold text-emerald-950 leading-snug">${escapeHtml(p.title || "")}</h3>
                     <p class="text-[11px] font-semibold text-slate-500">
                       ${p.author ? `By ${escapeHtml(p.author)}` : "Chandpurisha Special Force"}${p.publishDate ? ` • ${escapeHtml(p.publishDate)}` : ""}
                     </p>
-                    <p class="text-xs text-slate-600 line-clamp-3">${escapeHtml(p.summary || "")}</p>
+                    ${summaryText ? `<p class="text-xs text-slate-600 line-clamp-3">${escapeHtml(summaryText)}</p>` : ""}
                   </div>
                 </div>
                 <div class="px-4 py-3 border-t border-emerald-100/80 flex items-center justify-between gap-2 flex-wrap">
@@ -22386,8 +23764,7 @@ ${joinInfo}`,
         const pub = id ? allPublications.find((x) => x.id === id) : null;
         document.getElementById("pub-edit-id").value = pub?.id || "";
         document.getElementById("pub-title").value = pub?.title || "";
-        document.getElementById("pub-category").value =
-          pub?.category || "Article";
+        document.getElementById("pub-category").value = pub?.category || "Book";
         document.getElementById("pub-author").value =
           pub?.author || currentUserProfile?.name || "";
         document.getElementById("pub-issue").value = pub?.issue || "";
@@ -22398,10 +23775,28 @@ ${joinInfo}`,
         document.getElementById("pub-summary").value = pub?.summary || "";
         document.getElementById("pub-content").value = pub?.content || "";
         document.getElementById("pub-notify").checked = !pub;
+
+        const coverFileInput = document.getElementById("pub-cover-file");
+        if (coverFileInput) coverFileInput.value = "";
+        const pdfFileInput = document.getElementById("pub-pdf-file");
+        if (pdfFileInput) pdfFileInput.value = "";
+
+        uploadedPubCover = safeImg(pub?.coverData) || "";
+        uploadedPubPdf =
+          typeof pub?.fileData === "string" &&
+          pub.fileData.startsWith("data:application/pdf")
+            ? {
+                dataUrl: pub.fileData,
+                fileName: pub.fileName || "book.pdf",
+                fileSize: pub.fileSize || 0,
+              }
+            : null;
+        syncPublicationUploadPreviews();
+
         if (titleEl) {
           titleEl.querySelector("span").textContent = pub
             ? "Edit Publication"
-            : "Add New Publication";
+            : "Add New Publication / Book";
         }
         modal?.classList.remove("hidden");
         lucide.createIcons();
@@ -22421,7 +23816,7 @@ ${joinInfo}`,
           document.getElementById("pub-title")?.value || ""
         ).trim();
         const category =
-          document.getElementById("pub-category")?.value || "Article";
+          document.getElementById("pub-category")?.value || "Book";
         const author = (
           document.getElementById("pub-author")?.value || ""
         ).trim();
@@ -22447,8 +23842,8 @@ ${joinInfo}`,
           document.getElementById("pub-notify")?.checked,
         );
 
-        if (!title || !summary) {
-          return showToast("Title and short summary are required.", "error");
+        if (!title) {
+          return showToast("Book / Publication Name is required.", "error");
         }
         if (coverUrl && !isSafeHttpUrl(coverUrl)) {
           return showToast(
@@ -22459,6 +23854,21 @@ ${joinInfo}`,
         if (fileUrl && !isSafeHttpUrl(fileUrl)) {
           return showToast(
             "Document/PDF link must start with http:// or https://.",
+            "error",
+          );
+        }
+        const coverData = safeImg(uploadedPubCover) || "";
+        const fileData =
+          uploadedPubPdf?.dataUrl &&
+          uploadedPubPdf.dataUrl.startsWith("data:application/pdf")
+            ? uploadedPubPdf.dataUrl
+            : "";
+        const fileName = fileData ? uploadedPubPdf.fileName || "book.pdf" : "";
+        const fileSize = fileData ? Number(uploadedPubPdf.fileSize || 0) : 0;
+
+        if (coverData.length + fileData.length > 950000) {
+          return showToast(
+            "Combined Cover Image and Book PDF size is too large. Please compress the PDF or paste an external link.",
             "error",
           );
         }
@@ -22474,7 +23884,11 @@ ${joinInfo}`,
               issue,
               publishDate,
               coverUrl,
+              coverData,
               fileUrl,
+              fileData,
+              fileName,
+              fileSize,
               summary,
               content,
               updatedAt: serverTimestamp(),
@@ -22489,7 +23903,11 @@ ${joinInfo}`,
               issue,
               publishDate,
               coverUrl,
+              coverData,
               fileUrl,
+              fileData,
+              fileName,
+              fileSize,
               summary,
               content,
               createdAt: serverTimestamp(),
@@ -22500,7 +23918,10 @@ ${joinInfo}`,
               await createAppNotification({
                 type: "publication",
                 title: `New ${category}: ${title}`,
-                body: summary.slice(0, 120),
+                body: (
+                  summary ||
+                  `Published ${title}${fileName ? " (PDF attached)" : ""}`
+                ).slice(0, 120),
                 targetRole: "all",
                 targetTab: "publication",
                 createdByUid: currentUser?.uid || "",
@@ -22533,22 +23954,46 @@ ${joinInfo}`,
         }
       };
 
-      window.openPublicationReaderModal = (id) => {
+      window.openPublicationReaderModal = async (id) => {
         const pub = allPublications.find((x) => x.id === id);
         const body = document.getElementById("publication-reader-body");
         const modal = document.getElementById("publication-reader-modal");
         if (!pub || !body || !modal) return;
+        if (pubReaderBlobUrl) {
+          try {
+            URL.revokeObjectURL(pubReaderBlobUrl);
+          } catch (_) {}
+          pubReaderBlobUrl = "";
+        }
+        const coverSrc = getPublicationCoverSrc(pub);
+        const hasPdfData = Boolean(
+          typeof pub.fileData === "string" &&
+          pub.fileData.startsWith("data:application/pdf"),
+        );
+        if (hasPdfData) {
+          try {
+            const res = await fetch(pub.fileData);
+            const blob = await res.blob();
+            pubReaderBlobUrl = URL.createObjectURL(blob);
+          } catch (_) {
+            pubReaderBlobUrl = "";
+          }
+        }
+        const dlName = escapeHtml(
+          pub.fileName ||
+            `${(pub.title || "book").replace(/[^\w.-]+/g, "_")}.pdf`,
+        );
         body.innerHTML = `
           ${
-            isSafeHttpUrl(pub.coverUrl)
-              ? `<img src="${escapeHtml(pub.coverUrl)}" class="w-full max-h-60 object-cover border-b border-emerald-100" />`
+            coverSrc
+              ? `<img src="${escapeHtml(coverSrc)}" class="w-full max-h-64 object-cover border-b border-emerald-100" />`
               : `<div class="h-20 bg-gradient-to-r from-rose-700 via-emerald-800 to-teal-700 flex items-center justify-center text-white"><i data-lucide="book-open-text" class="w-8 h-8"></i></div>`
           }
           <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtml(pub.category || "Article")}</span>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtml(pub.category || "Book")}</span>
                   ${pub.issue ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${escapeHtml(pub.issue)}</span>` : ""}
                 </div>
                 <h3 class="text-xl font-extrabold text-emerald-950 mt-1.5">${escapeHtml(pub.title || "")}</h3>
@@ -22556,15 +24001,31 @@ ${joinInfo}`,
               </div>
               <button type="button" onclick="closePublicationReaderModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
-            <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-3.5 text-xs text-emerald-950 font-medium leading-relaxed">
-              ${escapeHtml(pub.summary || "")}
-            </div>
+            ${
+              pub.summary
+                ? `<div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-3.5 text-xs text-emerald-950 font-medium leading-relaxed">${escapeHtml(pub.summary)}</div>`
+                : ""
+            }
             ${
               pub.content
                 ? `<div class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(pub.content)}</div>`
                 : ""
             }
-            <div class="flex items-center justify-end gap-2 pt-3 border-t border-emerald-100">
+            ${
+              pubReaderBlobUrl
+                ? `<div class="space-y-2">
+                    <p class="text-xs font-bold text-sky-900 flex items-center gap-1.5"><i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Embedded PDF Preview (${dlName})</span></p>
+                    <iframe src="${pubReaderBlobUrl}" class="w-full h-80 sm:h-96 rounded-2xl border border-emerald-200 bg-slate-100" title="Book PDF Reader"></iframe>
+                  </div>`
+                : ""
+            }
+            <div class="flex items-center justify-end gap-2 flex-wrap pt-3 border-t border-emerald-100">
+              ${
+                pubReaderBlobUrl
+                  ? `<a href="${pubReaderBlobUrl}" download="${dlName}" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white inline-flex items-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Download PDF</span></a>
+                     <a href="${pubReaderBlobUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white inline-flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Open PDF</span></a>`
+                  : ""
+              }
               ${
                 isSafeHttpUrl(pub.fileUrl)
                   ? `<a href="${escapeHtml(pub.fileUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white inline-flex items-center gap-1.5"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Open Full PDF / Document</span></a>`
@@ -22581,6 +24042,12 @@ ${joinInfo}`,
         document
           .getElementById("publication-reader-modal")
           ?.classList.add("hidden");
+        if (pubReaderBlobUrl) {
+          try {
+            URL.revokeObjectURL(pubReaderBlobUrl);
+          } catch (_) {}
+          pubReaderBlobUrl = "";
+        }
       };
 
       window.renderAdminPublicationsList = () => {
@@ -22596,30 +24063,403 @@ ${joinInfo}`,
         }
         const editable = canEditSector("publication");
         list.innerHTML = allPublications
-          .map(
-            (p) => `
+          .map((p) => {
+            const coverSrc = getPublicationCoverSrc(p);
+            const hasPdf =
+              (typeof p.fileData === "string" &&
+                p.fileData.startsWith("data:application/pdf")) ||
+              isSafeHttpUrl(p.fileUrl);
+            return `
               <div class="bg-white/85 border border-emerald-100 rounded-2xl p-4 flex flex-col justify-between gap-2.5">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtml(p.category || "Article")}</span>
-                    <span class="text-[11px] text-slate-500">${escapeHtml(p.publishDate || "")}</span>
+                <div class="flex items-start gap-3">
+                  ${coverSrc ? `<img src="${escapeHtml(coverSrc)}" alt="" class="w-12 h-16 object-cover rounded-xl border border-emerald-200 shrink-0" />` : ""}
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${escapeHtml(p.category || "Book")}</span>
+                      <span class="text-[11px] text-slate-500">${escapeHtml(p.publishDate || "")}</span>
+                    </div>
+                    <h4 class="text-sm font-extrabold text-emerald-950 mt-1 truncate">${escapeHtml(p.title || "")}</h4>
+                    <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(p.summary || (hasPdf ? p.fileName || "PDF attached" : ""))}</p>
                   </div>
-                  <h4 class="text-sm font-extrabold text-emerald-950 mt-1">${escapeHtml(p.title || "")}</h4>
-                  <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(p.summary || "")}</p>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-100">
-                  <span class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(p.author || "CSF")}${p.issue ? ` • ${escapeHtml(p.issue)}` : ""}</span>
+                  <span class="text-[11px] font-semibold text-slate-500 truncate">${escapeHtml(p.author || "CSF")}${p.issue ? ` • ${escapeHtml(p.issue)}` : ""}${hasPdf ? " • PDF" : ""}</span>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" data-allow-viewonly="true" onclick="openPublicationReaderModal('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Read</button>
                     <button type="button" ${editable ? "" : "disabled"} onclick="openPublicationEditorModal('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Edit</button>
                     <button type="button" ${editable ? "" : "disabled"} onclick="deletePublicationItem('${p.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-red-600 border border-red-200">Delete</button>
                   </div>
                 </div>
-              </div>`,
-          )
+              </div>`;
+          })
           .join("");
         if (activeTab === "admin" && activeAdminSector === "publication") {
           applySectorReadOnlyState("publication");
+        }
+        lucide.createIcons();
+      };
+
+      // ================= DAILY TASK & NAMAJ LOG TAB =================
+      function listenDailyTasks(forcePersonalOnly = false) {
+        if (dailyTasksUnsub) {
+          try {
+            dailyTasksUnsub();
+          } catch (_) {}
+          dailyTasksUnsub = null;
+        }
+        if (!currentUser || !auth.currentUser) return;
+        dailyTasksPermissionDenied = false;
+        const canViewAllDaily = !forcePersonalOnly && isMainAdmin();
+        const qRef = canViewAllDaily
+          ? collection(db, wCol("daily_tasks"))
+          : query(
+              collection(db, wCol("daily_tasks")),
+              where("uid", "==", currentUser.uid),
+            );
+        dailyTasksUnsub = onSnapshot(
+          qRef,
+          (snap) => {
+            dailyTasksPermissionDenied = false;
+            allDailyTasks = snap.docs
+              .map((d) => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => {
+                const da = String(a.date || "");
+                const dbStr = String(b.date || "");
+                if (dbStr !== da) return dbStr.localeCompare(da);
+                return (
+                  tsToDate(b.updatedAt || b.createdAt) -
+                  tsToDate(a.updatedAt || a.createdAt)
+                );
+              });
+            if (activeTab === "dailytask") {
+              loadDailyTaskFormForDate(
+                document.getElementById("dt-date")?.value || todayDateStr(),
+                true,
+              );
+            }
+            renderDailyTasks();
+          },
+          (err) => {
+            if (err?.code === "permission-denied") {
+              if (canViewAllDaily && !forcePersonalOnly) {
+                listenDailyTasks(true);
+                return;
+              }
+              dailyTasksPermissionDenied = true;
+            }
+            allDailyTasks = [];
+            renderDailyTasks();
+          },
+        );
+      }
+
+      window.setDailyTaskSubTab = (sub = "mine") => {
+        dailyTaskSubTab = sub === "all" && isMainAdmin() ? "all" : "mine";
+        const mineView = document.getElementById("dt-mine-view");
+        const allView = document.getElementById("dt-all-view");
+        const btnMine = document.getElementById("dt-subbtn-mine");
+        const btnAll = document.getElementById("dt-subbtn-all");
+        if (mineView)
+          mineView.classList.toggle("hidden", dailyTaskSubTab !== "mine");
+        if (allView)
+          allView.classList.toggle("hidden", dailyTaskSubTab !== "all");
+        if (btnMine) {
+          btnMine.className =
+            dailyTaskSubTab === "mine"
+              ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow transition"
+              : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition";
+        }
+        if (btnAll) {
+          btnAll.className =
+            dailyTaskSubTab === "all"
+              ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow transition"
+              : "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-900 hover:bg-emerald-50 transition";
+        }
+        renderDailyTasks();
+      };
+
+      window.updateDailyTaskNamajCounter = () => {
+        const waqts = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+        const count = waqts.filter(
+          (w) => document.getElementById(`dt-${w}`)?.checked,
+        ).length;
+        const badge = document.getElementById("dt-namaj-live-count");
+        if (badge) badge.textContent = `${count} / 5 Waqt`;
+        return count;
+      };
+
+      window.loadDailyTaskFormForDate = (
+        dateVal = "",
+        preserveIfTyping = false,
+      ) => {
+        const dateEl = document.getElementById("dt-date");
+        const targetDate = dateVal || dateEl?.value || todayDateStr();
+        if (dateEl && !dateEl.value) dateEl.value = targetDate;
+
+        const workEl = document.getElementById("dt-work");
+        const placesEl = document.getElementById("dt-places");
+        const notesEl = document.getElementById("dt-notes");
+        if (
+          preserveIfTyping &&
+          [workEl, placesEl, notesEl].includes(document.activeElement)
+        ) {
+          return;
+        }
+
+        const existing = allDailyTasks.find(
+          (t) => t.uid === currentUser?.uid && t.date === targetDate,
+        );
+        const prayers = existing?.prayers || {};
+        ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach((w) => {
+          const cb = document.getElementById(`dt-${w}`);
+          if (cb) cb.checked = Boolean(prayers[w]);
+        });
+        const extra = existing?.extraIbadah || {};
+        const tilawatCb = document.getElementById("dt-extra-tilawat");
+        const tahajjudCb = document.getElementById("dt-extra-tahajjud");
+        const zikrCb = document.getElementById("dt-extra-zikr");
+        if (tilawatCb) tilawatCb.checked = Boolean(extra.tilawat);
+        if (tahajjudCb) tahajjudCb.checked = Boolean(extra.tahajjud);
+        if (zikrCb) zikrCb.checked = Boolean(extra.zikr);
+
+        if (placesEl) placesEl.value = existing?.places || "";
+        if (workEl) workEl.value = existing?.work || "";
+        if (notesEl) notesEl.value = existing?.notes || "";
+        const heading = document.getElementById("dt-form-heading");
+        if (heading) {
+          heading.textContent = existing
+            ? `Update Daily Task (${targetDate})`
+            : `Write Daily Task (${targetDate})`;
+        }
+        updateDailyTaskNamajCounter();
+      };
+
+      window.resetDailyTaskToToday = () => {
+        const t = todayDateStr();
+        const dateEl = document.getElementById("dt-date");
+        if (dateEl) dateEl.value = t;
+        loadDailyTaskFormForDate(t, false);
+      };
+
+      window.saveDailyTask = async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        const date = (document.getElementById("dt-date")?.value || "").trim();
+        const work = (document.getElementById("dt-work")?.value || "").trim();
+        const places = (
+          document.getElementById("dt-places")?.value || ""
+        ).trim();
+        const notes = (document.getElementById("dt-notes")?.value || "").trim();
+        if (!date) return showToast("Please select a date.", "error");
+        if (!work) {
+          return showToast("Please write what you did today.", "error");
+        }
+        const prayers = {
+          fajr: Boolean(document.getElementById("dt-fajr")?.checked),
+          dhuhr: Boolean(document.getElementById("dt-dhuhr")?.checked),
+          asr: Boolean(document.getElementById("dt-asr")?.checked),
+          maghrib: Boolean(document.getElementById("dt-maghrib")?.checked),
+          isha: Boolean(document.getElementById("dt-isha")?.checked),
+        };
+        const prayersCount = Object.values(prayers).filter(Boolean).length;
+        const extraIbadah = {
+          tilawat: Boolean(
+            document.getElementById("dt-extra-tilawat")?.checked,
+          ),
+          tahajjud: Boolean(
+            document.getElementById("dt-extra-tahajjud")?.checked,
+          ),
+          zikr: Boolean(document.getElementById("dt-extra-zikr")?.checked),
+        };
+
+        const btn = document.getElementById("dt-save-btn");
+        if (btn) btn.disabled = true;
+        try {
+          const docId = `${date}_${currentUser.uid}`;
+          const existing = allDailyTasks.find((t) => t.id === docId);
+          await setDoc(
+            doc(db, wCol("daily_tasks"), docId),
+            {
+              uid: currentUser.uid,
+              authorName:
+                currentUserProfile?.name || currentUser.email || "Member",
+              csfId: currentUserProfile?.csfId || "",
+              wing: getActivePortalWing(),
+              date,
+              prayers,
+              prayersCount,
+              extraIbadah,
+              places,
+              work,
+              notes,
+              createdAt: existing?.createdAt || serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true },
+          );
+          showToast(`Daily Task saved for ${date}! (${prayersCount}/5 Namaj)`);
+          loadDailyTaskFormForDate(date, false);
+        } catch (err) {
+          showToast(
+            "Failed to save daily task: " + (err?.message || err),
+            "error",
+          );
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      };
+
+      window.editDailyTask = (id) => {
+        const item = allDailyTasks.find((t) => t.id === id);
+        if (!item) return;
+        setDailyTaskSubTab("mine");
+        const dateEl = document.getElementById("dt-date");
+        if (dateEl) dateEl.value = item.date || todayDateStr();
+        loadDailyTaskFormForDate(item.date || todayDateStr(), false);
+        document
+          .getElementById("daily-task-form")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      window.deleteDailyTask = async (id) => {
+        const item = allDailyTasks.find((t) => t.id === id);
+        if (!item) return;
+        if (item.uid !== currentUser?.uid && !isMainAdmin()) return;
+        if (!confirm(`Delete daily task log for ${item.date || "this date"}?`))
+          return;
+        try {
+          await deleteDoc(doc(db, wCol("daily_tasks"), id));
+          showToast("Daily task deleted.", "warn");
+        } catch (err) {
+          showToast("Delete failed: " + (err?.message || err), "error");
+        }
+      };
+
+      function renderDailyTaskCardHtml(item, showAuthor = false) {
+        const waqtDefs = [
+          ["fajr", "Fajr"],
+          ["dhuhr", "Dhuhr"],
+          ["asr", "Asr"],
+          ["maghrib", "Maghrib"],
+          ["isha", "Isha"],
+        ];
+        const p = item.prayers || {};
+        const count =
+          typeof item.prayersCount === "number"
+            ? item.prayersCount
+            : waqtDefs.filter(([k]) => p[k]).length;
+        const extras = [];
+        if (item.extraIbadah?.tilawat) extras.push("Tilawat");
+        if (item.extraIbadah?.tahajjud) extras.push("Tahajjud");
+        if (item.extraIbadah?.zikr) extras.push("Zikr/Durood");
+        const isMine = item.uid === currentUser?.uid;
+        return `
+          <div class="glass p-4 rounded-2xl border border-emerald-100 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900">${escapeHtml(item.date || "")}</span>
+                  ${
+                    showAuthor
+                      ? `<span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.authorName || "Member")}${item.csfId ? ` (${escapeHtml(item.csfId)})` : ""}</span>`
+                      : ""
+                  }
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${count === 5 ? "bg-emerald-700 text-white" : count >= 3 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-700"}">${count}/5 Namaj</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${waqtDefs
+                  .map(
+                    ([k, lbl]) =>
+                      `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg border ${p[k] ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-400 border-slate-200"}">${p[k] ? "✓ " : ""}${lbl}</span>`,
+                  )
+                  .join("")}
+                ${extras.map((ex) => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">${ex}</span>`).join("")}
+              </div>
+              ${
+                item.places
+                  ? `<p class="text-xs text-slate-700"><strong class="text-emerald-900">Where Went:</strong> ${escapeHtml(item.places)}</p>`
+                  : ""
+              }
+              <p class="text-xs text-slate-700 whitespace-pre-line"><strong class="text-emerald-900">Activities:</strong> ${escapeHtml(item.work || "")}</p>
+              ${
+                item.notes
+                  ? `<p class="text-[11px] text-slate-500 italic">Note: ${escapeHtml(item.notes)}</p>`
+                  : ""
+              }
+            </div>
+            ${
+              isMine || isMainAdmin()
+                ? `<div class="flex items-center justify-end gap-1.5 pt-2 border-t border-emerald-100/80">
+                    ${isMine ? `<button type="button" onclick="editDailyTask('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200">Edit</button>` : ""}
+                    <button type="button" onclick="deleteDailyTask('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 hover:bg-red-100 text-red-600 border border-red-200">Delete</button>
+                  </div>`
+                : ""
+            }
+          </div>`;
+      }
+
+      window.renderDailyTasks = () => {
+        const subBar = document.getElementById("dt-subtab-bar");
+        if (subBar) {
+          subBar.classList.toggle("hidden", !isMainAdmin());
+        }
+        const mineTasks = allDailyTasks.filter(
+          (t) => t.uid === currentUser?.uid,
+        );
+        const todayItem = mineTasks.find((t) => t.date === todayDateStr());
+        const todayCount =
+          typeof todayItem?.prayersCount === "number"
+            ? todayItem.prayersCount
+            : 0;
+        const todayPill = document.getElementById("dt-today-namaj-pill");
+        if (todayPill) todayPill.textContent = `Today: ${todayCount}/5 Waqt`;
+        const totalPill = document.getElementById("dt-total-days-pill");
+        if (totalPill) {
+          totalPill.textContent = `${mineTasks.length} Day${mineTasks.length === 1 ? "" : "s"} Logged`;
+        }
+
+        const myList = document.getElementById("dt-my-list");
+        if (myList) {
+          if (dailyTasksPermissionDenied) {
+            myList.innerHTML = `<div class="col-span-full glass p-6 rounded-2xl text-center text-sm text-amber-800 border border-amber-200">Daily Task collection needs Firestore rules enabled for <code class="font-mono font-bold">daily_tasks</code> &amp; <code class="font-mono font-bold">girls_daily_tasks</code>.</div>`;
+          } else {
+            const mFilter = (
+              document.getElementById("dt-my-month-filter")?.value || ""
+            ).trim();
+            const filteredMine = mFilter
+              ? mineTasks.filter((t) =>
+                  String(t.date || "").startsWith(mFilter),
+                )
+              : mineTasks;
+            myList.innerHTML = filteredMine.length
+              ? filteredMine
+                  .map((t) => renderDailyTaskCardHtml(t, false))
+                  .join("")
+              : `<div class="col-span-full glass p-8 rounded-2xl text-center text-sm text-slate-500">No daily tasks recorded yet. Fill out the form above to save today's routine &amp; Namaj log!</div>`;
+          }
+        }
+
+        const allList = document.getElementById("dt-all-list");
+        if (allList && isMainAdmin()) {
+          const dFilter = (
+            document.getElementById("dt-admin-date")?.value || ""
+          ).trim();
+          const q = (document.getElementById("dt-admin-search")?.value || "")
+            .trim()
+            .toLowerCase();
+          const filteredAll = allDailyTasks.filter((t) => {
+            if (dFilter && t.date !== dFilter) return false;
+            if (q) {
+              const hay =
+                `${t.authorName || ""} ${t.csfId || ""} ${t.places || ""} ${t.work || ""} ${t.notes || ""} ${t.date || ""}`.toLowerCase();
+              if (!hay.includes(q)) return false;
+            }
+            return true;
+          });
+          allList.innerHTML = filteredAll.length
+            ? filteredAll.map((t) => renderDailyTaskCardHtml(t, true)).join("")
+            : `<div class="col-span-full glass p-8 rounded-2xl text-center text-sm text-slate-500">No member daily tasks match your filter.</div>`;
         }
         lucide.createIcons();
       };
@@ -24281,7 +26121,7 @@ ${joinInfo}`,
           try {
             const wingTarget = s.ctx.wing || "boys";
             const uRef =
-              s.ctx.isAdmin && isMainAdmin()
+              s.ctx.isAdmin && isDeveloper()
                 ? collection(s.ctx.db, "users")
                 : query(
                     collection(s.ctx.db, "users"),
