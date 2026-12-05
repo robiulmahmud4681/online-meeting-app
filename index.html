@@ -2868,19 +2868,19 @@
 
             <!-- MONTHLY ATTENDANCE RATE CARD -->
             <div
-              class="bg-gradient-to-br from-emerald-900 to-teal-800 text-white p-5 rounded-2xl shadow-lg space-y-3"
+              class="bg-gradient-to-br from-emerald-900 to-teal-800 text-white p-4 sm:p-5 rounded-2xl shadow-lg space-y-3"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 min-w-0">
                   <div
-                    class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center"
+                    class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0"
                   >
                     <i
                       data-lucide="bar-chart-3"
                       class="w-4 h-4 text-emerald-200"
                     ></i>
                   </div>
-                  <div>
+                  <div class="min-w-0">
                     <p
                       class="text-xs font-bold uppercase tracking-wider text-emerald-200"
                     >
@@ -2898,11 +2898,13 @@
                   type="month"
                   id="prof-att-month"
                   onchange="renderMyAttendanceRate()"
-                  class="bg-white/15 border border-white/25 text-white text-xs font-semibold px-2.5 py-1.5 rounded-xl outline-none focus:ring-2 focus:ring-emerald-300"
+                  class="w-full sm:w-auto max-w-full bg-white/15 border border-white/25 text-white text-xs font-semibold px-2.5 py-1.5 rounded-xl outline-none focus:ring-2 focus:ring-emerald-300"
                 />
               </div>
 
-              <div class="flex items-end justify-between gap-3 pt-1">
+              <div
+                class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1"
+              >
                 <div>
                   <span
                     id="prof-att-rate-text"
@@ -2910,16 +2912,24 @@
                     >0%</span
                   >
                 </div>
-                <div class="flex gap-3 text-center text-[11px]">
-                  <div class="bg-white/10 px-3 py-1.5 rounded-xl">
+                <div
+                  class="grid grid-cols-3 gap-2 sm:flex sm:gap-3 text-center text-[11px] w-full sm:w-auto"
+                >
+                  <div
+                    class="bg-white/10 px-2 sm:px-3 py-1.5 rounded-xl min-w-0"
+                  >
                     <p class="text-emerald-200/80">Attended</p>
                     <p id="prof-att-attended" class="font-bold text-sm">0</p>
                   </div>
-                  <div class="bg-white/10 px-3 py-1.5 rounded-xl">
+                  <div
+                    class="bg-white/10 px-2 sm:px-3 py-1.5 rounded-xl min-w-0"
+                  >
                     <p class="text-emerald-200/80">Total Held</p>
                     <p id="prof-att-total" class="font-bold text-sm">0</p>
                   </div>
-                  <div class="bg-white/10 px-3 py-1.5 rounded-xl">
+                  <div
+                    class="bg-white/10 px-2 sm:px-3 py-1.5 rounded-xl min-w-0"
+                  >
                     <p class="text-emerald-200/80">Missed</p>
                     <p id="prof-att-missed" class="font-bold text-sm">0</p>
                   </div>
@@ -7347,6 +7357,40 @@
                     <span>Save General User Access</span>
                   </button>
                 </div>
+
+                <div class="pt-4 border-t border-emerald-200/80 space-y-3">
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <div>
+                      <h4
+                        class="text-sm font-extrabold text-emerald-950 flex items-center gap-2"
+                      >
+                        <i
+                          data-lucide="users"
+                          class="w-4 h-4 text-indigo-600"
+                        ></i>
+                        <span>General Users List</span>
+                      </h4>
+                      <p class="text-[11px] text-slate-500">
+                        Members currently assigned the General User designation
+                        in this portal. Click anyone to view or update their
+                        role.
+                      </p>
+                    </div>
+                    <input
+                      id="general-access-user-search"
+                      type="text"
+                      oninput="renderGeneralAccessAdmin()"
+                      placeholder="Search General Users..."
+                      class="px-3 py-1.5 bg-white/90 border border-emerald-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-56"
+                    />
+                  </div>
+                  <div
+                    id="general-access-users-list"
+                    class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-0.5"
+                  ></div>
+                </div>
               </div>
             </div>
 
@@ -7585,19 +7629,20 @@
     <!-- ================= MEMBER PROFILE MODAL ================= -->
     <div
       id="member-modal"
-      class="hidden fixed inset-0 z-50 bg-emerald-950/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      class="hidden fixed inset-0 z-50 bg-emerald-950/50 backdrop-blur-sm flex items-start justify-center px-3 py-5 sm:p-6 overflow-y-auto overscroll-contain"
       onclick="if (event.target === this) closeMemberModal();"
     >
       <div
         id="member-modal-card"
-        class="bg-white/95 backdrop-blur-2xl border border-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden relative my-4"
+        class="bg-white/95 backdrop-blur-2xl border border-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden relative my-auto"
       >
         <div
           class="h-24 bg-gradient-to-r from-emerald-800 to-teal-700 relative"
         >
           <button
             onclick="closeMemberModal()"
-            class="absolute top-3 right-3 bg-white/20 hover:bg-white/30 text-white p-1.5 rounded-full transition"
+            class="absolute top-3 right-3 z-20 bg-white/25 hover:bg-white/40 text-white p-1.5 rounded-full transition"
+            aria-label="Close profile"
           >
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
@@ -8071,7 +8116,7 @@
     <!-- ================= MONEY RECEIPT MODAL ================= -->
     <div
       id="receipt-modal"
-      class="hidden fixed inset-0 z-[75] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      class="hidden fixed inset-0 z-[75] bg-black/70 backdrop-blur-sm flex items-start justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain"
       onclick="if (event.target === this) closeReceiptModal();"
     >
       <div
@@ -8164,7 +8209,7 @@
     <!-- ================= EVENT EDITOR MODAL ================= -->
     <div
       id="event-editor-modal"
-      class="hidden fixed inset-0 z-[72] bg-emerald-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      class="hidden fixed inset-0 z-[72] bg-emerald-950/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain"
       onclick="if (event.target === this) closeEventEditorModal();"
     >
       <div
@@ -8279,7 +8324,7 @@
     <!-- ================= EVENT DETAIL MODAL ================= -->
     <div
       id="event-detail-modal"
-      class="hidden fixed inset-0 z-[72] bg-emerald-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      class="hidden fixed inset-0 z-[72] bg-emerald-950/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain"
       onclick="if (event.target === this) closeEventDetailModal();"
     >
       <div
@@ -8292,7 +8337,7 @@
     <!-- ================= PUBLICATION EDITOR MODAL ================= -->
     <div
       id="publication-editor-modal"
-      class="hidden fixed inset-0 z-[72] bg-emerald-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      class="hidden fixed inset-0 z-[72] bg-emerald-950/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain"
       onclick="if (event.target === this) closePublicationEditorModal();"
     >
       <div
@@ -13297,7 +13342,7 @@
             : "";
           const crossTag =
             targetIsDev && isCrossWing
-              ? ` <span class="text-[10px] font-semibold text-violet-700"> </span>`
+              ? ` <span class="text-[10px] font-semibold text-violet-700"></span>`
               : "";
           grid.innerHTML += `
           <div onclick="openMemberModal('${m.id}')" class="glass p-4 rounded-2xl flex items-start gap-3.5 cursor-pointer hover:-translate-y-0.5 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 ease-out ${m.disabled ? "opacity-50" : ""} ${targetIsDev ? "border-violet-200/90" : ""}">
@@ -13745,6 +13790,7 @@
         const mmCard = document.getElementById("member-modal-card");
         mm.classList.remove("hidden", "backdrop-exit");
         mm.classList.add("backdrop-enter");
+        mm.scrollTop = 0;
         if (mmCard) {
           mmCard.classList.remove("modal-card-exit", "modal-card-enter");
           void mmCard.offsetWidth;
@@ -21180,6 +21226,9 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
         const allowChat = canUseGeneralFeature("useGroupChat");
 
         const cards = [];
+        const nextCountdown = nextEvent
+          ? getEventCountdownInfo(nextEvent)
+          : null;
         if (allowMeeting) {
           cards.push(
             meetingIsLive
@@ -21198,7 +21247,11 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
                   nextEvent
                     ? `<span class="text-base">${escapeHtml(nextEvent.title || "")}</span>`
                     : '<span class="text-base">Not scheduled</span>',
-                  "",
+                  nextCountdown && nextCountdown.isUpcoming
+                    ? escapeHtml(nextCountdown.label)
+                    : nextEvent?.date
+                      ? escapeHtml(nextEvent.date)
+                      : "",
                   allowEvents
                     ? "dashGo('events')"
                     : allowUpdates
@@ -21228,7 +21281,9 @@ ${emailSettings.senderName || "Darber E Chandpurishah"}`;
               "amber",
               "Upcoming Events",
               totalEventsCount,
-              "",
+              nextCountdown && nextCountdown.isUpcoming
+                ? `Next: ${escapeHtml(nextCountdown.shortLabel)}`
+                : "",
               allowEvents ? "dashGo('events')" : "dashGo('updates')",
             ),
           );
@@ -22897,11 +22952,17 @@ ${joinInfo}`,
         );
         const countEl = document.getElementById("general-access-user-count");
         const msgInput = document.getElementById("general-access-msg");
+        const usersListEl = document.getElementById(
+          "general-access-users-list",
+        );
         if (!tabsGrid || !featGrid || !hasAdminPanelAccess()) return;
 
-        const genCount = allMembers.filter(
-          (m) => m.approved !== false && isGeneralUser(m),
-        ).length;
+        const genUsersAll = allMembers
+          .filter((m) => m.approved !== false && isGeneralUser(m))
+          .sort((a, b) =>
+            String(a.name || "").localeCompare(String(b.name || "")),
+          );
+        const genCount = genUsersAll.length;
         if (countEl) {
           countEl.textContent = `${genCount} General User${genCount === 1 ? "" : "s"}`;
         }
@@ -22955,6 +23016,46 @@ ${joinInfo}`,
               </span>
             </label>`;
         }).join("");
+
+        if (usersListEl) {
+          const searchQ = (
+            document.getElementById("general-access-user-search")?.value || ""
+          )
+            .trim()
+            .toLowerCase();
+          const filteredGen = genUsersAll.filter((m) => {
+            if (!searchQ) return true;
+            const hay =
+              `${m.name || ""} ${m.email || ""} ${m.phone || ""} ${m.csfId || ""}`.toLowerCase();
+            return hay.includes(searchQ);
+          });
+          if (!filteredGen.length) {
+            usersListEl.innerHTML = `<div class="col-span-full bg-white/75 border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-500">${
+              genCount === 0
+                ? "No General Users found in this portal."
+                : "No General Users match your search."
+            }</div>`;
+          } else {
+            usersListEl.innerHTML = filteredGen
+              .map(
+                (m) => `
+              <div onclick="openMemberModal('${m.id}')" class="bg-white/90 hover:bg-indigo-50/50 border border-indigo-100 rounded-xl p-3 flex items-center justify-between gap-2.5 cursor-pointer transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${avatarUrl(m)}" class="w-9 h-9 rounded-xl object-cover shrink-0 border border-indigo-100" />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <p class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(m.name || "User")}</p>
+                      ${m.disabled ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-red-100 text-red-700">Suspended</span>` : ""}
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate">${escapeHtml(m.email || m.phone || "No email/phone")}${m.csfId ? ` • ID: ${escapeHtml(m.csfId)}` : ""}</p>
+                  </div>
+                </div>
+                <span class="shrink-0 text-[10px] font-bold px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">View / Edit</span>
+              </div>`,
+              )
+              .join("");
+          }
+        }
 
         if (activeTab === "admin" && activeAdminSector === "general_access") {
           applySectorReadOnlyState("general_access");
@@ -23074,6 +23175,67 @@ ${joinInfo}`,
         return d < localDateStr();
       }
 
+      function getEventDaysDiff(ev) {
+        const dStr = String(ev?.date || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dStr)) return null;
+        const [ey, em, ed] = dStr.split("-").map(Number);
+        const [ty, tm, td] = localDateStr().split("-").map(Number);
+        const eventUtc = Date.UTC(ey, em - 1, ed);
+        const todayUtc = Date.UTC(ty, tm - 1, td);
+        return Math.round((eventUtc - todayUtc) / 86400000);
+      }
+
+      function getEventCountdownInfo(ev) {
+        const diff = getEventDaysDiff(ev);
+        if (diff === null) return null;
+        if (diff === 0) {
+          return {
+            days: 0,
+            isUpcoming: true,
+            isToday: true,
+            label: "Today • Happening Now",
+            shortLabel: "Today!",
+            badgeClass: "bg-red-100 text-red-700 border border-red-200",
+            boxClass:
+              "bg-gradient-to-r from-red-50 to-amber-50 border-red-200 text-red-800",
+          };
+        }
+        if (diff === 1) {
+          return {
+            days: 1,
+            isUpcoming: true,
+            isToday: false,
+            label: "1 Day Left (Tomorrow)",
+            shortLabel: "1 day left",
+            badgeClass: "bg-amber-100 text-amber-800 border border-amber-300",
+            boxClass:
+              "bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200 text-amber-900",
+          };
+        }
+        if (diff > 1) {
+          return {
+            days: diff,
+            isUpcoming: true,
+            isToday: false,
+            label: `${diff} Days Left`,
+            shortLabel: `${diff} days left`,
+            badgeClass:
+              "bg-emerald-100 text-emerald-800 border border-emerald-200",
+            boxClass:
+              "bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 text-emerald-900",
+          };
+        }
+        return {
+          days: diff,
+          isUpcoming: false,
+          isToday: false,
+          label: `${Math.abs(diff)} day${Math.abs(diff) === 1 ? "" : "s"} ago`,
+          shortLabel: "Past",
+          badgeClass: "bg-slate-100 text-slate-600 border border-slate-200",
+          boxClass: "",
+        };
+      }
+
       function listenEvents() {
         if (eventsUnsub) {
           try {
@@ -23164,6 +23326,7 @@ ${joinInfo}`,
           .map((ev) => {
             const past = isEventPast(ev);
             const isToday = ev.date === localDateStr();
+            const cd = getEventCountdownInfo(ev);
             const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
             const isGoing = uid && attendees.includes(uid);
             const cover = isSafeHttpUrl(ev.imageUrl)
@@ -23174,7 +23337,15 @@ ${joinInfo}`,
               ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">Today</span>`
               : past
                 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Past</span>`
-                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Upcoming</span>`;
+                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${cd ? `Upcoming • ${escapeHtml(cd.shortLabel)}` : "Upcoming"}</span>`;
+
+            const countdownBanner =
+              cd && cd.isUpcoming
+                ? `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-extrabold ${cd.boxClass}">
+                    <span class="flex items-center gap-1.5"><i data-lucide="timer" class="w-3.5 h-3.5 shrink-0"></i><span>Countdown</span></span>
+                    <span>${escapeHtml(cd.label)}</span>
+                  </div>`
+                : "";
 
             return `
               <div class="glass rounded-2xl overflow-hidden border border-emerald-100 flex flex-col justify-between hover:shadow-xl transition">
@@ -23186,6 +23357,7 @@ ${joinInfo}`,
                       ${statusBadge}
                     </div>
                     <h3 class="text-base font-extrabold text-emerald-950 leading-snug">${escapeHtml(ev.title || "")}</h3>
+                    ${countdownBanner}
                     <div class="text-xs text-slate-600 space-y-1">
                       <p class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span>${escapeHtml(ev.date || "TBA")}${ev.time ? ` • ${escapeHtml(ev.time)}` : ""}</span></p>
                       ${ev.location ? `<p class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span class="truncate">${escapeHtml(ev.location)}</span></p>` : ""}
@@ -23380,6 +23552,7 @@ ${joinInfo}`,
         const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
         const isGoing = currentUser && attendees.includes(currentUser.uid);
         const canRsvp = canUseGeneralFeature("rsvpEvents");
+        const cd = getEventCountdownInfo(ev);
         body.innerHTML = `
           ${
             isSafeHttpUrl(ev.imageUrl)
@@ -23389,11 +23562,22 @@ ${joinInfo}`,
           <div class="p-5 sm:p-6 space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800">${escapeHtml(ev.category || "Event")}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800">${escapeHtml(ev.category || "Event")}</span>
+                  ${cd ? `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${cd.badgeClass}">${escapeHtml(cd.label)}</span>` : ""}
+                </div>
                 <h3 class="text-xl font-extrabold text-emerald-950 mt-1.5">${escapeHtml(ev.title || "")}</h3>
               </div>
               <button type="button" onclick="closeEventDetailModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
             </div>
+            ${
+              cd && cd.isUpcoming
+                ? `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-extrabold ${cd.boxClass}">
+                    <span class="flex items-center gap-2"><i data-lucide="timer" class="w-4 h-4 shrink-0"></i><span>Day Countdown</span></span>
+                    <span>${escapeHtml(cd.label)}</span>
+                  </div>`
+                : ""
+            }
             <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5">
               <p><strong>Date &amp; Time:</strong> ${escapeHtml(ev.date || "TBA")}${ev.time ? ` • ${escapeHtml(ev.time)}` : ""}</p>
               ${ev.location ? `<p><strong>Venue / Location:</strong> ${escapeHtml(ev.location)}</p>` : ""}
@@ -23410,6 +23594,7 @@ ${joinInfo}`,
             </div>
           </div>`;
         modal.classList.remove("hidden");
+        modal.scrollTop = 0;
         lucide.createIcons();
       };
 
@@ -23434,12 +23619,16 @@ ${joinInfo}`,
             const attendees = Array.isArray(ev.attendees)
               ? ev.attendees.length
               : 0;
+            const cd = getEventCountdownInfo(ev);
             return `
               <div class="bg-white/85 border border-emerald-100 rounded-2xl p-4 flex flex-col justify-between gap-2.5">
                 <div>
-                  <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800">${escapeHtml(ev.category || "Event")}</span>
-                    <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(ev.date || "")}</span>
+                    <div class="flex items-center gap-1.5">
+                      ${cd && cd.isUpcoming ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cd.badgeClass}">${escapeHtml(cd.shortLabel)}</span>` : ""}
+                      <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(ev.date || "")}</span>
+                    </div>
                   </div>
                   <h4 class="text-sm font-extrabold text-emerald-950 mt-1">${escapeHtml(ev.title || "")}</h4>
                   <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(ev.description || "")}</p>
