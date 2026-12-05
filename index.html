@@ -500,6 +500,8 @@
       html.dark [class~="bg-emerald-50/30"],
       html.dark [class~="bg-emerald-50/40"],
       html.dark [class~="bg-emerald-50/50"],
+      html.dark [class~="bg-emerald-50/60"],
+      html.dark [class~="bg-emerald-50/65"],
       html.dark [class~="bg-emerald-50/70"],
       html.dark [class~="bg-emerald-50/80"],
       html.dark [class~="bg-emerald-50/90"] {
@@ -518,19 +520,25 @@
       html.dark [class~="bg-amber-100/90"] {
         background-color: rgba(245, 158, 11, 0.2) !important;
       }
-      html.dark [class~="bg-red-50"] {
-        background-color: rgba(239, 68, 68, 0.13) !important;
+      html.dark [class~="bg-red-50"],
+      html.dark [class~="bg-rose-50"],
+      html.dark [class~="bg-rose-50/80"] {
+        background-color: rgba(244, 63, 94, 0.14) !important;
       }
-      html.dark [class~="bg-red-100"] {
-        background-color: rgba(239, 68, 68, 0.2) !important;
+      html.dark [class~="bg-red-100"],
+      html.dark [class~="bg-rose-100"] {
+        background-color: rgba(244, 63, 94, 0.22) !important;
       }
       html.dark [class~="bg-sky-50"],
       html.dark [class~="bg-blue-50"] {
         background-color: rgba(56, 189, 248, 0.13) !important;
       }
+      html.dark [class~="bg-indigo-50"],
+      html.dark [class~="bg-indigo-50/80"],
       html.dark [class~="bg-sky-100"],
       html.dark [class~="bg-blue-100"],
       html.dark [class~="bg-indigo-100"],
+      html.dark [class~="bg-violet-100"],
       html.dark [class~="bg-purple-100"],
       html.dark [class~="bg-teal-100"] {
         background-color: rgba(129, 140, 248, 0.2) !important;
@@ -558,8 +566,10 @@
         background-color: rgba(245, 158, 11, 0.24) !important;
       }
       html.dark [class~="hover:bg-red-50"]:hover,
-      html.dark [class~="hover:bg-red-100"]:hover {
-        background-color: rgba(239, 68, 68, 0.24) !important;
+      html.dark [class~="hover:bg-red-100"]:hover,
+      html.dark [class~="hover:bg-rose-50"]:hover,
+      html.dark [class~="hover:bg-rose-100"]:hover {
+        background-color: rgba(244, 63, 94, 0.24) !important;
       }
       html.dark [class~="hover:bg-slate-200"]:hover,
       html.dark [class~="hover:bg-slate-300"]:hover {
@@ -610,8 +620,10 @@
       }
       html.dark [class~="text-red-800"],
       html.dark [class~="text-red-700"],
+      html.dark [class~="text-rose-800"],
+      html.dark [class~="text-rose-700"],
       html.dark [class~="hover:text-red-700"] {
-        color: #fca5a5 !important;
+        color: #fda4af !important;
       }
       html.dark [class~="text-red-600"],
       html.dark [class~="text-red-500"] {
@@ -625,11 +637,14 @@
       html.dark [class~="text-blue-600"] {
         color: #93c5fd !important;
       }
-      html.dark [class~="text-indigo-800"] {
+      html.dark [class~="text-indigo-800"],
+      html.dark [class~="text-indigo-700"] {
         color: #a5b4fc !important;
       }
+      html.dark [class~="text-violet-800"],
+      html.dark [class~="text-violet-700"],
       html.dark [class~="text-purple-700"] {
-        color: #d8b4fe !important;
+        color: #ddd6fe !important;
       }
       html.dark [class~="text-teal-800"] {
         color: #5eead4 !important;
@@ -655,8 +670,9 @@
       }
       html.dark [class~="border-red-100"],
       html.dark [class~="border-red-200"],
-      html.dark [class~="border-red-300"] {
-        border-color: rgba(239, 68, 68, 0.38) !important;
+      html.dark [class~="border-red-300"],
+      html.dark [class~="border-rose-200"] {
+        border-color: rgba(244, 63, 94, 0.38) !important;
       }
       html.dark [class~="border-sky-200"],
       html.dark [class~="border-blue-200"] {
@@ -668,9 +684,41 @@
       html.dark [class~="border-white/40"] {
         border-color: rgba(255, 255, 255, 0.12) !important;
       }
+      html.dark [class~="border-indigo-100"],
+      html.dark [class~="border-indigo-200"],
+      html.dark [class~="border-violet-200"] {
+        border-color: rgba(139, 92, 246, 0.32) !important;
+      }
       html.dark [class~="divide-emerald-100"] > * + *,
       html.dark [class~="divide-emerald-50"] > * + * {
         border-color: rgba(52, 211, 153, 0.2) !important;
+      }
+      html.dark .event-cd-today {
+        background: linear-gradient(
+          90deg,
+          rgba(239, 68, 68, 0.22),
+          rgba(245, 158, 11, 0.18)
+        ) !important;
+        border-color: rgba(248, 113, 113, 0.42) !important;
+        color: #fecaca !important;
+      }
+      html.dark .event-cd-tomorrow {
+        background: linear-gradient(
+          90deg,
+          rgba(245, 158, 11, 0.22),
+          rgba(249, 115, 22, 0.18)
+        ) !important;
+        border-color: rgba(251, 191, 36, 0.42) !important;
+        color: #fde68a !important;
+      }
+      html.dark .event-cd-upcoming {
+        background: linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.22),
+          rgba(20, 184, 166, 0.18)
+        ) !important;
+        border-color: rgba(52, 211, 153, 0.38) !important;
+        color: #a7f3d0 !important;
       }
       /* Keep Money Receipt crisp white like official paper even in Dark Mode */
       .receipt-paper,
@@ -3859,6 +3907,17 @@
               >
                 0 Upcoming
               </span>
+              <button
+                type="button"
+                id="events-share-all-btn"
+                onclick="shareAllEventsToOtherPortal()"
+                class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-sm items-center gap-1.5 transition"
+              >
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span id="events-share-all-label"
+                  >Share All to Girls Portal</span
+                >
+              </button>
               <button
                 type="button"
                 id="events-add-btn"
@@ -7417,14 +7476,36 @@
                       Events tab.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onclick="openEventEditorModal()"
-                    class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shadow-sm"
-                  >
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    <span>+ New Event</span>
-                  </button>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <input
+                      id="admin-events-search"
+                      type="text"
+                      data-allow-viewonly="true"
+                      oninput="renderAdminEventsList()"
+                      placeholder="Search event or joined member..."
+                      class="px-3 py-1.5 bg-white/90 border border-emerald-200 rounded-xl text-xs outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-56"
+                    />
+                    <button
+                      type="button"
+                      id="admin-events-share-all-btn"
+                      data-allow-viewonly="true"
+                      onclick="shareAllEventsToOtherPortal()"
+                      class="hidden bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl items-center gap-1.5 transition shadow-sm"
+                    >
+                      <i data-lucide="share-2" class="w-4 h-4"></i>
+                      <span id="admin-events-share-all-label"
+                        >Share All to Girls Portal</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      onclick="openEventEditorModal()"
+                      class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shadow-sm"
+                    >
+                      <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                      <span>+ New Event</span>
+                    </button>
+                  </div>
                 </div>
                 <div
                   id="admin-events-list"
@@ -7629,7 +7710,7 @@
     <!-- ================= MEMBER PROFILE MODAL ================= -->
     <div
       id="member-modal"
-      class="hidden fixed inset-0 z-50 bg-emerald-950/50 backdrop-blur-sm flex items-start justify-center px-3 py-5 sm:p-6 overflow-y-auto overscroll-contain"
+      class="hidden fixed inset-0 z-[80] bg-emerald-950/50 backdrop-blur-sm flex items-start justify-center px-3 py-5 sm:p-6 overflow-y-auto overscroll-contain"
       onclick="if (event.target === this) closeMemberModal();"
     >
       <div
@@ -8300,6 +8381,19 @@
               class="w-4 h-4 accent-emerald-600"
             />
             <span>Send in-app notification to members</span>
+          </label>
+          <label
+            id="ev-share-other-wing-wrap"
+            class="hidden flex items-center gap-2 text-xs font-bold text-rose-700 bg-rose-50/80 border border-rose-200 rounded-xl px-3 py-2 cursor-pointer"
+          >
+            <input
+              type="checkbox"
+              id="ev-share-other-wing"
+              class="w-4 h-4 accent-rose-600 shrink-0"
+            />
+            <span id="ev-share-other-wing-label"
+              >Also share / publish to Girls Portal (Developer)</span
+            >
           </label>
           <div class="flex items-center justify-end gap-2 pt-2">
             <button
@@ -9729,6 +9823,37 @@
           profWing.value = isDeveloper(currentUserProfile)
             ? `${getWingLabel(getUserWing(currentUserProfile))} (Dual-Portal Developer)`
             : getWingLabel(getUserWing(currentUserProfile));
+        }
+
+        const otherWingLabel = isGirls ? "Boys Portal" : "Girls Portal";
+        const isDevUser = isDeveloper(currentUserProfile);
+        const evShareAllBtn = document.getElementById("events-share-all-btn");
+        const evShareAllLbl = document.getElementById("events-share-all-label");
+        if (evShareAllBtn) {
+          evShareAllBtn.classList.toggle("hidden", !isDevUser);
+          evShareAllBtn.classList.toggle("inline-flex", isDevUser);
+        }
+        if (evShareAllLbl) {
+          evShareAllLbl.textContent = `Share All to ${otherWingLabel}`;
+        }
+        const admEvShareAllBtn = document.getElementById(
+          "admin-events-share-all-btn",
+        );
+        const admEvShareAllLbl = document.getElementById(
+          "admin-events-share-all-label",
+        );
+        if (admEvShareAllBtn) {
+          admEvShareAllBtn.classList.toggle("hidden", !isDevUser);
+          admEvShareAllBtn.classList.toggle("inline-flex", isDevUser);
+        }
+        if (admEvShareAllLbl) {
+          admEvShareAllLbl.textContent = `Share All to ${otherWingLabel}`;
+        }
+        const evShareModalLbl = document.getElementById(
+          "ev-share-other-wing-label",
+        );
+        if (evShareModalLbl) {
+          evShareModalLbl.textContent = `Also share / publish to ${otherWingLabel} (Developer)`;
         }
       }
 
@@ -11858,6 +11983,7 @@
           renderAdminMembersList();
           renderSubAdminsSector();
           renderGeneralAccessAdmin();
+          renderAdminEventsList();
           renderAdminSectorsGrid();
           updateEmailRecipientStats();
           renderMeetingAttendanceSheet();
@@ -13342,7 +13468,7 @@
             : "";
           const crossTag =
             targetIsDev && isCrossWing
-              ? ` <span class="text-[10px] font-semibold text-violet-700"></span>`
+              ? ` <span class="text-[10px] font-semibold text-violet-700">• Support (Both Portals)</span>`
               : "";
           grid.innerHTML += `
           <div onclick="openMemberModal('${m.id}')" class="glass p-4 rounded-2xl flex items-start gap-3.5 cursor-pointer hover:-translate-y-0.5 hover:shadow-xl hover:border-emerald-300 transition-all duration-300 ease-out ${m.disabled ? "opacity-50" : ""} ${targetIsDev ? "border-violet-200/90" : ""}">
@@ -23197,7 +23323,7 @@ ${joinInfo}`,
             shortLabel: "Today!",
             badgeClass: "bg-red-100 text-red-700 border border-red-200",
             boxClass:
-              "bg-gradient-to-r from-red-50 to-amber-50 border-red-200 text-red-800",
+              "event-cd-today bg-gradient-to-r from-red-50 to-amber-50 border-red-200 text-red-800",
           };
         }
         if (diff === 1) {
@@ -23209,7 +23335,7 @@ ${joinInfo}`,
             shortLabel: "1 day left",
             badgeClass: "bg-amber-100 text-amber-800 border border-amber-300",
             boxClass:
-              "bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200 text-amber-900",
+              "event-cd-tomorrow bg-gradient-to-r from-amber-50 to-orange-50 border-amber-200 text-amber-900",
           };
         }
         if (diff > 1) {
@@ -23222,7 +23348,7 @@ ${joinInfo}`,
             badgeClass:
               "bg-emerald-100 text-emerald-800 border border-emerald-200",
             boxClass:
-              "bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 text-emerald-900",
+              "event-cd-upcoming bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 text-emerald-900",
           };
         }
         return {
@@ -23384,6 +23510,11 @@ ${joinInfo}`,
                   ${
                     canManage
                       ? `<div class="flex items-center gap-1">
+                          ${
+                            isDeveloper()
+                              ? `<button type="button" onclick="shareEventToOtherPortal('${ev.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Share to ${getActivePortalWing() === "girls" ? "Boys" : "Girls"} Portal"><i data-lucide="share-2" class="w-3 h-3"></i><span>${getActivePortalWing() === "girls" ? "Boys" : "Girls"}</span></button>`
+                              : ""
+                          }
                           <button type="button" onclick="openEventEditorModal('${ev.id}')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 transition" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
                           <button type="button" onclick="deleteEventItem('${ev.id}')" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </div>`
@@ -23411,6 +23542,22 @@ ${joinInfo}`,
         document.getElementById("ev-image").value = ev?.imageUrl || "";
         document.getElementById("ev-description").value = ev?.description || "";
         document.getElementById("ev-notify").checked = !ev;
+        const shareWrap = document.getElementById("ev-share-other-wing-wrap");
+        const shareChk = document.getElementById("ev-share-other-wing");
+        const shareLbl = document.getElementById("ev-share-other-wing-label");
+        const otherWingLabel =
+          getActivePortalWing() === "girls" ? "Boys Portal" : "Girls Portal";
+        if (shareWrap && shareChk) {
+          const dev = isDeveloper();
+          shareWrap.classList.toggle("hidden", !dev);
+          shareWrap.classList.toggle("flex", dev);
+          shareChk.checked = false;
+          if (shareLbl) {
+            shareLbl.textContent = ev
+              ? `Also sync / share this event to ${otherWingLabel} (Developer)`
+              : `Also share / publish to ${otherWingLabel} (Developer)`;
+          }
+        }
         if (titleEl) {
           titleEl.querySelector("span").textContent = ev
             ? "Edit Event"
@@ -23422,6 +23569,219 @@ ${joinInfo}`,
 
       window.closeEventEditorModal = () => {
         document.getElementById("event-editor-modal")?.classList.add("hidden");
+      };
+
+      function makeEventSharedKey() {
+        return `ev_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      async function findMatchingTargetEvent(targetWing, sourceEv) {
+        const snap = await getDocs(
+          collection(db, wColFor(targetWing, "events")),
+        );
+        const sTitle = String(sourceEv?.title || "")
+          .trim()
+          .toLowerCase();
+        const sDate = String(sourceEv?.date || "").trim();
+        for (const d of snap.docs) {
+          const data = d.data() || {};
+          if (sourceEv?.sharedKey && data.sharedKey === sourceEv.sharedKey) {
+            return d;
+          }
+          if (
+            sourceEv?.id &&
+            (data.sharedSourceId === sourceEv.id ||
+              d.id === sourceEv.sharedSourceId)
+          ) {
+            return d;
+          }
+          if (
+            sTitle &&
+            sDate &&
+            String(data.title || "")
+              .trim()
+              .toLowerCase() === sTitle &&
+            String(data.date || "").trim() === sDate
+          ) {
+            return d;
+          }
+        }
+        return null;
+      }
+
+      window.shareEventToOtherPortal = async (id) => {
+        if (!isDeveloper()) {
+          return showToast(
+            "Only Developer can share events across portals.",
+            "error",
+          );
+        }
+        const ev = allEvents.find((x) => x.id === id);
+        if (!ev) return;
+        const activeWing = getActivePortalWing();
+        const targetWing = activeWing === "girls" ? "boys" : "girls";
+        const targetLabel = getWingLabel(targetWing);
+        try {
+          const sharedKey = ev.sharedKey || makeEventSharedKey();
+          if (!ev.sharedKey) {
+            await updateDoc(doc(db, wColFor(activeWing, "events"), ev.id), {
+              sharedKey,
+            }).catch(() => {});
+          }
+          const existing = await findMatchingTargetEvent(targetWing, {
+            ...ev,
+            sharedKey,
+          });
+          if (existing) {
+            await updateDoc(
+              doc(db, wColFor(targetWing, "events"), existing.id),
+              {
+                title: ev.title || "",
+                category: ev.category || "Other",
+                date: ev.date || "",
+                time: ev.time || "",
+                location: ev.location || "",
+                imageUrl: ev.imageUrl || "",
+                description: ev.description || "",
+                sharedKey,
+                sharedSourceId: existing.data()?.sharedSourceId || ev.id,
+                sharedFromWing: activeWing,
+                updatedAt: serverTimestamp(),
+                updatedBy: currentUserProfile?.name || "Developer",
+              },
+            );
+            showToast(`Event updated in ${targetLabel}!`);
+          } else {
+            await addDoc(collection(db, wColFor(targetWing, "events")), {
+              title: ev.title || "",
+              category: ev.category || "Other",
+              date: ev.date || "",
+              time: ev.time || "",
+              location: ev.location || "",
+              imageUrl: ev.imageUrl || "",
+              description: ev.description || "",
+              attendees: [],
+              sharedKey,
+              sharedSourceId: ev.id,
+              sharedFromWing: activeWing,
+              createdAt: serverTimestamp(),
+              createdByUid: currentUser?.uid || "",
+              authorName: currentUserProfile?.name || "Developer",
+            });
+            await createAppNotification({
+              type: "event",
+              title: `New Event: ${ev.title || "Event"}`,
+              body: `${ev.date || ""}${ev.time ? " • " + ev.time : ""}${ev.location ? " • " + ev.location : ""}`,
+              targetRole: "all",
+              targetTab: "events",
+              createdByUid: currentUser?.uid || "",
+              authorName: currentUserProfile?.name || "Developer",
+              wing: targetWing,
+            });
+            showToast(`Event shared to ${targetLabel}!`);
+          }
+        } catch (err) {
+          showToast("Failed to share event: " + (err?.message || err), "error");
+        }
+      };
+
+      window.shareAllEventsToOtherPortal = async () => {
+        if (!isDeveloper()) {
+          return showToast(
+            "Only Developer can share events across portals.",
+            "error",
+          );
+        }
+        if (!allEvents.length) {
+          return showToast("No events found in this portal to share.", "warn");
+        }
+        const activeWing = getActivePortalWing();
+        const targetWing = activeWing === "girls" ? "boys" : "girls";
+        const targetLabel = getWingLabel(targetWing);
+        if (
+          !confirm(
+            `Share all ${allEvents.length} event(s) from ${getWingLabel(activeWing)} to ${targetLabel}? Already-shared events will be skipped cleanly.`,
+          )
+        ) {
+          return;
+        }
+        try {
+          const targetSnap = await getDocs(
+            collection(db, wColFor(targetWing, "events")),
+          );
+          const targetDocs = targetSnap.docs;
+          let added = 0;
+          let skipped = 0;
+          for (const ev of allEvents) {
+            const sTitle = String(ev.title || "")
+              .trim()
+              .toLowerCase();
+            const sDate = String(ev.date || "").trim();
+            const already = targetDocs.some((d) => {
+              const data = d.data() || {};
+              if (ev.sharedKey && data.sharedKey === ev.sharedKey) return true;
+              if (
+                ev.id &&
+                (data.sharedSourceId === ev.id || d.id === ev.sharedSourceId)
+              )
+                return true;
+              return (
+                sTitle &&
+                sDate &&
+                String(data.title || "")
+                  .trim()
+                  .toLowerCase() === sTitle &&
+                String(data.date || "").trim() === sDate
+              );
+            });
+            if (already) {
+              skipped++;
+              continue;
+            }
+            const sharedKey = ev.sharedKey || makeEventSharedKey();
+            if (!ev.sharedKey) {
+              await updateDoc(doc(db, wColFor(activeWing, "events"), ev.id), {
+                sharedKey,
+              }).catch(() => {});
+            }
+            await addDoc(collection(db, wColFor(targetWing, "events")), {
+              title: ev.title || "",
+              category: ev.category || "Other",
+              date: ev.date || "",
+              time: ev.time || "",
+              location: ev.location || "",
+              imageUrl: ev.imageUrl || "",
+              description: ev.description || "",
+              attendees: [],
+              sharedKey,
+              sharedSourceId: ev.id,
+              sharedFromWing: activeWing,
+              createdAt: serverTimestamp(),
+              createdByUid: currentUser?.uid || "",
+              authorName: currentUserProfile?.name || "Developer",
+            });
+            await createAppNotification({
+              type: "event",
+              title: `New Event: ${ev.title || "Event"}`,
+              body: `${ev.date || ""}${ev.time ? " • " + ev.time : ""}${ev.location ? " • " + ev.location : ""}`,
+              targetRole: "all",
+              targetTab: "events",
+              createdByUid: currentUser?.uid || "",
+              authorName: currentUserProfile?.name || "Developer",
+              wing: targetWing,
+            });
+            added++;
+          }
+          if (added === 0) {
+            showToast(`All ${skipped} event(s) are already in ${targetLabel}.`);
+          } else {
+            showToast(
+              `Shared ${added} event(s) to ${targetLabel}!${skipped ? ` (${skipped} already present)` : ""}`,
+            );
+          }
+        } catch (err) {
+          showToast("Bulk share failed: " + (err?.message || err), "error");
+        }
       };
 
       window.saveEventForm = async (e) => {
@@ -23445,6 +23805,9 @@ ${joinInfo}`,
         const shouldNotify = Boolean(
           document.getElementById("ev-notify")?.checked,
         );
+        const shareToOtherWing =
+          isDeveloper() &&
+          Boolean(document.getElementById("ev-share-other-wing")?.checked);
 
         if (!title || !date || !description) {
           return showToast(
@@ -23462,8 +23825,14 @@ ${joinInfo}`,
         const btn = document.getElementById("ev-save-btn");
         if (btn) btn.disabled = true;
         try {
+          const activeWing = getActivePortalWing();
+          const targetWing = activeWing === "girls" ? "boys" : "girls";
           if (id) {
-            await updateDoc(doc(db, wCol("events"), id), {
+            const existingEv = allEvents.find((x) => x.id === id);
+            const sharedKey = shareToOtherWing
+              ? existingEv?.sharedKey || makeEventSharedKey()
+              : existingEv?.sharedKey || "";
+            const updatePayload = {
               title,
               category,
               date,
@@ -23473,10 +23842,66 @@ ${joinInfo}`,
               description,
               updatedAt: serverTimestamp(),
               updatedBy: currentUserProfile?.name || "Admin",
-            });
-            showToast("Event updated!");
+            };
+            if (sharedKey) updatePayload.sharedKey = sharedKey;
+            await updateDoc(doc(db, wCol("events"), id), updatePayload);
+
+            if (shareToOtherWing) {
+              const targetMatch = await findMatchingTargetEvent(targetWing, {
+                ...(existingEv || {}),
+                id,
+                title,
+                date,
+                sharedKey,
+              });
+              if (targetMatch) {
+                await updateDoc(
+                  doc(db, wColFor(targetWing, "events"), targetMatch.id),
+                  {
+                    ...updatePayload,
+                    sharedKey,
+                    sharedFromWing: activeWing,
+                  },
+                );
+              } else {
+                await addDoc(collection(db, wColFor(targetWing, "events")), {
+                  title,
+                  category,
+                  date,
+                  time,
+                  location,
+                  imageUrl,
+                  description,
+                  attendees: [],
+                  sharedKey,
+                  sharedSourceId: id,
+                  sharedFromWing: activeWing,
+                  createdAt: serverTimestamp(),
+                  createdByUid: currentUser?.uid || "",
+                  authorName: currentUserProfile?.name || "Developer",
+                });
+                if (shouldNotify) {
+                  await createAppNotification({
+                    type: "event",
+                    title: `New Event: ${title}`,
+                    body: `${date}${time ? " • " + time : ""}${location ? " • " + location : ""}`,
+                    targetRole: "all",
+                    targetTab: "events",
+                    createdByUid: currentUser?.uid || "",
+                    authorName: currentUserProfile?.name || "Developer",
+                    wing: targetWing,
+                  });
+                }
+              }
+              showToast(
+                `Event updated & shared to ${getWingLabel(targetWing)}!`,
+              );
+            } else {
+              showToast("Event updated!");
+            }
           } else {
-            await addDoc(collection(db, wCol("events")), {
+            const sharedKey = shareToOtherWing ? makeEventSharedKey() : "";
+            const baseCreate = {
               title,
               category,
               date,
@@ -23488,7 +23913,12 @@ ${joinInfo}`,
               createdAt: serverTimestamp(),
               createdByUid: currentUser?.uid || "",
               authorName: currentUserProfile?.name || "Admin",
-            });
+            };
+            if (sharedKey) baseCreate.sharedKey = sharedKey;
+            const createdRef = await addDoc(
+              collection(db, wCol("events")),
+              baseCreate,
+            );
             if (shouldNotify) {
               await createAppNotification({
                 type: "event",
@@ -23500,7 +23930,31 @@ ${joinInfo}`,
                 authorName: currentUserProfile?.name || "Admin",
               });
             }
-            showToast("New event published!");
+            if (shareToOtherWing) {
+              await addDoc(collection(db, wColFor(targetWing, "events")), {
+                ...baseCreate,
+                sharedKey,
+                sharedSourceId: createdRef.id,
+                sharedFromWing: activeWing,
+              });
+              if (shouldNotify) {
+                await createAppNotification({
+                  type: "event",
+                  title: `New Event: ${title}`,
+                  body: `${date}${time ? " • " + time : ""}${location ? " • " + location : ""}`,
+                  targetRole: "all",
+                  targetTab: "events",
+                  createdByUid: currentUser?.uid || "",
+                  authorName: currentUserProfile?.name || "Developer",
+                  wing: targetWing,
+                });
+              }
+              showToast(
+                `New event published to both ${getWingLabel(activeWing)} & ${getWingLabel(targetWing)}!`,
+              );
+            } else {
+              showToast("New event published!");
+            }
           }
           closeEventEditorModal();
         } catch (err) {
@@ -23544,12 +23998,92 @@ ${joinInfo}`,
         }
       };
 
+      function resolveEventAttendees(ev) {
+        const rawIds = Array.isArray(ev?.attendees)
+          ? [...new Set(ev.attendees.filter(Boolean))]
+          : [];
+        return rawIds.map((uid) => {
+          const m =
+            allUsersRaw.find((x) => x.id === uid) ||
+            allMembers.find((x) => x.id === uid);
+          if (!m) {
+            return {
+              uid,
+              found: false,
+              name: `Member (${String(uid).slice(0, 6)})`,
+              photoURL: avatarUrl({ name: "M" }),
+              csfId: "",
+              designation: "Member",
+              isDeveloper: false,
+              phone: "",
+              email: "",
+            };
+          }
+          return {
+            uid,
+            found: true,
+            name: m.name || "Member",
+            photoURL: avatarUrl(m),
+            csfId: m.csfId || "",
+            designation: getSelectableDesignation(m),
+            isDeveloper: isDeveloper(m),
+            phone: m.phone || m.whatsapp || "",
+            email: m.email || "",
+          };
+        });
+      }
+
+      function renderEventAttendeesHtml(attendees = []) {
+        if (!attendees.length) {
+          return `<p class="text-[11px] text-slate-500 text-center py-2.5">No members have joined this event yet.</p>`;
+        }
+        return attendees
+          .map((a, idx) => {
+            const safeUid = String(a.uid || "").replace(/[^a-zA-Z0-9_-]/g, "");
+            const metaLine = [
+              a.csfId ? `CSF ID: ${a.csfId}` : "",
+              a.phone || a.email || "",
+            ]
+              .filter(Boolean)
+              .join(" • ");
+            return `
+              <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/90 border border-emerald-100/90 ${
+                a.found ? "hover:border-emerald-300 transition" : ""
+              }">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[10px] font-extrabold text-emerald-700 w-5 text-center shrink-0">#${idx + 1}</span>
+                  <img src="${escapeHtml(a.photoURL)}" class="w-8 h-8 rounded-lg object-cover border border-emerald-100 shrink-0" />
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(a.name)}</span>
+                      ${
+                        a.isDeveloper
+                          ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200 shrink-0">Developer</span>`
+                          : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">${escapeHtml(a.designation)}</span>`
+                      }
+                    </div>
+                    <p class="text-[10px] text-slate-500 truncate">${escapeHtml(metaLine || "Registered Member")}</p>
+                  </div>
+                </div>
+                ${
+                  a.found && safeUid
+                    ? `<button type="button" data-allow-viewonly="true" onclick="openMemberModal('${safeUid}')" class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">Profile</button>`
+                    : ""
+                }
+              </div>`;
+          })
+          .join("");
+      }
+
       window.openEventDetailModal = (id) => {
         const ev = allEvents.find((x) => x.id === id);
         const body = document.getElementById("event-detail-body");
         const modal = document.getElementById("event-detail-modal");
         if (!ev || !body || !modal) return;
         const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
+        const resolvedAttendees = hasAdminPanelAccess()
+          ? resolveEventAttendees(ev)
+          : [];
         const isGoing = currentUser && attendees.includes(currentUser.uid);
         const canRsvp = canUseGeneralFeature("rsvpEvents");
         const cd = getEventCountdownInfo(ev);
@@ -23584,6 +24118,22 @@ ${joinInfo}`,
               <p><strong>Participants Going:</strong> ${attendees.length}</p>
             </div>
             <p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(ev.description || "")}</p>
+            ${
+              hasAdminPanelAccess()
+                ? `<div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-4 h-4 text-emerald-700"></i>
+                        <span>Joined Members List</span>
+                      </h4>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${resolvedAttendees.length} Joined</span>
+                    </div>
+                    <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
+                      ${renderEventAttendeesHtml(resolvedAttendees)}
+                    </div>
+                  </div>`
+                : ""
+            }
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-emerald-100">
               ${
                 canRsvp
@@ -23613,29 +24163,69 @@ ${joinInfo}`,
           list.innerHTML = `<p class="col-span-full text-sm text-slate-500 text-center py-6">No events created yet. Click "+ New Event" to create one.</p>`;
           return;
         }
+        const searchQ = (
+          document.getElementById("admin-events-search")?.value || ""
+        )
+          .trim()
+          .toLowerCase();
+        const filteredEvents = allEvents.filter((ev) => {
+          if (!searchQ) return true;
+          const resolved = resolveEventAttendees(ev);
+          const attendeeHay = resolved
+            .map((a) => `${a.name} ${a.csfId} ${a.phone} ${a.email}`)
+            .join(" ");
+          const hay =
+            `${ev.title || ""} ${ev.category || ""} ${ev.date || ""} ${ev.location || ""} ${attendeeHay}`.toLowerCase();
+          return hay.includes(searchQ);
+        });
+        if (!filteredEvents.length) {
+          list.innerHTML = `<p class="col-span-full text-sm text-slate-500 text-center py-6">No events or joined members match your search.</p>`;
+          if (activeTab === "admin" && activeAdminSector === "events") {
+            applySectorReadOnlyState("events");
+          }
+          return;
+        }
         const editable = canEditSector("events");
-        list.innerHTML = allEvents
+        list.innerHTML = filteredEvents
           .map((ev) => {
-            const attendees = Array.isArray(ev.attendees)
-              ? ev.attendees.length
-              : 0;
+            const resolvedAttendees = resolveEventAttendees(ev);
+            const attendeesCount = resolvedAttendees.length;
             const cd = getEventCountdownInfo(ev);
             return `
-              <div class="bg-white/85 border border-emerald-100 rounded-2xl p-4 flex flex-col justify-between gap-2.5">
-                <div>
-                  <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800">${escapeHtml(ev.category || "Event")}</span>
-                    <div class="flex items-center gap-1.5">
-                      ${cd && cd.isUpcoming ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cd.badgeClass}">${escapeHtml(cd.shortLabel)}</span>` : ""}
-                      <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(ev.date || "")}</span>
+              <div class="bg-white/85 border border-emerald-100 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-2.5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 text-violet-800">${escapeHtml(ev.category || "Event")}</span>
+                      <div class="flex items-center gap-1.5">
+                        ${cd && cd.isUpcoming ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${cd.badgeClass}">${escapeHtml(cd.shortLabel)}</span>` : ""}
+                        <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(ev.date || "")}${ev.time ? ` • ${escapeHtml(ev.time)}` : ""}</span>
+                      </div>
                     </div>
+                    <h4 class="text-sm font-extrabold text-emerald-950 mt-1">${escapeHtml(ev.title || "")}</h4>
+                    <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(ev.description || "")}</p>
                   </div>
-                  <h4 class="text-sm font-extrabold text-emerald-950 mt-1">${escapeHtml(ev.title || "")}</h4>
-                  <p class="text-xs text-slate-600 line-clamp-2 mt-0.5">${escapeHtml(ev.description || "")}</p>
+                  <details ${attendeesCount > 0 ? "open" : ""} class="bg-emerald-50/65 border border-emerald-100 rounded-xl p-2.5">
+                    <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-extrabold text-emerald-900 select-none">
+                      <span class="flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
+                        <span>Joined Members (${attendeesCount})</span>
+                      </span>
+                      <span class="text-[10px] font-bold text-emerald-700">${attendeesCount > 0 ? "Show / Hide" : "0 Going"}</span>
+                    </summary>
+                    <div class="mt-2 space-y-1.5 max-h-56 overflow-y-auto pr-0.5">
+                      ${renderEventAttendeesHtml(resolvedAttendees)}
+                    </div>
+                  </details>
                 </div>
-                <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-100">
-                  <span class="text-[11px] font-semibold text-emerald-700">${attendees} Going</span>
-                  <div class="flex items-center gap-1.5">
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-100 flex-wrap">
+                  <span class="text-[11px] font-semibold text-emerald-700">${attendeesCount} Going</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${
+                      isDeveloper()
+                        ? `<button type="button" data-allow-viewonly="true" onclick="shareEventToOtherPortal('${ev.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 inline-flex items-center gap-1 transition" title="Share to ${getActivePortalWing() === "girls" ? "Boys" : "Girls"} Portal"><i data-lucide="share-2" class="w-3 h-3"></i><span>${getActivePortalWing() === "girls" ? "To Boys" : "To Girls"}</span></button>`
+                        : ""
+                    }
                     <button type="button" data-allow-viewonly="true" onclick="openEventDetailModal('${ev.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">View</button>
                     <button type="button" ${editable ? "" : "disabled"} onclick="openEventEditorModal('${ev.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Edit</button>
                     <button type="button" ${editable ? "" : "disabled"} onclick="deleteEventItem('${ev.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 text-red-600 border border-red-200">Delete</button>
