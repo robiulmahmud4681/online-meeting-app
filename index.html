@@ -1869,7 +1869,7 @@
           <p
             class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1.5 px-1"
           >
-            Developer Portal Switch
+            Portal Switch (Developer &amp; Main Admin)
           </p>
           <div class="grid grid-cols-2 gap-1.5 pb-2">
             <button
@@ -9142,6 +9142,10 @@
       function canSwitchPortals(profile = currentUserProfile) {
         return isDeveloper(profile);
       }
+      // Developer + Main Admin (role "admin") can VIEW both Boys & Girls portals
+      function canViewBothPortals(profile = currentUserProfile) {
+        return isDeveloper(profile) || profile?.role === "admin";
+      }
       function isRootDeveloper(profile = currentUserProfile) {
         if (!isDeveloper(profile) || !developerBootstrap.accepted) return false;
         const myEmail = String(profile?.email || currentUser?.email || "")
@@ -9165,7 +9169,7 @@
         if (!currentUserProfile) {
           return activePortalWing === "girls" ? "girls" : "boys";
         }
-        if (canSwitchPortals(currentUserProfile)) {
+        if (canViewBothPortals(currentUserProfile)) {
           return activePortalWing === "girls" ? "girls" : "boys";
         }
         return getUserWing(currentUserProfile);
@@ -9840,7 +9844,7 @@
       function syncPortalWingUI() {
         const w = getActivePortalWing();
         const isGirls = w === "girls";
-        const canSwitch = canSwitchPortals();
+        const canSwitch = canViewBothPortals();
 
         const headerPill = document.getElementById("header-wing-pill");
         if (headerPill) {
@@ -9938,9 +9942,9 @@
       }
 
       window.switchPortalWing = (nextWing) => {
-        if (!canSwitchPortals()) {
+        if (!canViewBothPortals()) {
           showToast(
-            "Only Developer can access both Boys and Girls portals.",
+            "Only Developer or Main Admin can access both Boys and Girls portals.",
             "error",
           );
           return;
@@ -11790,7 +11794,7 @@
             document.getElementById("verify-view").classList.add("hidden");
             document.getElementById("pending-view").classList.add("hidden");
             document.getElementById("app-view").classList.remove("hidden");
-            if (!canSwitchPortals(currentUserProfile)) {
+            if (!canViewBothPortals(currentUserProfile)) {
               activePortalWing = getUserWing(currentUserProfile);
             }
             currentMeetingRoom = wDefaultRoom();
@@ -11978,7 +11982,7 @@
               const nextSectors = JSON.stringify(
                 getUserSubAdminSectors(currentUserProfile),
               );
-              if (!canSwitchPortals(currentUserProfile)) {
+              if (!canViewBothPortals(currentUserProfile)) {
                 activePortalWing = nextWing;
               }
               updateNavUserUI();
@@ -14474,7 +14478,7 @@
             canManageDevelopers() &&
             Boolean(document.getElementById("new-mem-dev")?.checked);
           const main = isMainAdmin();
-          const newWing = canSwitchPortals()
+          const newWing = canViewBothPortals()
             ? normalizeWing(requestedWing || getActivePortalWing())
             : getUserWing(currentUserProfile);
           const wantsAdmin =
