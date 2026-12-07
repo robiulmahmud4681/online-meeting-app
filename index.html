@@ -4338,7 +4338,7 @@
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
                   <label
                     class="text-xs font-bold text-slate-700 uppercase tracking-wider"
@@ -4351,7 +4351,7 @@
                     placeholder="e.g. Mosque, School/Office, Darbar Sharif, Home..."
                     class="w-full mt-1 px-3.5 py-2.5 bg-white/90 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
                   ></textarea>
-                </div>
+                </div> -->
                 <div>
                   <label
                     class="text-xs font-bold text-slate-700 uppercase tracking-wider"
@@ -4368,19 +4368,34 @@
               </div>
 
               <div>
-                <label
-                  class="text-xs font-bold text-slate-700 uppercase tracking-wider"
-                >
-                  What Did You Do All Day? (সারাদিন কী কী করেছেন) *
-                </label>
-                <textarea
-                  id="dt-work"
-                  rows="3"
-                  required
-                  placeholder="Write your full daily activities, study, work, CSF duty, good deeds..."
-                  class="w-full mt-1 px-3.5 py-2.5 bg-white/90 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
-                ></textarea>
-              </div>
+  <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+    What Did You Do All Day? (সারাদিন কী কী করেছেন এবং কোথায় কোথায় গিয়েছেন) *
+  </label>
+  <div id="dt-slots-wrap" class="mt-2 space-y-2"></div>
+</div>
+<script>
+  window.DT_SLOTS = [
+    "00:01 AM-06:00 AM",
+    "06:01 AM-12:00 PM",
+    "12:01 AM-06:00 PM",
+    "06:01 PM-00:00 AM",
+    
+  ];
+  (function () {
+    const wrap = document.getElementById("dt-slots-wrap");
+    if (!wrap) return;
+    wrap.innerHTML = window.DT_SLOTS.map(
+      (label, i) => `
+      <div class="flex items-stretch gap-1.5">
+        <div class="w-28 sm:w-44 shrink-0 flex items-center justify-center text-center px-2 py-2 rounded-xl text-white text-[11px] sm:text-sm font-bold"
+             style="background:#156082">${label}</div>
+        <textarea id="dt-slot-${i}" rows="2"
+          placeholder="Your Activities and e.g. Mosque, School/Office, Darbar Sharif, Home......"
+          class="flex-1 min-w-0 px-3 py-2 bg-slate-200/70 border border-slate-300 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+      </div>`,
+    ).join("");
+  })();
+</script>
 
               <div class="flex flex-wrap items-center justify-end gap-2">
                 <button
@@ -25222,7 +25237,8 @@ ${joinInfo}`,
         const notesEl = document.getElementById("dt-notes");
         if (
           preserveIfTyping &&
-          [workEl, placesEl, notesEl].includes(document.activeElement)
+                    ([workEl, placesEl, notesEl].includes(document.activeElement) ||
+            document.activeElement?.id?.startsWith("dt-slot-"))
         ) {
           return;
         }
@@ -25244,7 +25260,10 @@ ${joinInfo}`,
         if (zikrCb) zikrCb.checked = Boolean(extra.zikr);
 
         if (placesEl) placesEl.value = existing?.places || "";
-        if (workEl) workEl.value = existing?.work || "";
+               (window.DT_SLOTS || []).forEach((_, i) => {
+          const el = document.getElementById(`dt-slot-${i}`);
+          if (el) el.value = existing?.workSlots?.[i]?.text || "";
+        });
         if (notesEl) notesEl.value = existing?.notes || "";
         const heading = document.getElementById("dt-form-heading");
         if (heading) {
@@ -25266,7 +25285,14 @@ ${joinInfo}`,
         e.preventDefault();
         if (!currentUser) return;
         const date = (document.getElementById("dt-date")?.value || "").trim();
-        const work = (document.getElementById("dt-work")?.value || "").trim();
+                const workSlots = (window.DT_SLOTS || []).map((label, i) => ({
+          time: label,
+          text: (document.getElementById(`dt-slot-${i}`)?.value || "").trim(),
+        }));
+        const work = workSlots
+          .filter((s) => s.text)
+          .map((s) => `${s.time}: ${s.text}`)
+          .join("\n");
         const places = (
           document.getElementById("dt-places")?.value || ""
         ).trim();
