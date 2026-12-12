@@ -535,6 +535,9 @@
       }
       html.dark [class~="bg-indigo-50"],
       html.dark [class~="bg-indigo-50/80"],
+      html.dark [class~="bg-violet-50"],
+      html.dark [class~="bg-violet-50/80"],
+      html.dark [class~="bg-teal-50"],
       html.dark [class~="bg-sky-100"],
       html.dark [class~="bg-blue-100"],
       html.dark [class~="bg-indigo-100"],
@@ -542,6 +545,14 @@
       html.dark [class~="bg-purple-100"],
       html.dark [class~="bg-teal-100"] {
         background-color: rgba(129, 140, 248, 0.2) !important;
+      }
+      html.dark [class~="border-violet-200"],
+      html.dark [class~="border-violet-300"] {
+        border-color: rgba(139, 92, 246, 0.42) !important;
+      }
+      html.dark [class~="hover:bg-violet-200"]:hover,
+      html.dark [class~="hover:bg-violet-700"]:hover {
+        background-color: rgba(139, 92, 246, 0.38) !important;
       }
       html.dark [class~="bg-slate-50"],
       html.dark [class~="bg-slate-100"],
@@ -562,8 +573,9 @@
         background-color: rgba(16, 185, 129, 0.18) !important;
       }
       html.dark [class~="hover:bg-amber-50"]:hover,
-      html.dark [class~="hover:bg-amber-100"]:hover {
-        background-color: rgba(245, 158, 11, 0.24) !important;
+      html.dark [class~="hover:bg-amber-100"]:hover,
+      html.dark [class~="hover:bg-amber-600"]:hover {
+        background-color: rgba(245, 158, 11, 0.26) !important;
       }
       html.dark [class~="hover:bg-red-50"]:hover,
       html.dark [class~="hover:bg-red-100"]:hover,
@@ -7143,7 +7155,7 @@
                   </h4>
                   <div
                     id="admin-members-list"
-                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"
+                    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"
                   ></div>
                 </div>
 
@@ -12183,9 +12195,6 @@
         appDataUnsubs.push(
           onSnapshot(qUpdates, (snap) => {
             const newList = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            if (!firstUpdateLoad && newList.length > allUpdates.length) {
-              showToast(`New Update: ${newList[0].title}`, "warn");
-            }
             firstUpdateLoad = false;
             allUpdates = newList;
             renderUpdates();
@@ -12212,9 +12221,6 @@
                   .getElementById("chat-unread-badge")
                   ?.classList.remove("hidden");
                 updateHamburgerDot();
-                if (canUseGeneralFeature("useGroupChat")) {
-                  showToast(`${last.name}: ${last.text.slice(0, 45)}`);
-                }
                 playNotificationChime();
                 showBrowserNotification(
                   `Group Chat • ${last.name}`,
@@ -12290,8 +12296,13 @@
           }),
         );
 
-        const handleNotifSnapshot = (mergedList) => {
-          if (firstNotifLoad) {
+        const handleNotifSnapshot = (
+          mergedList,
+          stillWaitingInitial = false,
+        ) => {
+          if (stillWaitingInitial) {
+            mergedList.forEach((n) => seenNotifIds.add(n.id));
+          } else if (firstNotifLoad) {
             mergedList.forEach((n) => seenNotifIds.add(n.id));
             firstNotifLoad = false;
           } else {
@@ -12309,14 +12320,6 @@
                   canViewBothPortals() && n._wing
                     ? `[${n._wing === "girls" ? "Girls" : "Boys"}] `
                     : "";
-                showToast(
-                  `${wingPrefix}${n.title}: ${n.body}`,
-                  n.type === "fee_reminder"
-                    ? "error"
-                    : n.type === "meeting"
-                      ? "warn"
-                      : "info",
-                );
                 playNotificationChime();
                 showBrowserNotification(
                   `${wingPrefix}${n.title}`,
@@ -12335,6 +12338,8 @@
         if (canViewBothPortals(currentUserProfile)) {
           let boysNotifs = [];
           let girlsNotifs = [];
+          let boysLoaded = false;
+          let girlsLoaded = false;
           const mergeDualNotifs = () => {
             const combined = [...boysNotifs, ...girlsNotifs];
             combined.sort((a, b) => {
@@ -12342,7 +12347,10 @@
               const tb = tsToDate(b.createdAt)?.getTime() || 0;
               return tb - ta;
             });
-            handleNotifSnapshot(combined.slice(0, 120));
+            handleNotifSnapshot(
+              combined.slice(0, 120),
+              !(boysLoaded && girlsLoaded),
+            );
           };
           appDataUnsubs.push(
             onSnapshot(
@@ -12357,9 +12365,13 @@
                   _wing: "boys",
                   ...d.data(),
                 }));
+                boysLoaded = true;
                 mergeDualNotifs();
               },
-              () => {},
+              () => {
+                boysLoaded = true;
+                mergeDualNotifs();
+              },
             ),
           );
           appDataUnsubs.push(
@@ -12375,9 +12387,13 @@
                   _wing: "girls",
                   ...d.data(),
                 }));
+                girlsLoaded = true;
                 mergeDualNotifs();
               },
-              () => {},
+              () => {
+                girlsLoaded = true;
+                mergeDualNotifs();
+              },
             ),
           );
         } else {
@@ -13328,13 +13344,13 @@
             }).join("");
 
             return `
-        <div class="bg-white/85 p-3 rounded-xl border ${targetIsDev ? "border-violet-200" : "border-emerald-100"} space-y-2">
-          <div class="flex items-start justify-between gap-2 flex-wrap">
-            <div onclick="openMemberModal('${m.id}')" class="flex items-center gap-2.5 min-w-0 cursor-pointer">
-              <img src="${avatarUrl(m)}" class="w-9 h-9 rounded-xl object-cover shrink-0" />
-              <div class="min-w-0">
+        <div class="bg-white/85 p-3.5 rounded-xl border ${targetIsDev ? "border-violet-200" : "border-emerald-100"} flex flex-col justify-between gap-2.5 overflow-hidden">
+          <div class="space-y-2.5 min-w-0">
+            <div onclick="openMemberModal('${m.id}')" class="flex items-start gap-2.5 min-w-0 cursor-pointer">
+              <img src="${avatarUrl(m)}" class="w-10 h-10 rounded-xl object-cover shrink-0 border border-emerald-200/60" />
+              <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <p class="text-sm font-bold text-slate-800 truncate">${safeName}</p>
+                  <p class="text-sm font-bold text-slate-800 truncate max-w-full">${safeName}</p>
                   ${
                     targetIsDev
                       ? `<span class="text-[10px] font-extrabold bg-violet-100 text-violet-800 border border-violet-300 px-1.5 py-0.5 rounded-full shrink-0">Developer</span>`
@@ -13349,52 +13365,52 @@
                   }
                   ${feeBadgeHtml}
                 </div>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(m.email)}${m.csfId ? ` • ID: ${escapeHtml(m.csfId)}` : ""}</p>
+                <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(m.email)}${m.csfId ? ` • ID: ${escapeHtml(m.csfId)}` : ""}</p>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap w-full">
               ${
                 canNotifyFee && hasUnpaid && !isCrossWing
-                  ? `<button type="button" data-allow-viewonly="true" onclick="sendMemberFeeReminder('${m.id}')" class="bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 text-[11px] px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 transition" title="Send ৳11 Fee Due Notification">
-                      <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                  ? `<button type="button" data-allow-viewonly="true" onclick="sendMemberFeeReminder('${m.id}')" class="bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 text-[11px] px-2.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1 transition" title="Send ৳11 Fee Due Notification">
+                      <i data-lucide="bell-ring" class="w-3.5 h-3.5 shrink-0"></i>
                       <span>Notify ৳${feeState.monthlyFee}</span>
                     </button>`
                   : ""
               }
               ${
                 canGrantDev
-                  ? `<button onclick="toggleDeveloperRole('${m.id}', '${safeNameJs}', ${!targetIsDev})" class="text-xs px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 border transition ${
+                  ? `<button onclick="toggleDeveloperRole('${m.id}', '${safeNameJs}', ${!targetIsDev})" class="text-[11px] px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 border transition ${
                       targetIsDev
                         ? "bg-violet-100 hover:bg-violet-200 text-violet-900 border-violet-300"
                         : "bg-violet-50 hover:bg-violet-700 text-violet-700 hover:text-white border-violet-200"
                     }">
-                      <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                      <i data-lucide="code-2" class="w-3.5 h-3.5 shrink-0"></i>
                       <span>${targetIsDev ? "Remove Developer" : "Make Developer"}</span>
                     </button>`
                   : ""
               }
               ${
                 main && !targetIsDev
-                  ? `<button onclick="toggleMemberRole('${m.id}', '${safeNameJs}', '${nextRole}')" class="text-xs px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 border transition ${
+                  ? `<button onclick="toggleMemberRole('${m.id}', '${safeNameJs}', '${nextRole}')" class="text-[11px] px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 border transition ${
                       isMemberAdmin
                         ? "bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200"
                         : "bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border-emerald-200"
                     }">
-                      <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
                       <span>${isMemberAdmin ? "Remove Admin" : "Make Admin"}</span>
                     </button>`
                   : ""
               }
               ${
                 canDeleteTarget
-                  ? `<button onclick="deleteMember('${m.id}', '${safeNameJs}')" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 text-xs px-2.5 py-1.5 rounded-lg font-semibold flex items-center gap-1 transition">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  ? `<button onclick="deleteMember('${m.id}', '${safeNameJs}')" class="ml-auto bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 text-[11px] px-2.5 py-1.5 rounded-lg font-semibold inline-flex items-center gap-1 transition" title="Delete member">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5 shrink-0"></i>
                     </button>`
                   : ""
               }
             </div>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-emerald-100/70 text-[11px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-100/70 text-[11px]">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="font-semibold text-slate-500">${targetIsDev ? "Designation (Developer stays):" : "Designation:"}</span>
               <select
