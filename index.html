@@ -8452,12 +8452,56 @@
             placeholder="Venue / Location or Online Link"
             class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
           />
-          <input
-            type="url"
-            id="ev-image"
-            placeholder="Cover Image URL (Optional)"
-            class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
-          />
+          <div class="space-y-2">
+            <div>
+              <label
+                for="ev-cover-file"
+                class="text-[11px] font-bold text-slate-600 uppercase tracking-wider"
+                >Cover Image Upload (PNG / JPG)</label
+              >
+              <input
+                type="file"
+                id="ev-cover-file"
+                accept="image/png,image/jpeg,.png,.jpg,.jpeg"
+                onchange="handleEvCoverFileChange(this)"
+                class="w-full mt-1 px-2.5 py-1.5 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-emerald-700 file:text-white file:font-bold"
+              />
+            </div>
+            <div
+              id="ev-cover-preview-wrap"
+              class="hidden flex items-center justify-between gap-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img
+                  id="ev-cover-preview"
+                  src=""
+                  alt="Event cover preview"
+                  class="w-16 h-12 object-cover rounded-lg border border-emerald-300 bg-white shrink-0"
+                />
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-emerald-950 truncate">
+                    Event Cover Ready
+                  </p>
+                  <p id="ev-cover-meta" class="text-[11px] text-emerald-700">
+                    PNG / JPG Ready
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="clearEvCoverUpload()"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 transition"
+              >
+                Remove
+              </button>
+            </div>
+            <input
+              type="url"
+              id="ev-image"
+              placeholder="Or paste Cover Image URL (Optional)"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-emerald-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
           <textarea
             id="ev-description"
             rows="4"
@@ -9222,6 +9266,7 @@
       let publicationsPermissionDenied = false;
       let dailyTasksPermissionDenied = false;
       let dailyTaskSubTab = "mine";
+      let uploadedEventCover = "";
       let uploadedPubCover = "";
       let uploadedPubPdf = null;
       let pubReaderBlobUrl = "";
@@ -23868,8 +23913,9 @@ ${joinInfo}`,
             const cd = getEventCountdownInfo(ev);
             const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
             const isGoing = uid && attendees.includes(uid);
-            const cover = isSafeHttpUrl(ev.imageUrl)
-              ? `<img src="${escapeHtml(ev.imageUrl)}" alt="${escapeHtml(ev.title || "")}" class="w-full h-40 object-cover border-b border-emerald-100" />`
+            const coverSrc = getEventCoverSrc(ev);
+            const cover = coverSrc
+              ? `<img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(ev.title || "")}" class="w-full h-40 object-cover border-b border-emerald-100" />`
               : `<div class="w-full h-24 bg-gradient-to-br from-emerald-800 via-teal-700 to-violet-700 flex items-center justify-center text-white/90"><i data-lucide="calendar-days" class="w-8 h-8"></i></div>`;
 
             const statusBadge = isToday
@@ -23940,6 +23986,79 @@ ${joinInfo}`,
         lucide.createIcons();
       };
 
+      function getEventCoverSrc(ev) {
+        return (
+          safeImg(ev?.imageData) ||
+          (isSafeHttpUrl(ev?.imageUrl) ? ev.imageUrl : "")
+        );
+      }
+
+      function syncEventCoverPreview() {
+        const coverWrap = document.getElementById("ev-cover-preview-wrap");
+        const coverImg = document.getElementById("ev-cover-preview");
+        const coverMeta = document.getElementById("ev-cover-meta");
+        if (!coverWrap || !coverImg) return;
+        if (uploadedEventCover) {
+          coverImg.src = uploadedEventCover;
+          if (coverMeta) {
+            const fmt = uploadedEventCover.startsWith("data:image/png")
+              ? "PNG"
+              : "JPEG";
+            coverMeta.textContent = `${fmt} • ${Math.max(1, Math.round((uploadedEventCover.length * 0.75) / 1024))} KB • Ready`;
+          }
+          coverWrap.classList.remove("hidden");
+        } else {
+          coverImg.src = "";
+          coverWrap.classList.add("hidden");
+        }
+      }
+
+      window.handleEvCoverFileChange = async (input) => {
+        const file = input?.files?.[0];
+        if (!file) return;
+        const isPng =
+          file.type === "image/png" || /\.png$/i.test(file.name || "");
+        const isJpg =
+          file.type === "image/jpeg" ||
+          file.type === "image/jpg" ||
+          /\.jpe?g$/i.test(file.name || "");
+        if (!isPng && !isJpg) {
+          input.value = "";
+          return showToast("Please select a PNG or JPG image file.", "error");
+        }
+        try {
+          let compressed;
+          if (isPng) {
+            try {
+              compressed = await compressImage(file, 900, 0.82, true);
+            } catch (_) {
+              compressed = await compressImage(file, 900, 0.8, false);
+            }
+          } else {
+            compressed = await compressImage(file, 900, 0.82, false);
+          }
+          if (!safeImg(compressed) || compressed.length > 900000) {
+            input.value = "";
+            return showToast(
+              "Cover image is too large for database storage.",
+              "error",
+            );
+          }
+          uploadedEventCover = compressed;
+          syncEventCoverPreview();
+        } catch (err) {
+          input.value = "";
+          showToast(err?.message || "Could not process cover image.", "error");
+        }
+      };
+
+      window.clearEvCoverUpload = () => {
+        uploadedEventCover = "";
+        const f = document.getElementById("ev-cover-file");
+        if (f) f.value = "";
+        syncEventCoverPreview();
+      };
+
       window.openEventEditorModal = (id = "") => {
         if (!requireSectorEdit("events")) return;
         const modal = document.getElementById("event-editor-modal");
@@ -23953,6 +24072,10 @@ ${joinInfo}`,
         document.getElementById("ev-time").value = ev?.time || "";
         document.getElementById("ev-location").value = ev?.location || "";
         document.getElementById("ev-image").value = ev?.imageUrl || "";
+        const coverFileInput = document.getElementById("ev-cover-file");
+        if (coverFileInput) coverFileInput.value = "";
+        uploadedEventCover = safeImg(ev?.imageData) || "";
+        syncEventCoverPreview();
         document.getElementById("ev-description").value = ev?.description || "";
         document.getElementById("ev-notify").checked = !ev;
         const shareWrap = document.getElementById("ev-share-other-wing-wrap");
@@ -24055,6 +24178,7 @@ ${joinInfo}`,
                 time: ev.time || "",
                 location: ev.location || "",
                 imageUrl: ev.imageUrl || "",
+                imageData: safeImg(ev.imageData) || "",
                 description: ev.description || "",
                 sharedKey,
                 sharedSourceId: existing.data()?.sharedSourceId || ev.id,
@@ -24072,6 +24196,7 @@ ${joinInfo}`,
               time: ev.time || "",
               location: ev.location || "",
               imageUrl: ev.imageUrl || "",
+              imageData: safeImg(ev.imageData) || "",
               description: ev.description || "",
               attendees: [],
               sharedKey,
@@ -24164,6 +24289,7 @@ ${joinInfo}`,
               time: ev.time || "",
               location: ev.location || "",
               imageUrl: ev.imageUrl || "",
+              imageData: safeImg(ev.imageData) || "",
               description: ev.description || "",
               attendees: [],
               sharedKey,
@@ -24234,6 +24360,13 @@ ${joinInfo}`,
             "error",
           );
         }
+        const imageData = safeImg(uploadedEventCover) || "";
+        if (imageData.length > 900000) {
+          return showToast(
+            "Uploaded cover image is too large. Please choose a smaller PNG or JPG.",
+            "error",
+          );
+        }
 
         const btn = document.getElementById("ev-save-btn");
         if (btn) btn.disabled = true;
@@ -24252,6 +24385,7 @@ ${joinInfo}`,
               time,
               location,
               imageUrl,
+              imageData,
               description,
               updatedAt: serverTimestamp(),
               updatedBy: currentUserProfile?.name || "Admin",
@@ -24284,6 +24418,7 @@ ${joinInfo}`,
                   time,
                   location,
                   imageUrl,
+                  imageData,
                   description,
                   attendees: [],
                   sharedKey,
@@ -24321,6 +24456,7 @@ ${joinInfo}`,
               time,
               location,
               imageUrl,
+              imageData,
               description,
               attendees: [],
               createdAt: serverTimestamp(),
@@ -24500,10 +24636,11 @@ ${joinInfo}`,
         const isGoing = currentUser && attendees.includes(currentUser.uid);
         const canRsvp = canUseGeneralFeature("rsvpEvents");
         const cd = getEventCountdownInfo(ev);
+        const coverSrc = getEventCoverSrc(ev);
         body.innerHTML = `
           ${
-            isSafeHttpUrl(ev.imageUrl)
-              ? `<img src="${escapeHtml(ev.imageUrl)}" class="w-full max-h-60 object-cover border-b border-emerald-100" />`
+            coverSrc
+              ? `<img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(ev.title || "")}" class="w-full max-h-60 object-cover border-b border-emerald-100" />`
               : `<div class="h-24 bg-gradient-to-r from-emerald-800 to-violet-700 flex items-center justify-center text-white"><i data-lucide="calendar-days" class="w-8 h-8"></i></div>`
           }
           <div class="p-5 sm:p-6 space-y-4">
